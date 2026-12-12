@@ -146,7 +146,7 @@ $(function () {
     pendingDelete = {
       url: $btn.data("url"),
       redirect: $btn.data("redirect") || "",
-      $row: $btn.closest("tr, [data-media-card], .plan-col, .faq-admin, .page-row, .redirect-row, .tag-pill"),
+      $row: $btn.closest("tr, [data-media-card], .plan-col, .faq-admin, .page-row, .redirect-row, .tag-pill, .job, .skill-row, .repo-row, .prod-col"),
     };
     const itemName = $btn.data("name") || "this item";
     $("#confirmDeleteMessage").text(`Are you sure you want to delete "${itemName}"? This action cannot be undone.`);

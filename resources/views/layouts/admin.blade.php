@@ -208,6 +208,7 @@
   <script src="{{ asset('assets/admin/js/admin.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/crud.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/catalog-editors.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/content-editors.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/engagement.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/media.js') }}"></script>
   @stack('scripts')
