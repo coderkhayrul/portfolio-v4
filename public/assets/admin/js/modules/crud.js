@@ -1,5 +1,5 @@
 /* =========================================================
-   Admin CRUD Module — Forms, Modals & Delete Confirmations
+   Admin CRUD Module — Forms, Multipart Uploads, Modals & Delete Confirmations
 ========================================================= */
 $(function () {
   const api = window.AdminApi;
@@ -52,7 +52,7 @@ $(function () {
     bootstrap.Modal.getOrCreateInstance($modal[0]).show();
   });
 
-  // Generic AJAX form submission (.js-api-form)
+  // Generic AJAX form submission (.js-api-form) — supports JSON-like serialized OR multipart FormData
   $(document).on("submit", ".js-api-form", function (e) {
     e.preventDefault();
     const $form = $(this);
@@ -65,11 +65,14 @@ $(function () {
 
     api.clearErrors($form);
 
+    // Trigger pre-submit hook for repeaters / metric pairs / custom serialization
+    $form.trigger("admin:beforeSubmit");
+
     // Sync comma-separated array helpers into hidden array inputs
     $form.find(".js-generated-csv").remove();
     $form.find(".js-csv-array").each(function () {
       const target = $(this).data("target");
-      const values = $(this).val().split(",").map((v) => $.trim(v)).filter(Boolean);
+      const values = ($(this).val() || "").split(",").map((v) => $.trim(v)).filter(Boolean);
       values.forEach((val) => {
         $("<input>", {
           type: "hidden",
@@ -80,25 +83,52 @@ $(function () {
       });
     });
 
-    const $submit = $form.find('button[type="submit"]').first();
+    const hasMultipart =
+      $form.attr("enctype") === "multipart/form-data" ||
+      $form.find('input[type="file"]').toArray().some((el) => el.files && el.files.length > 0);
+
+    const $submit = $form.find('button[type="submit"], button[form="' + $form.attr("id") + '"]').first();
     const originalHtml = $submit.html();
     $submit.prop("disabled", true).html('<span class="spinner-border spinner-border-sm me-2"></span>Saving…');
 
-    $.ajax({
-      url: action,
-      method: method,
-      data: $form.serialize(),
-    })
+    let ajaxOptions;
+    if (hasMultipart) {
+      const fd = new FormData($form[0]);
+      // Ensure unchecked boolean checkboxes inside FormData send 0 explicitly when marked .js-bool-input
+      $form.find('input[type="checkbox"].js-bool-input').each(function () {
+        if (!this.checked && this.name) {
+          fd.set(this.name, "0");
+        }
+      });
+      if (method !== "POST") {
+        fd.set("_method", method);
+      }
+      ajaxOptions = {
+        url: action,
+        method: "POST",
+        data: fd,
+        processData: false,
+        contentType: false,
+      };
+    } else {
+      ajaxOptions = {
+        url: action,
+        method: method,
+        data: $form.serialize(),
+      };
+    }
+
+    $.ajax(ajaxOptions)
       .done((res) => {
-        api.toast(res.message || "Saved successfully.");
+        api.toast((res && res.message) || "Saved successfully.");
         const modalEl = $form.closest(".modal")[0];
         if (modalEl) {
           bootstrap.Modal.getOrCreateInstance(modalEl).hide();
         }
         if (redirectUrl) {
-          setTimeout(() => { window.location.href = redirectUrl; }, 500);
+          setTimeout(() => { window.location.href = redirectUrl; }, 450);
         } else if (shouldReload) {
-          setTimeout(() => { window.location.reload(); }, 500);
+          setTimeout(() => { window.location.reload(); }, 450);
         }
       })
       .fail((xhr) => {
@@ -115,7 +145,8 @@ $(function () {
     const $btn = $(this);
     pendingDelete = {
       url: $btn.data("url"),
-      $row: $btn.closest("tr, [data-media-card]"),
+      redirect: $btn.data("redirect") || "",
+      $row: $btn.closest("tr, [data-media-card], .plan-col, .faq-admin, .page-row, .redirect-row, .tag-pill"),
     };
     const itemName = $btn.data("name") || "this item";
     $("#confirmDeleteMessage").text(`Are you sure you want to delete "${itemName}"? This action cannot be undone.`);
@@ -125,7 +156,7 @@ $(function () {
   $("#confirmDeleteBtn").on("click", function () {
     if (!pendingDelete || !pendingDelete.url) return;
     const $btn = $(this);
-    const { url, $row } = pendingDelete;
+    const { url, $row, redirect } = pendingDelete;
 
     $btn.prop("disabled", true).text("Deleting…");
     $.ajax({
@@ -134,10 +165,15 @@ $(function () {
     })
       .done((res) => {
         bootstrap.Modal.getOrCreateInstance(document.getElementById("confirmDeleteModal")).hide();
+        if (redirect) {
+          api.toast((res && res.message) || "Deleted successfully.");
+          setTimeout(() => { window.location.href = redirect; }, 450);
+          return;
+        }
         if ($row && $row.length) {
           $row.fadeOut(220, () => $row.remove());
         }
-        api.toast(res.message || "Deleted successfully.");
+        api.toast((res && res.message) || "Deleted successfully.");
       })
       .fail((xhr) => {
         api.showErrors($(), xhr);

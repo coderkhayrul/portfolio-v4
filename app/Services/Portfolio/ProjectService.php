@@ -71,6 +71,19 @@ class ProjectService
     }
 
     /**
+     * @return array{total: int, published: int, on_home: int, featured: int}
+     */
+    public function stats(): array
+    {
+        return [
+            'total' => Project::query()->count(),
+            'published' => Project::query()->where('status', 'published')->count(),
+            'on_home' => Project::query()->where('show_home', true)->count(),
+            'featured' => Project::query()->where(fn ($q) => $q->where('is_flagship', true)->orWhere('is_featured', true))->count(),
+        ];
+    }
+
+    /**
      * @return array{previous: ?Project, next: ?Project, related: Collection}
      */
     public function relatedAndAdjacent(Project $project): array

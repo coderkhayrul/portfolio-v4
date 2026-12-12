@@ -45,10 +45,11 @@ class ModuleController extends Controller
         ]);
     }
 
-    public function experiences(ExperienceService $experiences): View
+    public function experiences(ExperienceService $experiences, SettingService $settings): View
     {
         return view('admin.experiences.index', [
             'experiences' => $experiences->list(),
+            'settings' => $settings->keyValueMap(),
         ]);
     }
 
@@ -59,17 +60,19 @@ class ModuleController extends Controller
         ]);
     }
 
-    public function repositories(RepositoryService $repositories): View
+    public function repositories(RepositoryService $repositories, SettingService $settings): View
     {
         return view('admin.repositories.index', [
             'repositories' => $repositories->list(),
+            'settings' => $settings->keyValueMap(),
         ]);
     }
 
-    public function products(ProductService $products): View
+    public function products(ProductService $products, SettingService $settings): View
     {
         return view('admin.products.index', [
             'products' => $products->list(),
+            'settings' => $settings->keyValueMap(),
         ]);
     }
 

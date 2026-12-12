@@ -29,10 +29,16 @@ $(function () {
     clearErrors($form) {
       $form.find(".is-invalid").removeClass("is-invalid");
       $form.find(".invalid-feedback").text("");
+      $form.find(".invalid-feedback.js-api-err").remove();
     },
 
     showErrors($form, xhr) {
-      const json = xhr.responseJSON || {};
+      if (xhr && xhr.status === 429) {
+        this.toast("Too many requests. Please wait a moment and try again.");
+        return;
+      }
+
+      const json = (xhr && xhr.responseJSON) || {};
       const errors = json.errors || {};
       const firstKey = Object.keys(errors)[0];
 
@@ -40,7 +46,12 @@ $(function () {
         const $input = $form.find(`[name="${field}"], [name="${field}[]"]`).first();
         if ($input.length) {
           $input.addClass("is-invalid");
-          $input.closest("div").find(".invalid-feedback").text(messages[0] || "Invalid value.");
+          const $wrap = $input.closest("div");
+          let $fb = $wrap.find(".invalid-feedback").first();
+          if (!$fb.length) {
+            $fb = $('<div class="invalid-feedback js-api-err d-block"></div>').appendTo($wrap);
+          }
+          $fb.text(messages[0] || "Invalid value.").addClass("d-block");
         }
       });
 

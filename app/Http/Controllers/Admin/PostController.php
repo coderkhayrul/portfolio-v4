@@ -20,8 +20,9 @@ class PostController extends Controller
     public function index(): View
     {
         return view('admin.posts.index', [
-            'posts' => $this->posts->paginate([], 20),
+            'posts' => $this->posts->paginate([], 50),
             'categories' => $this->categoryTags->listCategories('post'),
+            'stats' => $this->posts->stats(),
         ]);
     }
 

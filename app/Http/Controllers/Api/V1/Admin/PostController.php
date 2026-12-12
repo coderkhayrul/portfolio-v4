@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Admin\BulkPostStatusRequest;
 use App\Http\Requests\V1\Admin\SavePostRequest;
 use App\Http\Resources\V1\PostResource;
 use App\Models\Post;
@@ -48,5 +49,19 @@ class PostController extends Controller
         $this->posts->delete($post);
 
         return response()->json(['message' => 'Post deleted.']);
+    }
+
+    public function bulk(BulkPostStatusRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $count = $this->posts->bulkAction(
+            array_map('intval', $validated['ids']),
+            (string) $validated['action'],
+        );
+
+        return response()->json([
+            'message' => "{$count} post(s) updated.",
+            'affected' => $count,
+        ]);
     }
 }

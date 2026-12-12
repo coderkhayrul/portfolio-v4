@@ -89,11 +89,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::apiResource('plans', ServicePlanController::class);
             Route::apiResource('faqs', FaqController::class);
             Route::apiResource('projects', ProjectController::class);
+            Route::post('/posts/bulk', [PostController::class, 'bulk'])->name('posts.bulk');
             Route::apiResource('posts', PostController::class);
             Route::apiResource('categories', CategoryController::class);
             Route::apiResource('tags', TagController::class);
             Route::apiResource('experiences', ExperienceController::class);
             Route::apiResource('skills', SkillController::class);
+            Route::post('/repositories/sync', [RepositoryController::class, 'sync'])->name('repositories.sync');
             Route::apiResource('repositories', RepositoryController::class);
             Route::apiResource('products', ProductController::class);
 

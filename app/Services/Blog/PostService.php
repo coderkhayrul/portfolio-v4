@@ -96,6 +96,54 @@ class PostService
     }
 
     /**
+     * @return array{total: int, published: int, draft: int, scheduled: int, total_views: int}
+     */
+    public function stats(): array
+    {
+        return [
+            'total' => Post::query()->count(),
+            'published' => Post::query()->where('status', 'published')->count(),
+            'draft' => Post::query()->where('status', 'draft')->count(),
+            'scheduled' => Post::query()->where('status', 'scheduled')->count(),
+            'total_views' => (int) Post::query()->sum('views_count'),
+        ];
+    }
+
+    /**
+     * @param  array<int, int>  $ids
+     */
+    public function bulkAction(array $ids, string $action): int
+    {
+        return DB::transaction(function () use ($ids, $action): int {
+            if ($action === 'delete') {
+                $posts = Post::query()->whereIn('id', $ids)->get();
+                foreach ($posts as $post) {
+                    $post->categories()->detach();
+                    $post->tags()->detach();
+                    $post->delete();
+                }
+
+                $this->activityLogs->record('Bulk deleted posts', count($ids).' posts removed', 'fa-regular fa-trash-can', 'rose');
+                $this->invalidatePortfolioCache();
+
+                return $posts->count();
+            }
+
+            $payload = ['status' => $action];
+            if ($action === 'published') {
+                $payload['published_at'] = now();
+            }
+
+            $affected = Post::query()->whereIn('id', $ids)->update($payload);
+
+            $this->activityLogs->record('Bulk updated posts', count($ids)." posts set to {$action}", 'fa-solid fa-pen-nib', 'sky');
+            $this->invalidatePortfolioCache();
+
+            return $affected;
+        });
+    }
+
+    /**
      * @return array{previous: ?Post, next: ?Post, related: Collection}
      */
     public function relatedAndAdjacent(Post $post): array

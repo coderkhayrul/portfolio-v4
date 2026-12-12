@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\HomeController;
@@ -70,9 +72,24 @@ Route::middleware(['auth', 'throttle:admin'])
                 Route::get('/{post}/edit', 'edit')->name('edit');
             });
 
+        Route::controller(AdminPageController::class)
+            ->prefix('pages')
+            ->name('pages.')
+            ->group(function (): void {
+                Route::get('/', 'index')->name('index');
+                Route::get('/{page}/edit', 'edit')->name('edit');
+            });
+
+        Route::controller(AdminServiceController::class)
+            ->prefix('services')
+            ->name('services.')
+            ->group(function (): void {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::get('/{service}/edit', 'edit')->name('edit');
+            });
+
         Route::controller(ModuleController::class)->group(function (): void {
-            Route::get('/pages', 'pages')->name('pages.index');
-            Route::get('/services', 'services')->name('services.index');
             Route::get('/taxonomies', 'taxonomies')->name('taxonomies.index');
             Route::get('/experiences', 'experiences')->name('experiences.index');
             Route::get('/skills', 'skills')->name('skills.index');
