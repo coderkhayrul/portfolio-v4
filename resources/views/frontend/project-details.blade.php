@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Multi-Vendor Marketplace — Case Study | Khayrul Islam Shanto')
-@section('meta_description', 'Case study: Multi-Vendor Marketplace built with Laravel, Vue.js, MySQL and Redis by Khayrul Islam Shanto.')
+@section('title', $project->title . ' — Case Study | ' . ($settings['owner_name'] ?? 'Khayrul Islam Shanto'))
+@section('meta_description', $project->summary)
+@section('og_image', asset($project->thumbnail ?: 'assets/frontend/img/projects/multi-vendor-marketplace.svg'))
 
 @section('content')
     <div class="read-progress" id="readProgress"></div>
@@ -16,36 +17,51 @@
           <i class="fa-solid fa-chevron-right"></i>
           <a href="{{ route('projects.index') }}">Projects</a>
           <i class="fa-solid fa-chevron-right"></i>
-          <span>Multi-Vendor Marketplace</span>
+          <span>{{ $project->title }}</span>
         </nav>
 
         <div class="row g-4 align-items-end">
           <div class="col-lg-8">
             <div class="d-flex flex-wrap gap-2 mb-3 reveal d1">
-              <span class="chip star"><i class="fa-solid fa-star"></i> Featured</span>
-              <span class="chip">// e-commerce</span>
+              @if ($project->is_flagship || $project->is_featured)
+                <span class="chip star"><i class="fa-solid fa-star"></i> {{ $project->is_flagship ? 'Flagship' : 'Featured' }}</span>
+              @endif
+              <span class="chip">// {{ strtolower($project->category?->name ?? 'project') }}</span>
               <span class="chip"><span class="pulse d-inline-block me-1" style="width:6px;height:6px"></span> Live</span>
             </div>
-            <h1 class="pd-title reveal d1">Multi-Vendor Marketplace<span class="text-accent">.</span></h1>
-            <p class="sec-sub reveal d2" style="max-width:680px">A complete marketplace platform where multiple sellers run their own stores &mdash; products, orders, payouts &mdash; while a central admin controls commissions, payments and delivery.</p>
+            <h1 class="pd-title reveal d1">{{ $project->title }}<span class="text-accent">.</span></h1>
+            <p class="sec-sub reveal d2" style="max-width:680px">{{ $project->summary }}</p>
           </div>
           <div class="col-lg-4 text-lg-end reveal d2">
             <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-              <a href="{{ route('home') }}#contact" class="btn btn-accent"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live Demo</a>
-              <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github me-2"></i>Source</a>
+              @if ($project->live_url)
+                <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="btn btn-accent"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live Demo</a>
+              @else
+                <a href="{{ route('home') }}#contact" class="btn btn-accent"><i class="fa-regular fa-paper-plane me-2"></i>Request Demo</a>
+              @endif
+              @if ($project->github_url)
+                <a href="{{ $project->github_url }}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-github me-2"></i>Source</a>
+              @endif
             </div>
           </div>
         </div>
 
         <div class="meta-strip reveal d3">
-          <div><small>Client</small><b>Retail Company</b></div>
-          <div><small>My Role</small><b>Architect &amp; Lead Dev</b></div>
-          <div><small>Timeline</small><b>4 Months</b></div>
-          <div><small>Year</small><b>2025</b></div>
-          <div><small>Team</small><b>4 People</b></div>
+          <div><small>Client</small><b>{{ $project->client ?? 'Confidential' }}</b></div>
+          <div><small>My Role</small><b>{{ $project->role ?? 'Architect & Lead Dev' }}</b></div>
+          <div><small>Timeline</small><b>{{ $project->timeline ?? '—' }}</b></div>
+          <div><small>Year</small><b>{{ $project->year ?? '2025' }}</b></div>
+          <div><small>Category</small><b>{{ $project->category?->name ?? 'Software' }}</b></div>
         </div>
       </div>
     </section>
+
+    @php
+      $gallery = $project->gallery_json ?: [
+        ['label' => $project->title, 'src' => $project->thumbnail ?: 'assets/frontend/img/projects/gallery-dashboard.svg', 'tint' => $project->thumb_tint ?: 't-lime', 'icon' => 'fa-gauge-high', 'path' => '/'],
+      ];
+      $firstSlide = $gallery[0];
+    @endphp
 
     <!-- =====================================================
          GALLERY
@@ -53,18 +69,28 @@
     <section class="pt-0 pb-5" id="gallery">
       <div class="container">
         <div class="gallery-main card-c reveal">
-          <div class="gallery-stage t-lime" id="galStage">
-            <img src="{{ asset('assets/frontend/img/projects/gallery-dashboard.svg') }}" alt="Admin Dashboard" id="galImg">
-            <span class="stage-label" id="galLabel"><i class="fa-solid fa-gauge-high me-2"></i>Admin Dashboard</span>
+          <div class="gallery-stage {{ $firstSlide['tint'] ?? 't-lime' }}" id="galStage">
+            <img src="{{ asset($firstSlide['src']) }}" alt="{{ $firstSlide['label'] }}" id="galImg">
+            <span class="stage-label" id="galLabel"><i class="fa-solid {{ $firstSlide['icon'] ?? 'fa-gauge-high' }} me-2"></i>{{ $firstSlide['label'] }}</span>
           </div>
         </div>
-        <div class="gallery-thumbs reveal d1">
-          <button class="g-thumb active" type="button" data-src="{{ asset('assets/frontend/img/projects/gallery-dashboard.svg') }}" data-tint="t-lime" data-label="Admin Dashboard" data-icon="fa-gauge-high" data-path="/admin"><span><img src="{{ asset('assets/frontend/img/projects/gallery-dashboard.svg') }}" alt="Dashboard" loading="lazy"></span>Dashboard</button>
-          <button class="g-thumb" type="button" data-src="{{ asset('assets/frontend/img/projects/gallery-vendor.svg') }}" data-tint="t-sky" data-label="Vendor Panel" data-icon="fa-store" data-path="/vendor"><span><img src="{{ asset('assets/frontend/img/projects/gallery-vendor.svg') }}" alt="Vendor Panel" loading="lazy"></span>Vendor Panel</button>
-          <button class="g-thumb" type="button" data-src="{{ asset('assets/frontend/img/projects/gallery-storefront.svg') }}" data-tint="t-rose" data-label="Storefront" data-icon="fa-bag-shopping" data-path="/"><span><img src="{{ asset('assets/frontend/img/projects/gallery-storefront.svg') }}" alt="Storefront" loading="lazy"></span>Storefront</button>
-          <button class="g-thumb" type="button" data-src="{{ asset('assets/frontend/img/projects/gallery-checkout.svg') }}" data-tint="t-violet" data-label="Checkout" data-icon="fa-credit-card" data-path="/checkout"><span><img src="{{ asset('assets/frontend/img/projects/gallery-checkout.svg') }}" alt="Checkout" loading="lazy"></span>Checkout</button>
-          <button class="g-thumb" type="button" data-src="{{ asset('assets/frontend/img/projects/gallery-orders.svg') }}" data-tint="t-amber" data-label="Order Tracking" data-icon="fa-truck-fast" data-path="/orders"><span><img src="{{ asset('assets/frontend/img/projects/gallery-orders.svg') }}" alt="Orders" loading="lazy"></span>Orders</button>
-        </div>
+        @if (count($gallery) > 1)
+          <div class="gallery-thumbs reveal d1">
+            @foreach ($gallery as $idx => $slide)
+              <button
+                class="g-thumb {{ $idx === 0 ? 'active' : '' }}"
+                type="button"
+                data-src="{{ asset($slide['src']) }}"
+                data-tint="{{ $slide['tint'] ?? 't-lime' }}"
+                data-label="{{ $slide['label'] }}"
+                data-icon="{{ $slide['icon'] ?? 'fa-gauge-high' }}"
+                data-path="{{ $slide['path'] ?? '/' }}"
+              >
+                <span><img src="{{ asset($slide['src']) }}" alt="{{ $slide['label'] }}" loading="lazy"></span>{{ $slide['label'] }}
+              </button>
+            @endforeach
+          </div>
+        @endif
       </div>
     </section>
 
@@ -74,130 +100,99 @@
     <section class="pt-0" id="case">
       <div class="container">
 
-        <!-- Mobile TOC -->
         <div class="toc-mobile d-lg-none" data-toc>
           <a href="#overview" class="active">Overview</a>
-          <a href="#problem">Problem</a>
-          <a href="#constraints">Constraints</a>
-          <a href="#approach">Approach</a>
-          <a href="#features">Features</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#outcome">Outcome</a>
-          <a href="#learnings">Learnings</a>
+          @if ($project->challenge)<a href="#problem">Challenge</a>@endif
+          @if ($project->approach)<a href="#approach">Approach</a>@endif
+          @if (!empty($project->architecture_json))<a href="#architecture">Architecture</a>@endif
+          @if ($project->outcome)<a href="#outcome">Outcome</a>@endif
         </div>
 
         <div class="row g-5">
-          <!-- Main content -->
           <div class="col-lg-8">
             <article class="case" data-progress>
 
               <div class="case-block" id="overview">
                 <div class="sec-label">01 &mdash; Overview</div>
                 <h2>Project overview</h2>
-                <p>The client was selling through a single online store and wanted to grow into a marketplace by inviting other sellers. They needed a platform where each vendor could manage their own products and orders, while the business kept full control over commissions, payments and delivery.</p>
-                <p>I was responsible for the <strong>software architecture</strong>, database design, leading a small development team and deploying the platform to production.</p>
-              </div>
-
-              <div class="case-block" id="problem">
-                <div class="sec-label">02 &mdash; The Problem</div>
-                <h2>What needed to be solved</h2>
-                <div class="pac-card problem">
-                  <i class="fa-solid fa-triangle-exclamation"></i>
-                  <div>
-                    <p class="mb-2">The existing store could not support multiple sellers. Orders, stock and payouts were managed manually in spreadsheets, which caused:</p>
-                    <ul class="case-list">
-                      <li>Overselling when stock was updated late</li>
-                      <li>Slow and error-prone vendor payout calculations</li>
-                      <li>No visibility into each vendor's sales and performance</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-block" id="constraints">
-                <div class="sec-label">03 &mdash; Constraints</div>
-                <h2>Constraints we worked within</h2>
-                <div class="row g-3">
-                  <div class="col-md-6"><div class="constraint"><i class="fa-regular fa-clock"></i><div><b>Tight timeline</b><span>Launch in 4 months, before the festive season.</span></div></div></div>
-                  <div class="col-md-6"><div class="constraint"><i class="fa-solid fa-database"></i><div><b>Existing data</b><span>Migrate products, customers and orders without downtime.</span></div></div></div>
-                  <div class="col-md-6"><div class="constraint"><i class="fa-solid fa-mobile-screen"></i><div><b>Mobile-first users</b><span>Most customers shop from low-end mobile devices.</span></div></div></div>
-                  <div class="col-md-6"><div class="constraint"><i class="fa-solid fa-wallet"></i><div><b>Budget</b><span>Run on an affordable VPS, not expensive cloud services.</span></div></div></div>
-                </div>
-              </div>
-
-              <div class="case-block" id="approach">
-                <div class="sec-label">04 &mdash; My Approach</div>
-                <h2>How I solved it</h2>
-                <div class="approach-steps">
-                  <div class="a-step"><span>01</span><div><b>Modular architecture</b><p>Split the system into Catalog, Orders, Vendors, Payments and Shipping modules using a service &amp; repository layer to keep code clean and testable.</p></div></div>
-                  <div class="a-step"><span>02</span><div><b>Reliable stock handling</b><p>Used database transactions and row locking with stock reservation at checkout, so the same item can never be sold twice.</p></div></div>
-                  <div class="a-step"><span>03</span><div><b>Automated payouts</b><p>Commission rules per category and vendor, with scheduled jobs that calculate payouts and generate statements automatically.</p></div></div>
-                  <div class="a-step"><span>04</span><div><b>Speed &amp; scale</b><p>Redis caching, queued emails and notifications, optimised queries and Cloudflare CDN for fast pages on mobile networks.</p></div></div>
-                </div>
-              </div>
-
-              <div class="case-block" id="features">
-                <div class="sec-label">05 &mdash; Key Features</div>
-                <h2>What the platform does</h2>
-                <div class="row g-3">
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-store"></i><b>Vendor stores</b><span>Each seller gets a branded store page and own dashboard.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-percent"></i><b>Commission engine</b><span>Flexible commission by vendor, category or product.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-credit-card"></i><b>Payment gateway</b><span>Online payments plus cash on delivery support.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-truck-fast"></i><b>Courier integration</b><span>Automatic parcel booking and live order tracking.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-boxes-stacked"></i><b>Inventory control</b><span>Real-time stock, low-stock alerts and variants.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-user-shield"></i><b>Roles &amp; permissions</b><span>Granular access for admins, staff and vendors.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-ticket"></i><b>Coupons &amp; campaigns</b><span>Flash sales, vouchers and vendor-level discounts.</span></div></div>
-                  <div class="col-sm-6"><div class="feature"><i class="fa-solid fa-chart-pie"></i><b>Reports</b><span>Sales, payout and vendor performance analytics.</span></div></div>
-                </div>
-              </div>
-
-              <div class="case-block" id="architecture">
-                <div class="sec-label">06 &mdash; Architecture</div>
-                <h2>System architecture</h2>
-                <div class="terminal">
-                  <div class="terminal-bar"><span class="r"></span><span class="y"></span><span class="g"></span><small>architecture.txt</small></div>
-                  <div class="terminal-body arch">
-                    <div class="arch-layer"><span class="al-name">client</span><div class="al-items"><span>Storefront</span><span>Vendor Panel</span><span>Admin Panel</span></div></div>
-                    <div class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></div>
-                    <div class="arch-layer"><span class="al-name">edge</span><div class="al-items"><span>Cloudflare CDN</span><span>SSL</span><span>Nginx</span></div></div>
-                    <div class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></div>
-                    <div class="arch-layer hl"><span class="al-name">app</span><div class="al-items"><span>Laravel</span><span>Services</span><span>Repositories</span><span>REST API</span></div></div>
-                    <div class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></div>
-                    <div class="arch-layer"><span class="al-name">data</span><div class="al-items"><span>MySQL</span><span>Redis Cache</span><span>Queue Workers</span></div></div>
-                    <div class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></div>
-                    <div class="arch-layer"><span class="al-name">external</span><div class="al-items"><span>Payment Gateway</span><span>Courier API</span><span>SMS / Email</span></div></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="case-block" id="outcome">
-                <div class="sec-label">07 &mdash; Outcome</div>
-                <h2>Results</h2>
-                <div class="row g-3 mb-4">
-                  <div class="col-6 col-md-3"><div class="card-c stat stat-sm text-center"><div class="num"><span class="counter" data-count="120">0</span><span>+</span></div><p>Active vendors</p></div></div>
-                  <div class="col-6 col-md-3"><div class="card-c stat stat-sm text-center"><div class="num"><span class="counter" data-count="10">0</span><span>k+</span></div><p>Products</p></div></div>
-                  <div class="col-6 col-md-3"><div class="card-c stat stat-sm text-center"><div class="num"><span class="counter" data-count="3">0</span><span>x</span></div><p>Faster pages</p></div></div>
-                  <div class="col-6 col-md-3"><div class="card-c stat stat-sm text-center"><div class="num"><span class="counter" data-count="0">0</span></div><p>Oversold orders</p></div></div>
-                </div>
-                <div class="pac-card outcome">
-                  <i class="fa-solid fa-circle-check"></i>
-                  <ul class="case-list mb-0">
-                    <li>Launched on time, before the festive season sales.</li>
-                    <li>Vendor payouts became fully automated &mdash; no more spreadsheets.</li>
-                    <li>The admin team now sees every vendor's performance in real time.</li>
+                <p>{{ $project->summary }}</p>
+                @if (!empty($project->highlights_json))
+                  <ul class="case-list">
+                    @foreach ($project->highlights_json as $highlight)
+                      <li>{{ $highlight }}</li>
+                    @endforeach
                   </ul>
-                </div>
+                @endif
               </div>
 
-              <div class="case-block" id="learnings">
-                <div class="sec-label">08 &mdash; Learnings</div>
-                <h2>What I learned</h2>
-                <blockquote class="pull-quote">
-                  <i class="fa-solid fa-quote-left"></i>
-                  Designing the data model for money and stock first &mdash; before writing any UI &mdash; saved weeks of rework later.
-                </blockquote>
-                <p>Clear module boundaries also made it easy for the team to work in parallel, and the same foundation can now be reused for future e-commerce projects.</p>
-              </div>
+              @if ($project->challenge)
+                <div class="case-block" id="problem">
+                  <div class="sec-label">02 &mdash; The Challenge</div>
+                  <h2>What needed to be solved</h2>
+                  <div class="pac-card problem">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div><p class="mb-0">{{ $project->challenge }}</p></div>
+                  </div>
+                </div>
+              @endif
+
+              @if ($project->approach)
+                <div class="case-block" id="approach">
+                  <div class="sec-label">03 &mdash; My Approach</div>
+                  <h2>How I solved it</h2>
+                  <p>{{ $project->approach }}</p>
+                </div>
+              @endif
+
+              @if (!empty($project->architecture_json))
+                <div class="case-block" id="architecture">
+                  <div class="sec-label">04 &mdash; Architecture</div>
+                  <h2>System architecture</h2>
+                  <div class="terminal">
+                    <div class="terminal-bar"><span class="r"></span><span class="y"></span><span class="g"></span><small>architecture.txt</small></div>
+                    <div class="terminal-body arch">
+                      @foreach ($project->architecture_json as $layerIdx => $layer)
+                        @if ($layerIdx > 0)
+                          <div class="arch-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                        @endif
+                        <div class="arch-layer {{ ($layer['layer'] ?? '') === 'app' ? 'hl' : '' }}">
+                          <span class="al-name">{{ $layer['layer'] ?? 'layer' }}</span>
+                          <div class="al-items">
+                            @foreach ($layer['items'] ?? [] as $item)
+                              <span>{{ $item }}</span>
+                            @endforeach
+                          </div>
+                        </div>
+                      @endforeach
+                    </div>
+                  </div>
+                </div>
+              @endif
+
+              @if ($project->outcome || !empty($project->metrics_json))
+                <div class="case-block" id="outcome">
+                  <div class="sec-label">05 &mdash; Outcome</div>
+                  <h2>Results</h2>
+                  @if (!empty($project->metrics_json))
+                    <div class="row g-3 mb-4">
+                      @foreach ($project->metrics_json as $metric)
+                        <div class="col-6 col-md-3">
+                          <div class="card-c stat stat-sm text-center">
+                            <div class="num">{{ $metric['value'] }}</div>
+                            <p>{{ $metric['label'] }}</p>
+                          </div>
+                        </div>
+                      @endforeach
+                    </div>
+                  @endif
+                  @if ($project->outcome)
+                    <div class="pac-card outcome">
+                      <i class="fa-solid fa-circle-check"></i>
+                      <p class="mb-0">{{ $project->outcome }}</p>
+                    </div>
+                  @endif
+                </div>
+              @endif
 
               <!-- Share -->
               <div class="share-bar">
@@ -217,40 +212,36 @@
             <aside class="pd-sidebar">
               <div class="card-c side-card">
                 <h6 class="side-title">// project info</h6>
-                <div class="info-row"><span><i class="fa-regular fa-user"></i>Client</span><b>Retail Company</b></div>
-                <div class="info-row"><span><i class="fa-solid fa-user-gear"></i>Role</span><b>Architect &amp; Lead</b></div>
-                <div class="info-row"><span><i class="fa-regular fa-calendar"></i>Duration</span><b>4 Months</b></div>
-                <div class="info-row"><span><i class="fa-solid fa-layer-group"></i>Category</span><b>E-Commerce</b></div>
-                <div class="info-row"><span><i class="fa-solid fa-signal"></i>Status</span><b class="text-accent">Live</b></div>
-                <h6 class="side-title mt-4">// tech stack</h6>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="skill-tag m-0"><i class="fa-brands fa-laravel" style="color:#ff2d20"></i>Laravel</span>
-                  <span class="skill-tag m-0"><i class="fa-brands fa-vuejs" style="color:#42b883"></i>Vue.js</span>
-                  <span class="skill-tag m-0"><i class="fa-solid fa-database" style="color:#4479a1"></i>MySQL</span>
-                  <span class="skill-tag m-0"><i class="fa-solid fa-bolt" style="color:#dc382d"></i>Redis</span>
-                  <span class="skill-tag m-0"><i class="fa-brands fa-bootstrap" style="color:#7952b3"></i>Bootstrap</span>
-                  <span class="skill-tag m-0"><i class="fa-brands fa-cloudflare" style="color:#f38020"></i>Cloudflare</span>
-                </div>
+                <div class="info-row"><span><i class="fa-regular fa-user"></i>Client</span><b>{{ $project->client ?? 'Confidential' }}</b></div>
+                <div class="info-row"><span><i class="fa-solid fa-user-gear"></i>Role</span><b>{{ $project->role ?? 'Architect & Lead' }}</b></div>
+                <div class="info-row"><span><i class="fa-regular fa-calendar"></i>Duration</span><b>{{ $project->timeline ?? '—' }}</b></div>
+                <div class="info-row"><span><i class="fa-solid fa-layer-group"></i>Category</span><b>{{ $project->category?->name ?? 'Software' }}</b></div>
+                <div class="info-row"><span><i class="fa-solid fa-signal"></i>Status</span><b class="text-accent">{{ ucfirst($project->status) }}</b></div>
+                @if (!empty($project->tech_stack_json))
+                  <h6 class="side-title mt-4">// tech stack</h6>
+                  <div class="d-flex flex-wrap gap-2">
+                    @foreach ($project->tech_stack_json as $tech)
+                      <span class="skill-tag m-0">{{ $tech }}</span>
+                    @endforeach
+                  </div>
+                @endif
               </div>
 
               <div class="card-c side-card d-none d-lg-block">
                 <h6 class="side-title">// on this page</h6>
                 <nav class="toc" data-toc>
                   <a href="#overview" class="active">Overview</a>
-                  <a href="#problem">The Problem</a>
-                  <a href="#constraints">Constraints</a>
-                  <a href="#approach">My Approach</a>
-                  <a href="#features">Key Features</a>
-                  <a href="#architecture">Architecture</a>
-                  <a href="#outcome">Outcome</a>
-                  <a href="#learnings">Learnings</a>
+                  @if ($project->challenge)<a href="#problem">The Challenge</a>@endif
+                  @if ($project->approach)<a href="#approach">My Approach</a>@endif
+                  @if (!empty($project->architecture_json))<a href="#architecture">Architecture</a>@endif
+                  @if ($project->outcome)<a href="#outcome">Outcome</a>@endif
                 </nav>
               </div>
 
               <div class="side-cta">
                 <i class="fa-solid fa-rocket"></i>
                 <h5>Need something similar?</h5>
-                <p>I can build a marketplace or online store tailored to your business.</p>
+                <p>I can build a custom application or online store tailored to your business.</p>
                 <a href="{{ route('home') }}#contact" class="btn btn-dark w-100">Let's talk <i class="fa-solid fa-arrow-right ms-1"></i></a>
               </div>
             </aside>
@@ -259,75 +250,67 @@
 
         <!-- Prev / Next -->
         <div class="pn-nav">
-          <a href="{{ route('projects.show', 'real-estate-listing-portal') }}" class="pn-item">
-            <small><i class="fa-solid fa-arrow-left me-2"></i>Previous project</small>
-            <b>Real Estate Listing Portal</b>
-          </a>
+          @if ($previousProject)
+            <a href="{{ route('projects.show', $previousProject->slug) }}" class="pn-item">
+              <small><i class="fa-solid fa-arrow-left me-2"></i>Previous project</small>
+              <b>{{ $previousProject->title }}</b>
+            </a>
+          @else
+            <a href="{{ route('projects.index') }}" class="pn-item">
+              <small><i class="fa-solid fa-arrow-left me-2"></i>Portfolio</small>
+              <b>All Projects</b>
+            </a>
+          @endif
           <a href="{{ route('projects.index') }}" class="pn-all" aria-label="All projects" title="All projects"><i class="fa-solid fa-grip"></i></a>
-          <a href="{{ route('projects.show', 'customer-ledger-accounting') }}" class="pn-item text-end">
-            <small>Next project<i class="fa-solid fa-arrow-right ms-2"></i></small>
-            <b>Customer Ledger &amp; Accounting</b>
-          </a>
+          @if ($nextProject)
+            <a href="{{ route('projects.show', $nextProject->slug) }}" class="pn-item text-end">
+              <small>Next project<i class="fa-solid fa-arrow-right ms-2"></i></small>
+              <b>{{ $nextProject->title }}</b>
+            </a>
+          @else
+            <a href="{{ route('home') }}#contact" class="pn-item text-end">
+              <small>Start yours<i class="fa-solid fa-arrow-right ms-2"></i></small>
+              <b>Hire Me</b>
+            </a>
+          @endif
         </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         RELATED PROJECTS
-    ====================================================== -->
-    <section class="band" id="related">
-      <div class="container">
-        <div class="row align-items-end mb-5 g-3">
-          <div class="col-lg-7">
-            <div class="sec-label reveal">More work</div>
-            <h2 class="sec-title reveal d1">Related projects</h2>
+    @if ($relatedProjects->isNotEmpty())
+      <!-- =====================================================
+           RELATED PROJECTS
+      ====================================================== -->
+      <section class="band" id="related">
+        <div class="container">
+          <div class="row align-items-end mb-5 g-3">
+            <div class="col-lg-7">
+              <div class="sec-label reveal">More work</div>
+              <h2 class="sec-title reveal d1">Related projects</h2>
+            </div>
+            <div class="col-lg-5 text-lg-end reveal d2">
+              <span class="swipe-hint"><i class="fa-solid fa-hand-pointer"></i> swipe to explore</span>
+              <a href="{{ route('projects.index') }}" class="link-arrow d-none d-md-inline-flex">All projects <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
           </div>
-          <div class="col-lg-5 text-lg-end reveal d2">
-            <span class="swipe-hint"><i class="fa-solid fa-hand-pointer"></i> swipe to explore</span>
-            <a href="{{ route('projects.index') }}" class="link-arrow d-none d-md-inline-flex">All projects <i class="fa-solid fa-arrow-right"></i></a>
+          <div class="row g-4 swipe-row">
+            @foreach ($relatedProjects as $index => $rel)
+              <div class="col-md-6 col-lg-4 reveal d{{ $index % 3 }}">
+                <div class="card-c card-lift project-card">
+                  <a href="{{ route('projects.show', $rel->slug) }}" class="thumb {{ $rel->thumb_tint ?: 't-rose' }}">
+                    <img src="{{ asset($rel->thumbnail ?: 'assets/frontend/img/projects/fashion-store.svg') }}" alt="{{ $rel->title }}" loading="lazy">
+                  </a>
+                  <div class="project-body">
+                    <div class="project-top"><span class="project-cat">// {{ strtolower($rel->category?->name ?? 'project') }}</span><span class="project-year">{{ $rel->year }}</span></div>
+                    <h5><a href="{{ route('projects.show', $rel->slug) }}">{{ $rel->title }}</a></h5>
+                    <p>{{ $rel->summary }}</p>
+                    <a href="{{ route('projects.show', $rel->slug) }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+                </div>
+              </div>
+            @endforeach
           </div>
         </div>
-        <div class="row g-4 swipe-row">
-          <div class="col-md-6 col-lg-4 reveal">
-            <div class="card-c card-lift project-card">
-              <a href="{{ route('projects.show', 'fashion-online-store') }}" class="thumb t-rose">
-                <img src="{{ asset('assets/frontend/img/projects/fashion-store.svg') }}" alt="Fashion Online Store" loading="lazy">
-              </a>
-              <div class="project-body">
-                <div class="project-top"><span class="project-cat">// e-commerce</span><span class="project-year">2024</span></div>
-                <h5><a href="{{ route('projects.show', 'fashion-online-store') }}">Fashion Online Store</a></h5>
-                <p>Mobile-first store with variants, wishlist, coupons and order tracking.</p>
-                <a href="{{ route('projects.show', 'fashion-online-store') }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 reveal d1">
-            <div class="card-c card-lift project-card">
-              <a href="{{ route('projects.show', 'grocery-delivery-platform') }}" class="thumb t-amber">
-                <img src="{{ asset('assets/frontend/img/projects/grocery-delivery.svg') }}" alt="Grocery Delivery Platform" loading="lazy">
-              </a>
-              <div class="project-body">
-                <div class="project-top"><span class="project-cat">// e-commerce</span><span class="project-year">2024</span></div>
-                <h5><a href="{{ route('projects.show', 'grocery-delivery-platform') }}">Grocery Delivery Platform</a></h5>
-                <p>Delivery zones, time slots, wallet and courier tracking.</p>
-                <a href="{{ route('projects.show', 'grocery-delivery-platform') }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 reveal d2">
-            <div class="card-c card-lift project-card">
-              <a href="{{ route('projects.show', 'inventory-pos-system') }}" class="thumb t-violet">
-                <img src="{{ asset('assets/frontend/img/projects/inventory-pos.svg') }}" alt="Inventory &amp; POS System" loading="lazy">
-              </a>
-              <div class="project-body">
-                <div class="project-top"><span class="project-cat">// custom app</span><span class="project-year">2025</span></div>
-                <h5><a href="{{ route('projects.show', 'inventory-pos-system') }}">Inventory &amp; POS System</a></h5>
-                <p>Barcode POS with stock control, purchases and daily reports.</p>
-                <a href="{{ route('projects.show', 'inventory-pos-system') }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    @endif
 @endsection

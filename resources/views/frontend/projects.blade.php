@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Projects — Khayrul Islam Shanto | Laravel & E-Commerce Portfolio')
-@section('meta_description', 'Projects by Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.')
+@section('title', $page->meta_title ?? 'Projects — Khayrul Islam Shanto | Laravel & E-Commerce Portfolio')
+@section('meta_description', $page->meta_description ?? 'E-commerce platforms, custom business applications, websites and open-source tools built by Khayrul Islam Shanto.')
 
 @section('content')
     <!-- =====================================================
@@ -22,53 +22,59 @@
           </div>
           <div class="col-lg-5 reveal d2">
             <div class="hero-stats">
-              <div><b><span class="counter" data-count="12">0</span></b><small>Showcased</small></div>
-              <div><b><span class="counter" data-count="50">0</span><span>+</span></b><small>Delivered</small></div>
-              <div><b><span class="counter" data-count="4">0</span></b><small>Categories</small></div>
+              <div><b><span class="counter" data-count="{{ $projects->count() }}">0</span></b><small>Showcased</small></div>
+              <div><b><span class="counter" data-count="{{ (int) preg_replace('/\D+/', '', (string) ($settings['projects_delivered'] ?? '50')) }}">0</span><span>+</span></b><small>Delivered</small></div>
+              <div><b><span class="counter" data-count="{{ $categories->count() }}">0</span></b><small>Categories</small></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================
-         FEATURED
-    ====================================================== -->
-    <section class="pt-0 pb-5" id="featured">
-      <div class="container">
-        <div class="card-c flagship reveal">
-          <div class="row g-0">
-            <div class="col-lg-6">
-              <div class="flagship-body">
-                <span class="chip star mb-3"><i class="fa-solid fa-star"></i> Featured Case Study</span>
-                <h2 class="fw-bold mb-2" style="letter-spacing:-.02em">Multi-Vendor Marketplace</h2>
-                <p class="text-muted-c">A complete marketplace platform where multiple sellers manage their own stores, products, orders and payouts &mdash; with a central admin controlling everything.</p>
-                <div class="row g-3 my-3">
-                  <div class="col-6"><div class="mini-fact"><small>Role</small><b>Architect &amp; Lead Dev</b></div></div>
-                  <div class="col-6"><div class="mini-fact"><small>Type</small><b>E-Commerce</b></div></div>
-                  <div class="col-6"><div class="mini-fact"><small>Year</small><b>2025</b></div></div>
-                  <div class="col-6"><div class="mini-fact"><small>Stack</small><b>Laravel &middot; Vue</b></div></div>
-                </div>
-                <ul class="mb-4">
-                  <li><i class="fa-solid fa-check"></i>Vendor dashboard with commission &amp; payout system</li>
-                  <li><i class="fa-solid fa-check"></i>Payment gateway &amp; courier API integration</li>
-                  <li><i class="fa-solid fa-check"></i>Inventory, coupons, reports &amp; role permissions</li>
-                </ul>
-                <div class="d-flex flex-wrap gap-3">
-                  <a href="{{ route('projects.show', 'multi-vendor-marketplace') }}" class="btn btn-accent">Read Case Study <i class="fa-solid fa-arrow-right ms-1"></i></a>
-                  <a href="{{ route('projects.show', 'multi-vendor-marketplace') }}" class="btn btn-ghost"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live Demo</a>
+    @if ($flagshipProject)
+      <!-- =====================================================
+           FEATURED
+      ====================================================== -->
+      <section class="pt-0 pb-5" id="featured">
+        <div class="container">
+          <div class="card-c flagship reveal">
+            <div class="row g-0">
+              <div class="col-lg-6">
+                <div class="flagship-body">
+                  <span class="chip star mb-3"><i class="fa-solid fa-star"></i> Featured Case Study</span>
+                  <h2 class="fw-bold mb-2" style="letter-spacing:-.02em">{{ $flagshipProject->title }}</h2>
+                  <p class="text-muted-c">{{ $flagshipProject->summary }}</p>
+                  <div class="row g-3 my-3">
+                    <div class="col-6"><div class="mini-fact"><small>Role</small><b>{{ $flagshipProject->role ?? 'Architect & Lead Dev' }}</b></div></div>
+                    <div class="col-6"><div class="mini-fact"><small>Type</small><b>{{ $flagshipProject->category?->name ?? 'E-Commerce' }}</b></div></div>
+                    <div class="col-6"><div class="mini-fact"><small>Year</small><b>{{ $flagshipProject->year ?? '2025' }}</b></div></div>
+                    <div class="col-6"><div class="mini-fact"><small>Stack</small><b>{{ implode(' · ', array_slice($flagshipProject->tech_stack_json ?? ['Laravel'], 0, 2)) }}</b></div></div>
+                  </div>
+                  @if (!empty($flagshipProject->highlights_json))
+                    <ul class="mb-4">
+                      @foreach ($flagshipProject->highlights_json as $highlight)
+                        <li><i class="fa-solid fa-check"></i>{{ $highlight }}</li>
+                      @endforeach
+                    </ul>
+                  @endif
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ route('projects.show', $flagshipProject->slug) }}" class="btn btn-accent">Read Case Study <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    @if ($flagshipProject->live_url)
+                      <a href="{{ $flagshipProject->live_url }}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live Demo</a>
+                    @endif
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="thumb lg t-lime">
-                <img src="{{ asset('assets/frontend/img/projects/multi-vendor-marketplace.svg') }}" alt="Multi-Vendor" loading="lazy">
+              <div class="col-lg-6">
+                <div class="thumb lg {{ $flagshipProject->thumb_tint ?: 't-lime' }}">
+                  <img src="{{ asset($flagshipProject->thumbnail ?: 'assets/frontend/img/projects/multi-vendor-marketplace.svg') }}" alt="{{ $flagshipProject->title }}" loading="lazy">
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    @endif
 
     <!-- =====================================================
          ALL PROJECTS
@@ -97,11 +103,11 @@
             </div>
             <div class="col-lg-7 order-lg-1">
               <div class="filter-bar">
-                <button class="filter-btn active" type="button" data-filter="all">All<span class="cnt">12</span></button>
-                <button class="filter-btn" type="button" data-filter="ecommerce">E-Commerce<span class="cnt">3</span></button>
-                <button class="filter-btn" type="button" data-filter="app">Custom App<span class="cnt">4</span></button>
-                <button class="filter-btn" type="button" data-filter="web">Website<span class="cnt">3</span></button>
-                <button class="filter-btn" type="button" data-filter="oss">Open Source<span class="cnt">2</span></button>
+                <button class="filter-btn active" type="button" data-filter="all">All<span class="cnt">{{ $projects->count() }}</span></button>
+                @foreach ($categories as $category)
+                  @php $catCount = $projects->where('category_id', $category->id)->count(); @endphp
+                  <button class="filter-btn" type="button" data-filter="{{ $category->slug }}">{{ $category->name }}<span class="cnt">{{ $catCount }}</span></button>
+                @endforeach
               </div>
             </div>
           </div>
@@ -109,46 +115,35 @@
       </div>
 
       <div class="container">
-        <div class="result-line" id="resultLine">showing <b>12</b> projects</div>
-        <div class="row g-4" id="workGrid">
-          @php
-            $projects = [
-              ['slug' => 'multi-vendor-marketplace', 'cat' => 'ecommerce', 'catLabel' => '// e-commerce', 'year' => '2025', 'title' => 'Multi-Vendor Marketplace', 'order' => 0, 'tint' => 't-lime', 'img' => 'multi-vendor-marketplace.svg', 'badge' => 'FEATURED', 'badgeHot' => true, 'desc' => 'Marketplace where sellers run their own stores with commission, payouts and a powerful admin panel.', 'tags' => ['Laravel', 'Vue.js', 'MySQL', 'Redis']],
-              ['slug' => 'customer-ledger-accounting', 'cat' => 'app', 'catLabel' => '// custom app', 'year' => '2026', 'title' => 'Customer Ledger & Accounting', 'order' => 1, 'tint' => 't-sky', 'img' => 'customer-ledger.svg', 'badge' => 'NEW', 'badgeHot' => true, 'desc' => 'Customer due tracking, payments, invoices and printable ledger statements for small businesses.', 'tags' => ['Laravel', 'jQuery', 'Ajax']],
-              ['slug' => 'inventory-pos-system', 'cat' => 'app', 'catLabel' => '// custom app', 'year' => '2025', 'title' => 'Inventory & POS System', 'order' => 2, 'tint' => 't-violet', 'img' => 'inventory-pos.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Point-of-sale with barcode, stock control, purchases, returns and daily sales reports.', 'tags' => ['Laravel', 'Bootstrap', 'MySQL']],
-              ['slug' => 'fashion-online-store', 'cat' => 'ecommerce', 'catLabel' => '// e-commerce', 'year' => '2024', 'title' => 'Fashion Online Store', 'order' => 3, 'tint' => 't-rose', 'img' => 'fashion-store.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Mobile-first store with product variants, wishlist, coupons, payment gateway and order tracking.', 'tags' => ['Laravel', 'Tailwind', 'MySQL']],
-              ['slug' => 'grocery-delivery-platform', 'cat' => 'ecommerce', 'catLabel' => '// e-commerce', 'year' => '2024', 'title' => 'Grocery Delivery Platform', 'order' => 4, 'tint' => 't-amber', 'img' => 'grocery-delivery.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Online grocery with delivery zones, time slots, wallet and courier tracking.', 'tags' => ['Laravel', 'REST API', 'Vue.js']],
-              ['slug' => 'business-erp-dashboard', 'cat' => 'app', 'catLabel' => '// custom app', 'year' => '2024', 'title' => 'Business ERP Dashboard', 'order' => 5, 'tint' => 't-sky', 'img' => 'erp-dashboard.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'HR, payroll, accounts and CRM modules in one dashboard with role-based permissions.', 'tags' => ['Laravel', 'Vue.js', 'API']],
-              ['slug' => 'laravel-ecommerce-starter', 'cat' => 'oss', 'catLabel' => '// open source', 'year' => '2025', 'title' => 'Laravel E-Commerce Starter', 'order' => 6, 'tint' => 't-lime', 'img' => 'laravel-ecommerce-starter.svg', 'badge' => 'OPEN SOURCE', 'badgeHot' => false, 'desc' => 'Open-source starter kit for building online stores quickly with Laravel and Bootstrap.', 'tags' => ['Laravel', 'Open Source']],
-              ['slug' => 'corporate-company-website', 'cat' => 'web', 'catLabel' => '// website', 'year' => '2023', 'title' => 'Corporate Company Website', 'order' => 7, 'tint' => 't-amber', 'img' => 'corporate-website.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'SEO-friendly corporate site with CMS, blog, careers and multi-language support.', 'tags' => ['Laravel', 'Bootstrap']],
-              ['slug' => 'education-lms-portal', 'cat' => 'web', 'catLabel' => '// website', 'year' => '2023', 'title' => 'Education & LMS Portal', 'order' => 8, 'tint' => 't-violet', 'img' => 'lms-portal.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Courses, enrolment, online exams, results and auto-generated certificates.', 'tags' => ['Laravel', 'jQuery', 'MySQL']],
-              ['slug' => 'clinic-management-system', 'cat' => 'app', 'catLabel' => '// custom app', 'year' => '2022', 'title' => 'Clinic Management System', 'order' => 9, 'tint' => 't-rose', 'img' => 'clinic-management.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Appointments, patient records, prescriptions and billing for clinics.', 'tags' => ['Laravel', 'Ajax', 'Bootstrap']],
-              ['slug' => 'courier-api-wrapper', 'cat' => 'oss', 'catLabel' => '// open source', 'year' => '2024', 'title' => 'Courier API Wrapper', 'order' => 10, 'tint' => 't-sky', 'img' => 'courier-api.svg', 'badge' => 'OPEN SOURCE', 'badgeHot' => false, 'desc' => 'Unified PHP package for integrating popular Bangladeshi courier services.', 'tags' => ['PHP', 'Package']],
-              ['slug' => 'real-estate-listing-portal', 'cat' => 'web', 'catLabel' => '// website', 'year' => '2022', 'title' => 'Real Estate Listing Portal', 'order' => 11, 'tint' => 't-lime', 'img' => 'real-estate-portal.svg', 'badge' => null, 'badgeHot' => false, 'desc' => 'Property listings with advanced search, map view, agent profiles and enquiries.', 'tags' => ['Laravel', 'Vue.js']],
-            ];
-          @endphp
-
-          @foreach ($projects as $project)
-            <div class="col-md-6 col-lg-4 project-item" data-cat="{{ $project['cat'] }}" data-year="{{ $project['year'] }}" data-title="{{ $project['title'] }}" data-order="{{ $project['order'] }}">
+        <div class="result-line" id="resultLine">showing <b>{{ $projects->count() }}</b> projects</div>
+        <div class="row g-4" id="workGrid" data-endpoint="{{ route('api.v1.projects.index') }}">
+          @foreach ($projects as $index => $project)
+            <div class="col-md-6 col-lg-4 project-item" data-cat="{{ $project->category?->slug ?? 'all' }}" data-year="{{ $project->year ?? '2025' }}" data-title="{{ $project->title }}" data-order="{{ $index }}">
               <div class="card-c card-lift project-card">
-                <a href="{{ route('projects.show', $project['slug']) }}" class="thumb {{ $project['tint'] }}">
-                  <img src="{{ asset('assets/frontend/img/projects/' . $project['img']) }}" alt="{{ $project['title'] }}" loading="lazy">
-                  @if ($project['badge'])
-                    <span class="p-badge {{ $project['badgeHot'] ? 'hot' : '' }}">{{ $project['badge'] }}</span>
+                <a href="{{ route('projects.show', $project->slug) }}" class="thumb {{ $project->thumb_tint ?: 't-lime' }}">
+                  <img src="{{ asset($project->thumbnail ?: 'assets/frontend/img/projects/multi-vendor-marketplace.svg') }}" alt="{{ $project->title }}" loading="lazy">
+                  @if ($project->is_flagship)
+                    <span class="p-badge hot">FEATURED</span>
+                  @elseif ($project->category?->slug === 'open-source')
+                    <span class="p-badge">OPEN SOURCE</span>
                   @endif
                 </a>
                 <div class="project-body">
-                  <div class="project-top"><span class="project-cat">{{ $project['catLabel'] }}</span><span class="project-year">{{ $project['year'] }}</span></div>
-                  <h5><a href="{{ route('projects.show', $project['slug']) }}">{{ $project['title'] }}</a></h5>
-                  <p>{{ $project['desc'] }}</p>
-                  <div class="d-flex flex-wrap gap-2 mb-3">
-                    @foreach ($project['tags'] as $tag)
-                      <span class="chip">{{ $tag }}</span>
-                    @endforeach
-                  </div>
+                  <div class="project-top"><span class="project-cat">// {{ strtolower($project->category?->name ?? 'project') }}</span><span class="project-year">{{ $project->year ?? '2025' }}</span></div>
+                  <h5><a href="{{ route('projects.show', $project->slug) }}">{{ $project->title }}</a></h5>
+                  <p>{{ $project->summary }}</p>
+                  @if (!empty($project->tech_stack_json))
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      @foreach (array_slice($project->tech_stack_json, 0, 4) as $tech)
+                        <span class="chip">{{ $tech }}</span>
+                      @endforeach
+                    </div>
+                  @endif
                   <div class="project-actions">
-                    <a href="{{ route('projects.show', $project['slug']) }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="{{ route('projects.show', $project['slug']) }}" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <a href="{{ route('projects.show', $project->slug) }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                    @if ($project->live_url)
+                      <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    @endif
                   </div>
                 </div>
               </div>
@@ -170,7 +165,7 @@
     </section>
 
     <!-- =====================================================
-         INDUSTRIES
+         INDUSTRIES + CTA
     ====================================================== -->
     <section class="band" id="industries">
       <div class="container">
@@ -194,9 +189,6 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         CTA
-    ====================================================== -->
     <section>
       <div class="container">
         <div class="cta-band reveal">

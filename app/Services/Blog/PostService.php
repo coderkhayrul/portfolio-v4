@@ -54,6 +54,64 @@ class PostService
             ->firstOrFail();
     }
 
+    public function featured(): ?Post
+    {
+        return Post::query()
+            ->with(['category', 'tags'])
+            ->where('status', 'published')
+            ->orderByDesc('is_featured')
+            ->latest('published_at')
+            ->first();
+    }
+
+    public function popular(int $limit = 3, ?int $excludeId = null): \Illuminate\Database\Eloquent\Collection
+    {
+        return Post::query()
+            ->with('category')
+            ->where('status', 'published')
+            ->when($excludeId !== null, fn ($query) => $query->where('id', '!=', $excludeId))
+            ->orderByDesc('views_count')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function incrementViews(Post $post): void
+    {
+        $post->increment('views_count');
+    }
+
+    /**
+     * @return array{previous: ?Post, next: ?Post, related: \Illuminate\Database\Eloquent\Collection}
+     */
+    public function relatedAndAdjacent(Post $post): array
+    {
+        $previous = Post::query()
+            ->where('status', 'published')
+            ->where('id', '<', $post->id)
+            ->orderByDesc('id')
+            ->first();
+
+        $next = Post::query()
+            ->where('status', 'published')
+            ->where('id', '>', $post->id)
+            ->orderBy('id')
+            ->first();
+
+        $related = Post::query()
+            ->with('category')
+            ->where('status', 'published')
+            ->where('id', '!=', $post->id)
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+
+        return [
+            'previous' => $previous,
+            'next' => $next,
+            'related' => $related,
+        ];
+    }
+
     /**
      * @param  array<string, mixed>  $data
      */

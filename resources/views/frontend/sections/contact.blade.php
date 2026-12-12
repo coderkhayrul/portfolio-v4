@@ -1,3 +1,9 @@
+@php
+  $contactEmail = $settings['contact_email'] ?? 'hello@khayrul.dev';
+  $contactPhone = $settings['contact_phone'] ?? '01835-061968';
+  $whatsappDigits = preg_replace('/\D+/', '', (string) ($settings['whatsapp_number'] ?? '8801835061968'));
+  $location = $settings['location'] ?? 'Araihazar, Dhaka, Bangladesh';
+@endphp
     <!-- =====================================================
          09 CONTACT
     ====================================================== -->
@@ -10,13 +16,13 @@
               <h2 class="sec-title">Let's build something <span class="text-accent">great</span> together.</h2>
               <p class="text-muted-c mt-3 mb-4">Have a project in mind or need a Laravel expert for your team? Send a message &mdash; I usually reply within 24 hours.</p>
 
-              <a href="mailto:hello@example.com" class="contact-item"><i class="fa-solid fa-envelope"></i><div><small>Email</small><span>hello@example.com</span></div></a>
-              <a href="https://wa.me/8801000000000" target="_blank" rel="noopener" class="contact-item"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><span>+880 1X00-000000</span></div></a>
-              <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><small>Location</small><span>Dhaka, Bangladesh &middot; Remote worldwide</span></div></div>
+              <a href="mailto:{{ $contactEmail }}" class="contact-item"><i class="fa-solid fa-envelope"></i><div><small>Email</small><span>{{ $contactEmail }}</span></div></a>
+              <a href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener" class="contact-item"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp / Phone</small><span>{{ $contactPhone }}</span></div></a>
+              <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><small>Location</small><span>{{ $location }} &middot; Remote worldwide</span></div></div>
             </div>
 
             <div class="col-lg-7">
-              <form id="contactForm" novalidate>
+              <form id="contactForm" data-action="{{ route('api.v1.contact.store') }}" novalidate>
                 <div class="row g-3">
                   <div class="col-md-6">
                     <label class="form-label" for="cName">Your name *</label>
@@ -33,12 +39,16 @@
                   <div class="col-md-6">
                     <label class="form-label" for="cService">Service needed</label>
                     <select class="form-select" id="cService" name="service">
-                      <option>Web Designing</option>
-                      <option>Web Development</option>
-                      <option>Custom Application</option>
-                      <option>E-Commerce</option>
-                      <option>Server &amp; Deployment</option>
-                      <option>Other</option>
+                      @forelse ($services as $service)
+                        <option value="{{ $service->title }}">{{ $service->title }}</option>
+                      @empty
+                        <option>Web Designing</option>
+                        <option>Web Development</option>
+                        <option>Custom Application</option>
+                        <option>E-Commerce</option>
+                        <option>Server &amp; Deployment</option>
+                      @endforelse
+                      <option value="Other">Other</option>
                     </select>
                   </div>
                   <div class="col-12">
@@ -70,11 +80,11 @@
         <div class="cta-band mt-5 reveal">
           <div class="row align-items-center g-4 position-relative" style="z-index:1">
             <div class="col-lg-8">
-              <h2 class="mb-2">Need a Laravel team lead for your next product?</h2>
+              <h2 class="mb-2">{{ $page?->content_json['cta_heading'] ?? 'Need a Laravel team lead for your next product?' }}</h2>
               <p class="mb-0">Freelance, contract or long-term collaboration &mdash; let's talk.</p>
             </div>
             <div class="col-lg-4 text-lg-end">
-              <a href="mailto:hello@example.com" class="btn btn-dark"><i class="fa-solid fa-calendar-check me-2"></i>Book a Call</a>
+              <a href="mailto:{{ $contactEmail }}" class="btn btn-dark"><i class="fa-solid fa-calendar-check me-2"></i>Book a Call</a>
             </div>
           </div>
         </div>

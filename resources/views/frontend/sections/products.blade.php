@@ -14,54 +14,26 @@
           </div>
         </div>
         <div class="row g-4 swipe-row">
-          <div class="col-md-6 col-lg-3 reveal">
-            <div class="card-c card-lift product">
-              <div class="thumb t-lime">
-                <img src="{{ asset('assets/frontend/img/products/laravel-admin-starter.svg') }}" alt="Laravel Admin Starter Kit" loading="lazy"><span class="soon">COMING SOON</span>
-              </div>
-              <div class="product-body">
-                <h6>Laravel Admin Starter Kit</h6>
-                <p>Auth, roles, permissions &amp; dashboard ready.</p>
-                <div class="d-flex justify-content-between align-items-center"><span class="price">$&mdash;</span><a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 reveal d1">
-            <div class="card-c card-lift product">
-              <div class="thumb t-rose">
-                <img src="{{ asset('assets/frontend/img/products/ecommerce-script.svg') }}" alt="E-Commerce Script" loading="lazy"><span class="soon">COMING SOON</span>
-              </div>
-              <div class="product-body">
-                <h6>E-Commerce Script</h6>
-                <p>Complete online store with admin panel.</p>
-                <div class="d-flex justify-content-between align-items-center"><span class="price">$&mdash;</span><a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a></div>
+          @foreach ($products as $index => $product)
+            <div class="col-md-6 col-lg-3 reveal d{{ $index % 4 }}">
+              <div class="card-c card-lift product">
+                <div class="thumb {{ $product->thumb_tint ?: 't-lime' }}">
+                  <img src="{{ asset($product->thumbnail ?: 'assets/frontend/img/products/laravel-admin-starter.svg') }}" alt="{{ $product->title }}" loading="lazy">
+                  @if ($product->badge_text)
+                    <span class="soon">{{ $product->badge_text }}</span>
+                  @endif
+                </div>
+                <div class="product-body">
+                  <h6>{{ $product->title }}</h6>
+                  <p>{{ $product->short_desc }}</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="price">{{ $product->price !== null ? '$' . number_format((float) $product->price, 0) : '$—' }}</span>
+                    <a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-md-6 col-lg-3 reveal d2">
-            <div class="card-c card-lift product">
-              <div class="thumb t-sky">
-                <img src="{{ asset('assets/frontend/img/products/pos-inventory.svg') }}" alt="POS &amp; Inventory" loading="lazy"><span class="soon">COMING SOON</span>
-              </div>
-              <div class="product-body">
-                <h6>POS &amp; Inventory</h6>
-                <p>Retail POS with stock &amp; sales reports.</p>
-                <div class="d-flex justify-content-between align-items-center"><span class="price">$&mdash;</span><a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 reveal d3">
-            <div class="card-c card-lift product">
-              <div class="thumb t-violet">
-                <img src="{{ asset('assets/frontend/img/products/bootstrap-templates.svg') }}" alt="Bootstrap UI Templates" loading="lazy"><span class="soon">COMING SOON</span>
-              </div>
-              <div class="product-body">
-                <h6>Bootstrap UI Templates</h6>
-                <p>Modern responsive HTML templates.</p>
-                <div class="d-flex justify-content-between align-items-center"><span class="price">$&mdash;</span><a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a></div>
-              </div>
-            </div>
-          </div>
+          @endforeach
         </div>
       </div>
     </section>

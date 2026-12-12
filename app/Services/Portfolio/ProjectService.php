@@ -53,6 +53,49 @@ class ProjectService
             ->firstOrFail();
     }
 
+    public function flagship(): ?Project
+    {
+        return Project::query()
+            ->with(['category', 'tags'])
+            ->where('status', 'published')
+            ->where('is_flagship', true)
+            ->orderBy('sort_order')
+            ->first();
+    }
+
+    /**
+     * @return array{previous: ?Project, next: ?Project, related: \Illuminate\Database\Eloquent\Collection}
+     */
+    public function relatedAndAdjacent(Project $project): array
+    {
+        $previous = Project::query()
+            ->where('status', 'published')
+            ->where('id', '<', $project->id)
+            ->orderByDesc('id')
+            ->first();
+
+        $next = Project::query()
+            ->where('status', 'published')
+            ->where('id', '>', $project->id)
+            ->orderBy('id')
+            ->first();
+
+        $related = Project::query()
+            ->with('category')
+            ->where('status', 'published')
+            ->where('id', '!=', $project->id)
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->limit(3)
+            ->get();
+
+        return [
+            'previous' => $previous,
+            'next' => $next,
+            'related' => $related,
+        ];
+    }
+
     /**
      * @param  array<string, mixed>  $data
      */

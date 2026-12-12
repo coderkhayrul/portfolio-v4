@@ -1,14 +1,43 @@
+@php
+  $siteName = $siteSettings['site_name'] ?? 'khayrul.dev';
+  $ownerName = $siteSettings['owner_name'] ?? 'Khayrul Islam Shanto';
+  $defaultTitle = $siteSettings['seo_default_title'] ?? 'Khayrul Islam Shanto — Web Engineer & Laravel Team Lead';
+  $defaultDesc = $siteSettings['seo_default_description'] ?? 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist.';
+  $defaultTheme = $siteSettings['default_theme'] ?? 'dark';
+  $githubUrl = $siteSettings['github_url'] ?? 'https://github.com/coderkhayrul';
+  $linkedinUrl = $siteSettings['linkedin_url'] ?? 'https://linkedin.com/in/coderkhayrul';
+  $facebookUrl = $siteSettings['facebook_url'] ?? 'https://facebook.com/coderkhayrul';
+  $xUrl = $siteSettings['x_url'] ?? 'https://x.com/coderkhayrul';
+  $contactEmail = $siteSettings['contact_email'] ?? 'hello@khayrul.dev';
+
+  $resolvedTitle = trim($__env->yieldContent('title')) ?: ($page->meta_title ?? $defaultTitle);
+  $resolvedDesc = trim($__env->yieldContent('meta_description')) ?: ($page->meta_description ?? $defaultDesc);
+  $resolvedImage = trim($__env->yieldContent('og_image')) ?: asset('assets/frontend/img/profile.svg');
+  $resolvedOgType = trim($__env->yieldContent('og_type')) ?: 'website';
+@endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ $defaultTheme }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'Khayrul Islam Shanto — Web Engineer & Laravel Team Lead')</title>
-  <meta name="description" content="@yield('meta_description', 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.')">
-  <meta name="theme-color" content="#060b16">
+  <title>{{ $resolvedTitle }}</title>
+  <meta name="description" content="{{ $resolvedDesc }}">
+  <meta name="theme-color" content="{{ $siteSettings['bg_dark'] ?? '#060b16' }}">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="{{ $resolvedOgType }}">
+  <meta property="og:site_name" content="{{ $siteName }}">
+  <meta property="og:title" content="{{ $resolvedTitle }}">
+  <meta property="og:description" content="{{ $resolvedDesc }}">
+  <meta property="og:url" content="{{ url()->current() }}">
+  <meta property="og:image" content="{{ $resolvedImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $resolvedTitle }}">
+  <meta name="twitter:description" content="{{ $resolvedDesc }}">
+  <meta name="twitter:image" content="{{ $resolvedImage }}">
 
   <!-- Bootstrap 5.3.3 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -37,7 +66,7 @@
       <div class="container">
         <a class="brand" href="{{ route('home') }}">
           <span class="brand-mark">KS</span>
-          <span>khayrul.dev<small>web engineer</small></span>
+          <span>{{ $siteName }}<small>web engineer</small></span>
         </a>
 
         <ul class="navbar-nav mx-auto d-none d-lg-flex">
@@ -54,7 +83,7 @@
             <i class="fa-solid fa-magnifying-glass"></i> Jump to… <kbd>Ctrl K</kbd>
           </span>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
-          <a class="icon-btn d-none d-sm-inline-grid" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a class="icon-btn d-none d-sm-inline-grid" href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="{{ route('home') }}#contact" class="btn btn-accent d-none d-lg-inline-block py-2">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
           <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
         </div>
@@ -65,7 +94,7 @@
   <!-- Mobile Menu (Offcanvas) -->
   <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="max-width: 320px;">
     <div class="offcanvas-header border-bottom" style="border-color: var(--border) !important;">
-      <a class="brand" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+      <a class="brand" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>{{ $siteName }}<small>web engineer</small></span></a>
       <button class="icon-btn" type="button" data-bs-dismiss="offcanvas" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
@@ -81,10 +110,10 @@
       <div class="mt-auto pt-4">
         <a href="{{ route('home') }}#contact" class="btn btn-accent w-100">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
         <div class="social justify-content-center mt-3">
-          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="mailto:hello@example.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:{{ $contactEmail }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
       </div>
     </div>
@@ -101,13 +130,13 @@
     <div class="container">
       <div class="row g-5">
         <div class="col-lg-4">
-          <a class="brand mb-3" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
-          <p class="text-muted-c mt-3">Web Engineer &amp; Laravel Team Lead building custom software, websites and e-commerce solutions that scale.</p>
+          <a class="brand mb-3" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>{{ $siteName }}<small>web engineer</small></span></a>
+          <p class="text-muted-c mt-3">{{ $siteSettings['bio_short'] ?? 'Web Engineer & Laravel Team Lead building custom software, websites and e-commerce solutions that scale.' }}</p>
           <div class="social mt-4">
-            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="{{ $xUrl }}" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
@@ -133,14 +162,15 @@
         <div class="col-md-4 col-lg-4">
           <h6>// newsletter</h6>
           <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
-          <form class="newsletter" id="newsletterForm">
+          <form class="newsletter" id="newsletterForm" data-action="{{ route('api.v1.newsletter.store') }}">
             <input type="email" name="email" placeholder="your@email.com" required aria-label="Email">
+            <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off">
             <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
           </form>
         </div>
       </div>
       <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>&copy; <span id="year"></span> Khayrul Islam Shanto. All rights reserved.</span>
+        <span>&copy; <span id="year"></span> {{ $ownerName }}. All rights reserved.</span>
         <span class="mono small">Built with <i class="fa-solid fa-heart text-accent"></i> Laravel &amp; Bootstrap &middot; Dhaka</span>
       </div>
     </div>
@@ -185,6 +215,11 @@
   <!-- Modular frontend scripts -->
   <script src="{{ asset('assets/frontend/js/modules/api-client.js') }}"></script>
   <script src="{{ asset('assets/frontend/js/script.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/contact.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/newsletter.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/comments.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/projects-filter.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/github-repos.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

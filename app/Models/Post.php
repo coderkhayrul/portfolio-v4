@@ -59,4 +59,19 @@ class Post extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    /**
+     * Return sanitized HTML for rich-text blog post rendering.
+     */
+    public function safeContent(): string
+    {
+        $allowedTags = '<p><br><h2><h3><h4><h5><ul><ol><li><strong><em><b><i><code><pre><blockquote><a><table><thead><tbody><tr><th><td><div><span><figure><img>';
+        $cleaned = strip_tags($this->content, $allowedTags);
+
+        // Strip inline event handlers and javascript: URIs
+        $cleaned = (string) preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $cleaned);
+        $cleaned = (string) preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1="#"', $cleaned);
+
+        return $cleaned;
+    }
 }

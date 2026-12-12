@@ -76,7 +76,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::post('/auth/logout', [AuthTokenController::class, 'destroy'])->name('auth.logout');
 
-        Route::prefix('admin')->name('admin.')->group(function (): void {
+        Route::prefix('admin')->middleware('throttle:admin')->name('admin.')->group(function (): void {
             Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
             Route::get('/activity-logs', [DashboardController::class, 'activityLogs'])->name('activity-logs');
 

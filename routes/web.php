@@ -6,8 +6,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Frontend\AboutController;
+use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\ProjectController;
+use App\Http\Controllers\Frontend\ResumeController;
+use App\Http\Controllers\Frontend\ServiceController;
+use App\Http\Controllers\Frontend\ShopController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Web\PageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,16 +21,15 @@ use Illuminate\Support\Facades\Route;
 | Public Portfolio Routes
 |--------------------------------------------------------------------------
 */
-Route::controller(PageController::class)->group(function (): void {
-    Route::get('/', 'home')->name('home');
-    Route::get('/about', 'about')->name('about');
-    Route::get('/services', 'services')->name('services');
-    Route::get('/projects', 'projects')->name('projects.index');
-    Route::get('/projects/{slug}', 'projectDetails')->name('projects.show');
-    Route::get('/blog', 'blog')->name('blog.index');
-    Route::get('/blog/{slug}', 'blogDetails')->name('blog.show');
-    Route::get('/shop', 'shop')->name('shop');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/about', [AboutController::class, 'index'])->name('about');
+Route::get('/services', [ServiceController::class, 'index'])->name('services');
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::get('/resume/download', [ResumeController::class, 'download'])->name('resume.download');
 
 /*
 |--------------------------------------------------------------------------
@@ -41,7 +46,7 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware('auth')
+Route::middleware(['auth', 'throttle:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {

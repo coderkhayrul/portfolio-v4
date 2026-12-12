@@ -3,7 +3,11 @@
 namespace App\Providers;
 
 use App\Services\Engagement\AnalyticsService;
+use App\Services\System\SettingService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View as BladeView;
@@ -25,9 +29,23 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
+        RateLimiter::for('admin', function (Request $request): Limit {
+            return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
+        });
+
         View::composer('layouts.admin', function (BladeView $view): void {
             $badges = app(AnalyticsService::class)->sidebarBadges();
             $view->with($badges);
+        });
+
+        View::composer(['layouts.app', 'frontend.*'], function (BladeView $view): void {
+            try {
+                $siteSettings = app(SettingService::class)->keyValueMap();
+            } catch (\Throwable) {
+                $siteSettings = [];
+            }
+
+            $view->with('siteSettings', $siteSettings);
         });
     }
 }

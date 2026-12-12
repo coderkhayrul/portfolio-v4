@@ -1,20 +1,7 @@
 /* =========================================================
    Khayrul Islam Shanto — Portfolio
-   script.js — shared by every page (requires jQuery + Bootstrap)
+   script.js — shared UI interactions (requires jQuery + Bootstrap)
 ========================================================= */
-/* =========================================================
-   CONFIG — এখানে আপনার তথ্য বসান
-========================================================= */
-const GITHUB_USERNAME = "";   // যেমন: "khayrulshanto" — দিলে রিপো থেকে লাইভ star/fork আসবে
-const SELECTED_REPOS = [
-  { name: "laravel-ecommerce-starter", desc: "Production-ready e-commerce starter built with Laravel, MySQL and Bootstrap.", lang: "PHP", color: "#777bb4", stars: 0, forks: 0 },
-  { name: "laravel-role-permission", desc: "Simple, flexible role & permission management package for Laravel apps.", lang: "PHP", color: "#777bb4", stars: 0, forks: 0 },
-  { name: "bd-courier-api", desc: "Unified API wrapper for popular Bangladeshi courier services.", lang: "PHP", color: "#777bb4", stars: 0, forks: 0 },
-  { name: "vue-admin-dashboard", desc: "Clean admin dashboard UI built with Vue.js and Tailwind CSS.", lang: "Vue", color: "#42b883", stars: 0, forks: 0 },
-  { name: "deploy-scripts", desc: "Bash scripts to provision Ubuntu servers for Laravel with Nginx & SSL.", lang: "Shell", color: "#89e051", stars: 0, forks: 0 },
-  { name: "jquery-ajax-crud", desc: "Laravel + jQuery Ajax CRUD boilerplate with validation and toasts.", lang: "JavaScript", color: "#f1e05a", stars: 0, forks: 0 }
-];
-
 $(function () {
 
   /* ---------- Theme toggle ---------- */
@@ -27,15 +14,18 @@ $(function () {
   };
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
-  setTheme(saved || "dark");
+  setTheme(saved || $html.attr("data-theme") || "dark");
   $("#themeToggle").on("click", () => setTheme($html.attr("data-theme") === "dark" ? "light" : "dark"));
 
   /* ---------- Typing effect ---------- */
-  const roles = ["Team Lead", "Laravel Engineer", "Software Architect", "E-Commerce Expert", "Full-Stack Developer"];
+  const $typed = $("#typed");
+  const roles = ($typed.length && Array.isArray($typed.data("roles")) && $typed.data("roles").length)
+    ? $typed.data("roles")
+    : ["Team Lead", "Laravel Engineer", "Software Architect", "E-Commerce Expert", "Full-Stack Developer"];
   let r = 0, c = 0, del = false;
-  if ($("#typed").length) (function type() {
+  if ($typed.length) (function type() {
     const word = roles[r];
-    $("#typed").text(word.substring(0, c));
+    $typed.text(word.substring(0, c));
     if (!del && c < word.length) { c++; setTimeout(type, 85); }
     else if (del && c > 0) { c--; setTimeout(type, 40); }
     else { del = !del; if (!del) r = (r + 1) % roles.length; setTimeout(type, del ? 1600 : 300); }
@@ -99,90 +89,6 @@ $(function () {
     this.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
 
-  /* ---------- Project filter ---------- */
-  $("#projects .filter-btn").on("click", function () {
-    const f = $(this).data("filter");
-    $("#projects .filter-btn").removeClass("active");
-    $(this).addClass("active");
-    $("#projectGrid .project-item").each(function () {
-      const show = f === "all" || $(this).data("cat") === f;
-      $(this).toggleClass("hide", !show);
-    });
-  });
-
-  /* ---------- GitHub repos ---------- */
-  const user = GITHUB_USERNAME.trim();
-  if (user) $("#ghProfileBtn").attr("href", "https://github.com/" + user);
-  const repoCard = (r) => {
-    const url = user ? `https://github.com/${user}/${r.name}` : "https://github.com/";
-    return `
-      <div class="col-md-6 col-lg-4 reveal in">
-        <a href="${url}" target="_blank" rel="noopener" class="card-c card-lift repo d-flex">
-          <div class="repo-head"><i class="fa-regular fa-folder"></i>${$("<span>").text(r.name).html()}</div>
-          <p>${$("<span>").text(r.desc || "No description").html()}</p>
-          <div class="repo-meta">
-            <span><span class="lang-dot" style="background:${r.color}"></span>${$("<span>").text(r.lang || "—").html()}</span>
-            <span><i class="fa-regular fa-star me-1"></i>${r.stars}</span>
-            <span><i class="fa-solid fa-code-fork me-1"></i>${r.forks}</span>
-          </div>
-        </a>
-      </div>`;
-  };
-  const renderRepos = (list) => $("#repoGrid").html(list.map(repoCard).join(""));
-  renderRepos(SELECTED_REPOS);
-
-  if (user) {
-    $.getJSON(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100`)
-      .done((data) => {
-        const merged = SELECTED_REPOS.map((r) => {
-          const live = data.find((d) => d.name.toLowerCase() === r.name.toLowerCase());
-          return live ? { ...r, desc: live.description || r.desc, lang: live.language || r.lang, stars: live.stargazers_count, forks: live.forks_count } : r;
-        });
-        renderRepos(merged);
-      });
-  }
-
-  /* ---------- Toast ---------- */
-  const toast = (msg) => {
-    $("#toastMsg").text(msg);
-    $("#toast").addClass("show");
-    setTimeout(() => $("#toast").removeClass("show"), 3200);
-  };
-
-  /* ---------- Contact form (frontend validation) ---------- */
-  $("#contactForm").on("submit", function (e) {
-    e.preventDefault();
-    if ($(this).find('[name="website"]').val()) return; // bot
-    let ok = true;
-    $(this).find("[required]").each(function () {
-      const v = $.trim($(this).val());
-      const bad = !v || (this.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-      $(this).toggleClass("is-invalid", bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { toast("Please fill in the required fields correctly."); return; }
-
-    const $btn = $("#sendBtn");
-    $btn.prop("disabled", true).html('<span class="spinner-border spinner-border-sm me-2"></span>Sending…');
-
-    /* Laravel backend এ পাঠাতে:
-       $.ajax({ url: "/contact", method: "POST",
-                headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
-                data: $(this).serialize() }) */
-    setTimeout(() => {
-      $btn.prop("disabled", false).html('<i class="fa-regular fa-paper-plane me-2"></i>Send Message');
-      this.reset();
-      toast("Thanks! Your message has been sent. I'll reply within 24 hours.");
-    }, 1200);
-  });
-  $("#contactForm [required]").on("input", function () { $(this).removeClass("is-invalid"); });
-
-  $("#newsletterForm").on("submit", function (e) {
-    e.preventDefault();
-    this.reset();
-    toast("Subscribed! Thanks for joining.");
-  });
-
   /* ---------- Command palette (Ctrl/Cmd + K) ---------- */
   const cmdEl = document.getElementById("cmdModal");
   if (cmdEl) {
@@ -228,61 +134,6 @@ $(function () {
     const $s = $("#pSearch, #bSearch").first();
     if ($s.length) { e.preventDefault(); $s.trigger("focus"); }
   });
-
-  /* -------------------------------------------------------
-     PROJECTS PAGE — filter, search, sort, view, load more
-  ------------------------------------------------------- */
-  if ($("#workGrid").length) {
-    const PAGE_SIZE = 9;
-    let shown = PAGE_SIZE, cat = "all", q = "";
-    const $grid = $("#workGrid");
-
-    const apply = () => {
-      const sort = $("#pSort").val();
-      const items = $grid.children(".project-item").get().sort((a, b) => {
-        if (sort === "az") return a.dataset.title.localeCompare(b.dataset.title);
-        if (sort === "oldest") return a.dataset.year - b.dataset.year || a.dataset.order - b.dataset.order;
-        return b.dataset.year - a.dataset.year || a.dataset.order - b.dataset.order;
-      });
-      $grid.append(items);
-
-      let match = 0, visible = 0;
-      $(items).each(function () {
-        const ok = (cat === "all" || this.dataset.cat === cat) && (!q || $(this).text().toLowerCase().includes(q));
-        if (ok) match++;
-        const show = ok && match <= shown;
-        if (show) visible++;
-        $(this).toggleClass("hide", !show);
-      });
-      $("#resultLine").html("showing <b>" + visible + "</b> of " + match + " project" + (match === 1 ? "" : "s"));
-      $("#emptyState").toggleClass("show", match === 0);
-      $("#loadMore").toggle(match > shown);
-    };
-
-    $("#work .filter-btn").on("click", function () {
-      $("#work .filter-btn").removeClass("active");
-      $(this).addClass("active");
-      cat = $(this).data("filter"); shown = PAGE_SIZE; apply();
-    });
-    let t;
-    $("#pSearch").on("input", function () {
-      clearTimeout(t);
-      t = setTimeout(() => { q = $.trim($(this).val()).toLowerCase(); shown = PAGE_SIZE; apply(); }, 150);
-    });
-    $("#pSort").on("change", apply);
-    $("#loadMore").on("click", () => { shown += PAGE_SIZE; apply(); });
-    $("#resetFilters").on("click", () => {
-      $("#pSearch").val(""); q = ""; cat = "all"; shown = PAGE_SIZE;
-      $("#work .filter-btn").removeClass("active").first().addClass("active");
-      apply();
-    });
-    $(".view-toggle button").on("click", function () {
-      $(".view-toggle button").removeClass("active");
-      $(this).addClass("active");
-      $grid.toggleClass("list-view", $(this).data("view") === "list");
-    });
-    apply();
-  }
 
   /* -------------------------------------------------------
      BLOG PAGE — category filter, search, pagination
@@ -410,27 +261,5 @@ $(function () {
     copyText($b.closest(".code-block").find("code").text(), "Code copied!");
     $b.html('<i class="fa-solid fa-check"></i> Copied');
     setTimeout(() => $b.html('<i class="fa-regular fa-copy"></i> Copy'), 1800);
-  });
-
-  // Comment form (frontend only — connect to Laravel later)
-  $("#commentForm").on("submit", function (e) {
-    e.preventDefault();
-    let ok = true;
-    $(this).find("[required]").each(function () {
-      const v = $.trim($(this).val());
-      const bad = !v || (this.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-      $(this).toggleClass("is-invalid", bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { showToast("Please fill in all required fields."); return; }
-    this.reset();
-    showToast("Thanks! Your comment is awaiting moderation.");
-  }).on("input", "[required]", function () { $(this).removeClass("is-invalid"); });
-
-  // Sidebar newsletter forms
-  $(".js-subscribe").on("submit", function (e) {
-    e.preventDefault();
-    this.reset();
-    showToast("Subscribed! Thanks for joining.");
   });
 });

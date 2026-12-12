@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Digital Products & Shop — Khayrul Islam Shanto')
-@section('meta_description', 'Ready-made Laravel starter kits, e-commerce scripts, POS & inventory tools, and Bootstrap UI templates by Khayrul Islam Shanto.')
+@section('title', $page->meta_title ?? 'Digital Products & Shop — Khayrul Islam Shanto')
+@section('meta_description', $page->meta_description ?? 'Ready-made Laravel starter kits, e-commerce scripts, POS & inventory tools, and Bootstrap UI templates.')
 
 @section('content')
     <!-- =====================================================
@@ -18,11 +18,11 @@
           <div class="col-lg-7">
             <div class="prompt-line reveal d1"><span class="text-accent">khayrul@dev</span>:~$ ls ./products --status=upcoming</div>
             <h1 class="page-title reveal d1">Digital <span class="outline">shop</span><span class="text-accent">.</span></h1>
-            <p class="sec-sub reveal d2">Production-ready Laravel starter kits, e-commerce scripts, POS systems and Bootstrap 5 UI templates &mdash; launching soon.</p>
+            <p class="sec-sub reveal d2">{{ $page->content_json['status_note'] ?? 'Production-ready Laravel starter kits, e-commerce scripts, POS systems and Bootstrap 5 UI templates — launching soon.' }}</p>
           </div>
           <div class="col-lg-5 reveal d2">
             <div class="hero-stats">
-              <div><b><span class="counter" data-count="4">0</span></b><small>Upcoming</small></div>
+              <div><b><span class="counter" data-count="{{ $products->count() }}">0</span></b><small>Products</small></div>
               <div><b>Laravel 13</b><small>Ready</small></div>
               <div><b>Lifetime</b><small>Updates</small></div>
             </div>
@@ -36,58 +36,33 @@
     ====================================================== -->
     <section class="pt-0" id="shop-products">
       <div class="container">
-        @php
-          $products = [
-            [
-              'title' => 'Laravel Admin Starter Kit',
-              'desc' => 'Auth, roles, permissions, media manager & dark/light dashboard ready for SaaS and business apps.',
-              'tint' => 't-lime',
-              'img' => 'laravel-admin-starter.svg',
-              'tags' => ['Laravel', 'Sanctum', 'Bootstrap 5'],
-            ],
-            [
-              'title' => 'E-Commerce Script',
-              'desc' => 'Complete online store with product variants, cart, coupons, payment gateways and admin panel.',
-              'tint' => 't-rose',
-              'img' => 'ecommerce-script.svg',
-              'tags' => ['Laravel', 'MySQL', 'Redis'],
-            ],
-            [
-              'title' => 'POS & Inventory',
-              'desc' => 'Retail point-of-sale with barcode scanning, stock alerts, supplier ledger and daily sales reports.',
-              'tint' => 't-sky',
-              'img' => 'pos-inventory.svg',
-              'tags' => ['Laravel', 'jQuery', 'Ajax'],
-            ],
-            [
-              'title' => 'Bootstrap UI Templates',
-              'desc' => 'Modern dark/light responsive HTML templates crafted with Bootstrap 5.3 and clean design tokens.',
-              'tint' => 't-violet',
-              'img' => 'bootstrap-templates.svg',
-              'tags' => ['Bootstrap 5.3', 'HTML5', 'CSS3'],
-            ],
-          ];
-        @endphp
-
         <div class="row g-4">
           @foreach ($products as $index => $product)
             <div class="col-md-6 col-lg-3 reveal d{{ $index % 4 }}">
               <div class="card-c card-lift product h-100 d-flex flex-column">
-                <div class="thumb {{ $product['tint'] }}">
-                  <img src="{{ asset('assets/frontend/img/products/' . $product['img']) }}" alt="{{ $product['title'] }}" loading="lazy">
-                  <span class="soon">COMING SOON</span>
+                <div class="thumb {{ $product->thumb_tint ?: 't-lime' }}">
+                  <img src="{{ asset($product->thumbnail ?: 'assets/frontend/img/products/laravel-admin-starter.svg') }}" alt="{{ $product->title }}" loading="lazy">
+                  @if ($product->badge_text)
+                    <span class="soon">{{ $product->badge_text }}</span>
+                  @endif
                 </div>
                 <div class="product-body flex-grow-1 d-flex flex-column">
-                  <h6>{{ $product['title'] }}</h6>
-                  <p>{{ $product['desc'] }}</p>
-                  <div class="d-flex flex-wrap gap-2 mb-3">
-                    @foreach ($product['tags'] as $tag)
-                      <span class="chip">{{ $tag }}</span>
-                    @endforeach
-                  </div>
+                  <h6>{{ $product->title }}</h6>
+                  <p>{{ $product->short_desc }}</p>
+                  @if (!empty($product->tags_json))
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      @foreach ($product->tags_json as $tag)
+                        <span class="chip">{{ $tag }}</span>
+                      @endforeach
+                    </div>
+                  @endif
                   <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$&mdash;</span>
-                    <a href="{{ route('home') }}#contact" class="btn btn-ghost btn-sm">Notify Me <i class="fa-regular fa-bell ms-1"></i></a>
+                    <span class="price">{{ $product->price !== null ? '$' . number_format((float) $product->price, 0) : '$—' }}</span>
+                    @if ($product->demo_url)
+                      <a href="{{ $product->demo_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Demo <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i></a>
+                    @else
+                      <a href="{{ route('home') }}#contact" class="btn btn-ghost btn-sm">Notify Me <i class="fa-regular fa-bell ms-1"></i></a>
+                    @endif
                   </div>
                 </div>
               </div>

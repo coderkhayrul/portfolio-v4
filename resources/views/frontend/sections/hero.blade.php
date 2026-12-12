@@ -1,3 +1,12 @@
+@php
+  $heroRoles = $page?->content_json['hero_roles'] ?? ['Team Lead', 'Laravel Engineer', 'Software Architect', 'E-Commerce Expert', 'Full-Stack Developer'];
+  $availability = $settings['availability_text'] ?? 'Available for projects · Remote · Dhaka, GMT+6';
+  $yearsExp = $settings['years_experience'] ?? '5+';
+  $githubUrl = $settings['github_url'] ?? 'https://github.com/coderkhayrul';
+  $linkedinUrl = $settings['linkedin_url'] ?? 'https://linkedin.com/in/coderkhayrul';
+  $facebookUrl = $settings['facebook_url'] ?? 'https://facebook.com/coderkhayrul';
+  $contactEmail = $settings['contact_email'] ?? 'hello@khayrul.dev';
+@endphp
     <!-- =====================================================
          HERO
     ====================================================== -->
@@ -6,12 +15,12 @@
         <div class="row align-items-center g-5">
           <div class="col-lg-7">
             <div class="reveal">
-              <span class="status-pill"><span class="pulse"></span> Available for projects <span class="opacity-50">&middot;</span> Remote <span class="opacity-50">&middot;</span> Dhaka, GMT+6</span>
+              <span class="status-pill"><span class="pulse"></span> {{ $availability }}</span>
             </div>
             <h1 class="hero-name reveal d1">Khayrul<br>Islam <span class="outline">Shanto</span><span class="dot">.</span></h1>
-            <div class="hero-role reveal d2"><span class="text-accent">&rsaquo;</span> <span id="typed"></span><span class="caret"></span></div>
+            <div class="hero-role reveal d2"><span class="text-accent">&rsaquo;</span> <span id="typed" data-roles='@json($heroRoles)'></span><span class="caret"></span></div>
             <p class="hero-text reveal d2">
-              I design and build fast, secure and scalable web applications with <strong style="color:var(--text)">Laravel</strong> &mdash; from custom business software to high-converting e-commerce platforms. 5+ years of turning complex ideas into clean, production-ready products.
+              I design and build fast, secure and scalable web applications with <strong style="color:var(--text)">Laravel</strong> &mdash; from custom business software to high-converting e-commerce platforms. {{ $yearsExp }} years of turning complex ideas into clean, production-ready products.
             </p>
             <div class="d-flex flex-wrap gap-3 reveal d3">
               <a href="#projects" class="btn btn-accent"><i class="fa-solid fa-folder-open me-2"></i>View Projects</a>
@@ -19,10 +28,10 @@
             </div>
             <div class="d-flex align-items-center gap-4 mt-5 reveal d3">
               <div class="social">
-                <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="mailto:hello@example.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="mailto:{{ $contactEmail }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
               </div>
               <a href="#about" class="scroll-cue d-none d-md-inline-flex"><span class="mouse"></span> scroll</a>
             </div>
@@ -32,19 +41,19 @@
             <div class="profile-wrap reveal d2">
               <div class="profile-card">
                 <div class="avatar-frame">
-                  <img src="{{ asset('assets/frontend/img/profile.svg') }}" alt="Khayrul Islam Shanto">
+                  <img src="{{ asset('assets/frontend/img/profile.svg') }}" alt="{{ $settings['owner_name'] ?? 'Khayrul Islam Shanto' }}">
                 </div>
                 <div class="profile-meta">
                   <div>
-                    <h6>Khayrul Islam Shanto</h6>
-                    <small class="text-muted-c mono">Team Lead &middot; Web Engineer</small>
+                    <h6>{{ $settings['owner_name'] ?? 'Khayrul Islam Shanto' }}</h6>
+                    <small class="text-muted-c mono">{{ $settings['role_title'] ?? 'Team Lead · Web Engineer' }}</small>
                   </div>
                   <a href="#contact" class="icon-btn" aria-label="Contact"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
               </div>
               <div class="float-badge fb-1">
                 <i class="fa-solid fa-award"></i>
-                <div><b>5+ Years</b><small>Experience</small></div>
+                <div><b>{{ $yearsExp }} Years</b><small>Experience</small></div>
               </div>
               <div class="float-badge fb-2">
                 <i class="fa-brands fa-laravel"></i>

@@ -1,3 +1,6 @@
+@php
+  $groupedSkills = $skills->groupBy('group');
+@endphp
     <!-- =====================================================
          03 TOOLKIT / SKILLS
     ====================================================== -->
@@ -24,36 +27,18 @@
               <div class="terminal-body">
                 <div class="prompt"><b>khayrul@dev</b>:~$ whoami --skills</div>
 
-                <div class="skill-group">
-                  <h6>frontend</h6>
-                  <span class="skill-tag"><i class="fa-brands fa-html5" style="color:#e34f26"></i>HTML5</span>
-                  <span class="skill-tag"><i class="fa-brands fa-css3-alt" style="color:#1572b6"></i>CSS3</span>
-                  <span class="skill-tag"><i class="fa-brands fa-js" style="color:#f7df1e"></i>JavaScript</span>
-                  <span class="skill-tag"><i class="fa-solid fa-dollar-sign" style="color:#0769ad"></i>jQuery</span>
-                  <span class="skill-tag"><i class="fa-solid fa-arrows-rotate" style="color:#38bdf8"></i>Ajax</span>
-                  <span class="skill-tag primary"><i class="fa-brands fa-bootstrap" style="color:#7952b3"></i>Bootstrap</span>
-                  <span class="skill-tag"><i class="fa-brands fa-vuejs" style="color:#42b883"></i>Vue.js</span>
-                  <span class="skill-tag"><i class="fa-solid fa-wind" style="color:#38bdf8"></i>Tailwind CSS</span>
-                </div>
-
-                <div class="skill-group">
-                  <h6>backend</h6>
-                  <span class="skill-tag primary"><i class="fa-brands fa-laravel" style="color:#ff2d20"></i>Laravel</span>
-                  <span class="skill-tag primary"><i class="fa-brands fa-php" style="color:#777bb4"></i>PHP</span>
-                  <span class="skill-tag primary"><i class="fa-solid fa-database" style="color:#4479a1"></i>MySQL</span>
-                  <span class="skill-tag"><i class="fa-solid fa-terminal" style="color:var(--accent-ink)"></i>Artisan Tools</span>
-                  <span class="skill-tag"><i class="fa-solid fa-rocket" style="color:#f59e0b"></i>Deploy &amp; Production</span>
-                </div>
-
-                <div class="skill-group">
-                  <h6>server</h6>
-                  <span class="skill-tag"><i class="fa-brands fa-ubuntu" style="color:#e95420"></i>Ubuntu</span>
-                  <span class="skill-tag"><i class="fa-brands fa-cloudflare" style="color:#f38020"></i>Cloudflare</span>
-                  <span class="skill-tag"><i class="fa-brands fa-digital-ocean" style="color:#0080ff"></i>DigitalOcean</span>
-                  <span class="skill-tag"><i class="fa-solid fa-cloud" style="color:#02b159"></i>Linode</span>
-                  <span class="skill-tag"><i class="fa-solid fa-lock" style="color:#22c55e"></i>SSL</span>
-                  <span class="skill-tag"><i class="fa-brands fa-aws" style="color:#ff9900"></i>AWS</span>
-                </div>
+                @foreach (['frontend', 'backend', 'server'] as $group)
+                  @if ($groupedSkills->has($group))
+                    <div class="skill-group">
+                      <h6>{{ $group }}</h6>
+                      @foreach ($groupedSkills->get($group) as $skill)
+                        <span class="skill-tag {{ $skill->is_primary ? 'primary' : '' }}">
+                          <i class="{{ $skill->icon_class ?: 'fa-solid fa-code' }}" style="color:{{ $skill->icon_color ?: 'var(--accent-ink)' }}"></i>{{ $skill->name }}
+                        </span>
+                      @endforeach
+                    </div>
+                  @endif
+                @endforeach
 
                 <div class="prompt mt-3"><b>khayrul@dev</b>:~$ <span class="caret" style="display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite"></span></div>
               </div>
