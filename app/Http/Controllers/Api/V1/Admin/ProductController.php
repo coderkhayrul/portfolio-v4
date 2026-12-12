@@ -25,7 +25,11 @@ class ProductController extends Controller
 
     public function store(SaveProductRequest $request): JsonResponse
     {
-        $product = $this->products->create($request->validated());
+        $product = $this->products->create(
+            $request->validated(),
+            $request->file('thumbnail_file'),
+            $request->file('product_file')
+        );
 
         return (new DigitalProductResource($product))->response()->setStatusCode(201);
     }
@@ -37,7 +41,14 @@ class ProductController extends Controller
 
     public function update(SaveProductRequest $request, DigitalProduct $product): DigitalProductResource
     {
-        return new DigitalProductResource($this->products->update($product, $request->validated()));
+        return new DigitalProductResource(
+            $this->products->update(
+                $product,
+                $request->validated(),
+                $request->file('thumbnail_file'),
+                $request->file('product_file')
+            )
+        );
     }
 
     public function destroy(DigitalProduct $product): JsonResponse

@@ -18,7 +18,15 @@ class NewsletterController extends Controller
 
     public function store(StoreNewsletterRequest $request): JsonResponse
     {
-        $subscriber = $this->newsletter->subscribe((string) $request->validated('email'));
+        $validated = $request->validated();
+
+        $subscriber = $this->newsletter->subscribe(
+            (string) $validated['email'],
+            [
+                'name' => $validated['name'] ?? null,
+                'source' => $validated['source'] ?? 'Footer',
+            ]
+        );
 
         return response()->json([
             'message' => 'Subscribed! Thanks for joining.',

@@ -19,8 +19,13 @@ class UpdateSettingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'settings' => ['required', 'array', 'min:1'],
-            'settings.*' => ['nullable', 'string', 'max:2000'],
+            'settings' => ['sometimes', 'array'],
+            'settings.*' => ['nullable'],
+            'logo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
+            'favicon' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:2048'],
+            'profile_photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
+            'cv_file' => ['nullable', 'file', 'mimes:pdf', 'max:5120'],
+            'og_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:5120'],
         ];
     }
 }

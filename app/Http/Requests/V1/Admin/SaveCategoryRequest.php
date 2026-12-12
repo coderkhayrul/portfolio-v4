@@ -26,7 +26,9 @@ class SaveCategoryRequest extends FormRequest
             'name' => ['required', 'string', 'max:100'],
             'slug' => ['nullable', 'string', 'max:120', Rule::unique('categories', 'slug')->ignore($id)],
             'type' => ['required', 'string', Rule::in(['project', 'post', 'general'])],
+            'color' => ['nullable', 'string', 'max:20'],
             'description' => ['nullable', 'string', 'max:500'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
         ];
     }
 }

@@ -5,7 +5,7 @@
 @section('content')
   <div class="auth-head">
     <span class="auth-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
-    <h1>Welcome back</h1>
+    <h1>Welcome back <span class="wave">&#128075;</span></h1>
     <p>Sign in to manage your portfolio.</p>
   </div>
 
@@ -29,7 +29,7 @@
           name="email"
           value="{{ old('email') }}"
           placeholder="you@example.com"
-          autocomplete="username"
+          autocomplete="email"
           required
           autofocus
         >
@@ -70,7 +70,7 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
       <label class="check-c" for="remember_me">
-        <input id="remember_me" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+        <input id="remember_me" type="checkbox" name="remember" {{ old('remember', true) ? 'checked' : '' }}>
         <span></span>Remember me
       </label>
       <span class="caps-warn" hidden><i class="fa-solid fa-triangle-exclamation me-1"></i>Caps Lock is on</span>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Admin\ReplyMessageRequest;
 use App\Http\Requests\V1\Admin\UpdateMessageRequest;
 use App\Http\Resources\V1\MessageResource;
 use App\Models\Message;
@@ -23,7 +24,13 @@ class MessageController extends Controller
     {
         $unread = $request->has('unread') ? $request->boolean('unread') : null;
 
-        return MessageResource::collection($this->messages->paginate($unread, $request->integer('per_page', 15)));
+        return MessageResource::collection(
+            $this->messages->paginate(
+                $unread,
+                $request->integer('per_page', 15),
+                $request->only(['folder', 'label', 'search'])
+            )
+        );
     }
 
     public function show(Message $message): MessageResource
@@ -34,6 +41,24 @@ class MessageController extends Controller
     public function update(UpdateMessageRequest $request, Message $message): MessageResource
     {
         return new MessageResource($this->messages->update($message, $request->validated()));
+    }
+
+    public function reply(ReplyMessageRequest $request, Message $message): MessageResource
+    {
+        return new MessageResource(
+            $this->messages->reply(
+                $message,
+                (string) $request->validated('body'),
+                $request->file('attachment')
+            )
+        );
+    }
+
+    public function markAllRead(): JsonResponse
+    {
+        $count = $this->messages->markAllRead();
+
+        return response()->json(['message' => "{$count} messages marked as read."]);
     }
 
     public function destroy(Message $message): JsonResponse

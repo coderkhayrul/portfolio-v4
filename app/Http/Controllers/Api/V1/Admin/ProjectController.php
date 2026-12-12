@@ -28,7 +28,11 @@ class ProjectController extends Controller
 
     public function store(SaveProjectRequest $request): JsonResponse
     {
-        $project = $this->projects->create($request->validated());
+        $project = $this->projects->create(
+            $request->validated(),
+            $request->file('cover'),
+            $request->file('gallery_uploads', [])
+        );
 
         return (new ProjectResource($project))->response()->setStatusCode(201);
     }
@@ -40,7 +44,14 @@ class ProjectController extends Controller
 
     public function update(SaveProjectRequest $request, Project $project): ProjectResource
     {
-        return new ProjectResource($this->projects->update($project, $request->validated()));
+        return new ProjectResource(
+            $this->projects->update(
+                $project,
+                $request->validated(),
+                $request->file('cover'),
+                $request->file('gallery_uploads', [])
+            )
+        );
     }
 
     public function destroy(Project $project): JsonResponse

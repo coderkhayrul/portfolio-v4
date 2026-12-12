@@ -6,6 +6,7 @@ namespace App\Services\System;
 
 use App\Models\Setting;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -15,6 +16,7 @@ class SettingService
 
     public function __construct(
         private readonly ActivityLogService $activityLogs,
+        private readonly MediaService $media,
     ) {}
 
     public function all(): Collection
@@ -34,14 +36,33 @@ class SettingService
 
     /**
      * @param  array<string, mixed>  $settings
+     * @param  array<string, UploadedFile>  $uploads
      */
-    public function updateMany(array $settings): Collection
+    public function updateMany(array $settings, array $uploads = []): Collection
     {
-        return DB::transaction(function () use ($settings): Collection {
+        return DB::transaction(function () use ($settings, $uploads): Collection {
+            foreach ($uploads as $key => $file) {
+                if (! $file instanceof UploadedFile) {
+                    continue;
+                }
+
+                $directory = $key === 'cv_path' ? 'cv' : 'media';
+                $folder = $key === 'cv_path' ? 'Documents' : 'Profile';
+                $uploaded = $this->media->upload($file, ucfirst(str_replace('_', ' ', (string) $key)), $directory, $folder);
+                $settings[$key] = $uploaded->file_path;
+            }
+
             foreach ($settings as $key => $value) {
+                $stringValue = match (true) {
+                    is_bool($value) => $value ? '1' : '0',
+                    is_array($value) => json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '[]',
+                    $value === null => null,
+                    default => (string) $value,
+                };
+
                 Setting::updateOrCreate(
                     ['key' => (string) $key],
-                    ['value' => $value === null ? null : (string) $value]
+                    ['value' => $stringValue]
                 );
             }
 

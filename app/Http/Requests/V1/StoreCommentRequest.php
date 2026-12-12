@@ -21,6 +21,7 @@ class StoreCommentRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:150'],
+            'website_url' => ['nullable', 'url', 'max:255'],
             'body' => ['required', 'string', 'min:3', 'max:3000'],
             'website' => ['nullable', 'max:0'],
         ];

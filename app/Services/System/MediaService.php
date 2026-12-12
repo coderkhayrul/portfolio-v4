@@ -16,20 +16,64 @@ class MediaService
         private readonly ActivityLogService $activityLogs,
     ) {}
 
-    public function paginate(int $perPage = 24): LengthAwarePaginator
+    /**
+     * @param  array{folder?: ?string, type?: ?string, search?: ?string, sort?: ?string}  $filters
+     */
+    public function paginate(int $perPage = 24, array $filters = []): LengthAwarePaginator
     {
-        return Media::query()->latest()->paginate($perPage);
+        $sort = $filters['sort'] ?? 'new';
+        $type = $filters['type'] ?? 'all';
+
+        return Media::query()
+            ->when(! empty($filters['folder']) && $filters['folder'] !== 'all', function ($q) use ($filters): void {
+                $q->where('folder', (string) $filters['folder']);
+            })
+            ->when(! empty($filters['search']), function ($q) use ($filters): void {
+                $term = '%'.trim((string) $filters['search']).'%';
+                $q->where(fn ($sub) => $sub->where('file_name', 'like', $term)->orWhere('alt_text', 'like', $term));
+            })
+            ->when($type === 'image', fn ($q) => $q->where('mime_type', 'like', 'image/%'))
+            ->when($type === 'doc', fn ($q) => $q->where(function ($sub): void {
+                $sub->where('mime_type', 'like', 'application/%')->orWhere('mime_type', 'like', 'text/%');
+            }))
+            ->when($type === 'video', fn ($q) => $q->where('mime_type', 'like', 'video/%'))
+            ->when($type === 'noalt', fn ($q) => $q->where(fn ($sub) => $sub->whereNull('alt_text')->orWhere('alt_text', '')))
+            ->when($sort === 'old', fn ($q) => $q->oldest())
+            ->when($sort === 'name', fn ($q) => $q->orderBy('file_name'))
+            ->when($sort === 'size', fn ($q) => $q->orderByDesc('file_size'))
+            ->when(! in_array($sort, ['old', 'name', 'size'], true), fn ($q) => $q->latest())
+            ->paginate($perPage);
     }
 
-    public function upload(UploadedFile $file, ?string $altText = null, string $directory = 'media'): Media
-    {
-        return DB::transaction(function () use ($file, $altText, $directory): Media {
+    public function upload(
+        UploadedFile $file,
+        ?string $altText = null,
+        string $directory = 'media',
+        ?string $folder = null,
+        string $disk = 'public',
+    ): Media {
+        return DB::transaction(function () use ($file, $altText, $directory, $folder, $disk): Media {
             $hashedName = $file->hashName();
-            $storedPath = $file->storeAs($directory, $hashedName, 'public');
+            $storedPath = $file->storeAs($directory, $hashedName, $disk);
+
+            $resolvedFolder = $folder ?: match ($directory) {
+                'projects' => 'Projects',
+                'blog' => 'Blog',
+                'products' => 'Products',
+                'profile' => 'Profile',
+                'cv', 'documents', 'attachments' => 'Documents',
+                default => 'Uploads',
+            };
+
+            $filePath = $disk === 'public'
+                ? 'storage/'.ltrim((string) $storedPath, '/')
+                : ltrim((string) $storedPath, '/');
 
             $media = Media::create([
                 'file_name' => $file->getClientOriginalName(),
-                'file_path' => 'storage/' . ltrim((string) $storedPath, '/'),
+                'file_path' => $filePath,
+                'folder' => $resolvedFolder,
+                'disk' => $disk,
                 'mime_type' => $file->getClientMimeType(),
                 'file_size' => (int) ($file->getSize() ?: 0),
                 'alt_text' => $altText,
@@ -41,15 +85,29 @@ class MediaService
         });
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function update(Media $media, array $data): Media
+    {
+        return DB::transaction(function () use ($media, $data): Media {
+            $media->update($data);
+            $this->activityLogs->record('Updated media', $media->file_name, 'fa-solid fa-image', 'sky');
+
+            return $media->refresh();
+        });
+    }
+
     public function delete(Media $media): void
     {
         DB::transaction(function () use ($media): void {
-            $relativePath = str_starts_with($media->file_path, 'storage/')
+            $disk = $media->disk ?: 'public';
+            $relativePath = $disk === 'public' && str_starts_with($media->file_path, 'storage/')
                 ? substr($media->file_path, strlen('storage/'))
-                : null;
+                : $media->file_path;
 
-            if ($relativePath !== null && Storage::disk('public')->exists($relativePath)) {
-                Storage::disk('public')->delete($relativePath);
+            if ($relativePath !== '' && Storage::disk($disk)->exists($relativePath)) {
+                Storage::disk($disk)->delete($relativePath);
             }
 
             $fileName = $media->file_name;

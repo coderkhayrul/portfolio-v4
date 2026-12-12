@@ -21,7 +21,8 @@ class StoreMediaRequest extends FormRequest
         return [
             'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,svg,pdf', 'max:5120'],
             'alt_text' => ['nullable', 'string', 'max:255'],
-            'directory' => ['nullable', 'string', 'in:media,projects,blog,cv,products'],
+            'directory' => ['nullable', 'string', 'in:media,projects,blog,cv,products,profile,documents'],
+            'folder' => ['nullable', 'string', 'in:Projects,Blog,Products,Profile,Documents,Uploads'],
         ];
     }
 }

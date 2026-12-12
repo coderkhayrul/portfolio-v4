@@ -16,14 +16,25 @@ class MessageResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'source' => $this->source ?? 'contact',
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
             'service' => $this->service,
+            'subject' => $this->subject,
+            'label' => $this->label,
             'budget' => $this->budget,
             'message' => $this->message,
+            'attachment_path' => $this->attachment_path,
+            'replies' => $this->replies_json ?? [],
+            'meta' => $this->meta_json ?? [],
             'is_read' => $this->is_read,
-            'ip_address' => $this->ip_address,
+            'folder' => $this->folder ?? 'inbox',
+            'is_starred' => (bool) $this->is_starred,
+            'lead_status' => $this->lead_status ?? 'New',
+            'ip_address' => $this->when((bool) $request->user(), $this->ip_address),
+            'user_agent' => $this->when((bool) $request->user(), $this->user_agent),
+            'source_page' => $this->source_page,
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

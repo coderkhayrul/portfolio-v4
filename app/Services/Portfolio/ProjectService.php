@@ -7,7 +7,10 @@ namespace App\Services\Portfolio;
 use App\Models\Project;
 use App\Services\System\ActivityLogService;
 use App\Services\System\InvalidatesPortfolioCache;
+use App\Services\System\MediaService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -17,6 +20,8 @@ class ProjectService
 
     public function __construct(
         private readonly ActivityLogService $activityLogs,
+        private readonly MediaService $media,
+        private readonly CategoryTagService $categoryTags,
     ) {}
 
     /**
@@ -35,8 +40,10 @@ class ProjectService
                 $query->whereHas('category', fn ($q) => $q->where('slug', $slug));
             })
             ->when(! empty($filters['search']), function ($query) use ($filters): void {
-                $term = '%' . trim((string) $filters['search']) . '%';
-                $query->where(fn ($q) => $q->where('title', 'like', $term)->orWhere('summary', 'like', $term));
+                $term = '%'.trim((string) $filters['search']).'%';
+                $query->where(fn ($q) => $q->where('title', 'like', $term)
+                    ->orWhere('summary', 'like', $term)
+                    ->orWhere('client', 'like', $term));
             })
             ->when($sort === 'az', fn ($query) => $query->orderBy('title'))
             ->when($sort === 'oldest', fn ($query) => $query->orderBy('year')->orderBy('sort_order'))
@@ -64,7 +71,7 @@ class ProjectService
     }
 
     /**
-     * @return array{previous: ?Project, next: ?Project, related: \Illuminate\Database\Eloquent\Collection}
+     * @return array{previous: ?Project, next: ?Project, related: Collection}
      */
     public function relatedAndAdjacent(Project $project): array
     {
@@ -98,15 +105,14 @@ class ProjectService
 
     /**
      * @param  array<string, mixed>  $data
+     * @param  array<int, UploadedFile>  $galleryFiles
      */
-    public function create(array $data): Project
+    public function create(array $data, ?UploadedFile $coverFile = null, array $galleryFiles = []): Project
     {
-        return DB::transaction(function () use ($data): Project {
-            $tagIds = $data['tag_ids'] ?? [];
-            $categoryIds = $data['category_ids'] ?? (! empty($data['category_id']) ? [$data['category_id']] : []);
-            unset($data['tag_ids'], $data['category_ids']);
+        return DB::transaction(function () use ($data, $coverFile, $galleryFiles): Project {
+            [$data, $categoryIds, $tagIds] = $this->prepareAttributes($data, $coverFile, $galleryFiles);
+            $data['slug'] = ! empty($data['slug']) ? (string) $data['slug'] : Str::slug((string) $data['title']);
 
-            $data['slug'] = $data['slug'] ?? Str::slug((string) $data['title']);
             $project = Project::create($data);
 
             if ($categoryIds !== []) {
@@ -125,13 +131,12 @@ class ProjectService
 
     /**
      * @param  array<string, mixed>  $data
+     * @param  array<int, UploadedFile>  $galleryFiles
      */
-    public function update(Project $project, array $data): Project
+    public function update(Project $project, array $data, ?UploadedFile $coverFile = null, array $galleryFiles = []): Project
     {
-        return DB::transaction(function () use ($project, $data): Project {
-            $tagIds = $data['tag_ids'] ?? null;
-            $categoryIds = $data['category_ids'] ?? null;
-            unset($data['tag_ids'], $data['category_ids']);
+        return DB::transaction(function () use ($project, $data, $coverFile, $galleryFiles): Project {
+            [$data, $categoryIds, $tagIds] = $this->prepareAttributes($data, $coverFile, $galleryFiles, $project);
 
             $project->update($data);
 
@@ -163,5 +168,47 @@ class ProjectService
             $this->activityLogs->record('Deleted project', $title, 'fa-regular fa-trash-can', 'rose');
             $this->invalidatePortfolioCache();
         });
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @param  array<int, UploadedFile>  $galleryFiles
+     * @return array{0: array<string, mixed>, 1: ?array<int, int>, 2: ?array<int, int>}
+     */
+    private function prepareAttributes(array $data, ?UploadedFile $coverFile, array $galleryFiles, ?Project $existing = null): array
+    {
+        $categoryIds = $data['category_ids'] ?? (! empty($data['category_id']) ? [(int) $data['category_id']] : null);
+        $tagIds = $data['tag_ids'] ?? null;
+
+        if (! empty($data['tag_names']) && is_array($data['tag_names'])) {
+            $tagIds = array_values(array_unique(array_merge(
+                is_array($tagIds) ? $tagIds : [],
+                $this->categoryTags->resolveTagIdsFromNames($data['tag_names'])
+            )));
+        }
+
+        unset($data['category_ids'], $data['tag_ids'], $data['tag_names'], $data['cover'], $data['gallery_uploads']);
+
+        if ($coverFile !== null) {
+            $uploaded = $this->media->upload($coverFile, (string) ($data['title'] ?? $existing?->title ?? 'Project cover'), 'projects', 'Projects');
+            $data['thumbnail'] = $uploaded->file_path;
+        }
+
+        if ($galleryFiles !== []) {
+            $gallery = is_array($data['gallery_json'] ?? null)
+                ? $data['gallery_json']
+                : ($existing?->gallery_json ?? []);
+
+            foreach ($galleryFiles as $file) {
+                if ($file instanceof UploadedFile) {
+                    $uploaded = $this->media->upload($file, (string) ($data['title'] ?? $existing?->title ?? 'Project gallery'), 'projects', 'Projects');
+                    $gallery[] = $uploaded->file_path;
+                }
+            }
+
+            $data['gallery_json'] = array_values(array_unique($gallery));
+        }
+
+        return [$data, $categoryIds, $tagIds];
     }
 }

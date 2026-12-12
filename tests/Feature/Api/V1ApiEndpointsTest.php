@@ -214,9 +214,88 @@ class V1ApiEndpointsTest extends TestCase
                 'kpis' => ['total_visits', 'unread_messages', 'published_posts', 'total_projects'],
                 'counts',
                 'checklist',
+                'visit_series',
+                'category_breakdown',
+                'top_posts',
                 'recent_messages',
                 'recent_posts',
                 'recent_activity',
             ]);
+    }
+
+    public function test_new_v1_endpoints_plans_faqs_redirects_replies_and_hire_brief_work(): void
+    {
+        Storage::fake('public');
+        Event::fake([ContactMessageReceived::class]);
+
+        $admin = User::where('email', 'hello@khayrul.dev')->firstOrFail();
+        $token = $admin->createToken('v1-extended')->plainTextToken;
+
+        // Public plans & FAQs endpoints
+        $this->getJson('/api/v1/plans')->assertOk();
+        $this->getJson('/api/v1/faqs')->assertOk();
+
+        // Admin Plans CRUD
+        $planRes = $this->withToken($token)->postJson('/api/v1/admin/plans', [
+            'name' => 'Business',
+            'subtitle' => 'Growing businesses',
+            'price' => '$999',
+            'price_note' => 'one-time',
+            'is_popular' => true,
+            'features_json' => ['Laravel Admin Panel', 'Payment Gateway'],
+        ]);
+        $planRes->assertCreated()->assertJsonPath('data.is_popular', true);
+        $this->getJson('/api/v1/plans')->assertOk()->assertJsonCount(1, 'data');
+
+        // Admin FAQs CRUD
+        $this->withToken($token)->postJson('/api/v1/admin/faqs', [
+            'question' => 'How do payments work?',
+            'answer' => '40% advance, 40% milestone, 20% launch.',
+            'group' => 'services',
+        ])->assertCreated();
+        $this->getJson('/api/v1/faqs?group=services')->assertOk()->assertJsonCount(1, 'data');
+
+        // Admin Redirects CRUD
+        $this->withToken($token)->postJson('/api/v1/admin/redirects', [
+            'from_path' => '/portfolio',
+            'to_path' => '/projects',
+            'status_code' => 301,
+        ])->assertCreated()->assertJsonPath('data.status_code', 301);
+
+        // Hire-me inquiry with file attachment + admin reply + mark-all-read
+        $hireRes = $this->post('/api/v1/contact', [
+            'source' => 'hire',
+            'name' => 'Tanvir Ahmed',
+            'email' => 'tanvir@urbanwear.com',
+            'engagement' => 'project',
+            'services' => ['E-Commerce', 'API Development'],
+            'project_name' => 'Urban Wear Online Store',
+            'description' => 'Need bKash checkout and Pathao courier integration.',
+            'budget' => '$2k – $5k',
+            'timeline' => '1–2 months',
+            'brief' => UploadedFile::fake()->create('brief.pdf', 100, 'application/pdf'),
+        ], ['Accept' => 'application/json']);
+
+        $hireRes->assertCreated()
+            ->assertJsonPath('data.source', 'hire')
+            ->assertJsonPath('data.subject', 'Urban Wear Online Store');
+
+        $messageId = $hireRes->json('data.id');
+        $this->withToken($token)->postJson("/api/v1/admin/messages/{$messageId}/reply", [
+            'body' => 'Thanks Tanvir! Happy to schedule a call.',
+        ])->assertOk()->assertJsonPath('data.is_read', true);
+
+        $this->withToken($token)->postJson('/api/v1/admin/messages/mark-all-read')->assertOk();
+
+        // Admin reply on comment + Newsletter campaign
+        $comment = Comment::firstOrFail();
+        $this->withToken($token)->postJson("/api/v1/admin/comments/{$comment->id}/reply", [
+            'body' => 'Thank you for reading!',
+        ])->assertCreated()->assertJsonPath('data.is_admin_reply', true);
+
+        $this->withToken($token)->postJson('/api/v1/admin/subscribers/campaign', [
+            'subject' => 'Monthly Architecture Notes',
+            'body' => 'Here are this month highlights.',
+        ])->assertCreated()->assertJsonPath('data.status', 'sent');
     }
 }

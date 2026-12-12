@@ -27,7 +27,9 @@ class SaveRepositoryRequest extends FormRequest
             'forks' => ['nullable', 'integer', 'min:0'],
             'repo_url' => ['nullable', 'url', 'max:255'],
             'is_featured' => ['sometimes', 'boolean'],
+            'is_visible' => ['sometimes', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'repo_updated_at' => ['nullable', 'date'],
         ];
     }
 }

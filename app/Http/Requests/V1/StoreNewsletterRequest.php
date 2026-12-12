@@ -20,6 +20,8 @@ class StoreNewsletterRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email', 'max:150'],
+            'name' => ['nullable', 'string', 'max:120'],
+            'source' => ['nullable', 'string', 'max:60'],
             'website' => ['nullable', 'max:0'],
         ];
     }

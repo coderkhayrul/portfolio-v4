@@ -18,7 +18,14 @@ class ContactController extends Controller
 
     public function store(StoreContactMessageRequest $request): JsonResponse
     {
-        $message = $this->messages->submit($request->validated(), $request->ip());
+        $file = $request->file('attachment') ?? $request->file('brief');
+
+        $message = $this->messages->submit(
+            $request->validated(),
+            $request->ip(),
+            $request->userAgent(),
+            $file
+        );
 
         return response()->json([
             'message' => 'Thanks! Your message has been sent. I\'ll reply within 24 hours.',

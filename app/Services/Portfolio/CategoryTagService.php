@@ -23,7 +23,9 @@ class CategoryTagService
     public function listCategories(?string $type = null): Collection
     {
         return Category::query()
+            ->withCount(['projects', 'posts'])
             ->when($type !== null && $type !== '', fn ($query) => $query->where('type', $type))
+            ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
     }
@@ -34,13 +36,14 @@ class CategoryTagService
     public function createCategory(array $data): Category
     {
         return DB::transaction(function () use ($data): Category {
-            $data['slug'] = $data['slug'] ?? Str::slug((string) $data['name']);
+            $data['slug'] = ! empty($data['slug']) ? (string) $data['slug'] : Str::slug((string) $data['name']);
+            $data['color'] ??= '#c6f432';
             $category = Category::create($data);
 
             $this->activityLogs->record('Added category', $category->name, 'fa-solid fa-tags', 'lime');
             $this->invalidatePortfolioCache();
 
-            return $category;
+            return $category->loadCount(['projects', 'posts']);
         });
     }
 
@@ -55,7 +58,7 @@ class CategoryTagService
             $this->activityLogs->record('Updated category', $category->name, 'fa-solid fa-tags', 'sky');
             $this->invalidatePortfolioCache();
 
-            return $category->refresh();
+            return $category->refresh()->loadCount(['projects', 'posts']);
         });
     }
 
@@ -72,7 +75,7 @@ class CategoryTagService
 
     public function listTags(): Collection
     {
-        return Tag::query()->orderBy('name')->get();
+        return Tag::query()->withCount(['projects', 'posts'])->orderBy('name')->get();
     }
 
     /**
@@ -81,14 +84,33 @@ class CategoryTagService
     public function createTag(array $data): Tag
     {
         return DB::transaction(function () use ($data): Tag {
-            $data['slug'] = $data['slug'] ?? Str::slug((string) $data['name']);
-            $tag = Tag::create($data);
+            $data['slug'] = ! empty($data['slug']) ? (string) $data['slug'] : Str::slug((string) $data['name']);
+            $tag = Tag::firstOrCreate(['slug' => $data['slug']], ['name' => $data['name']]);
 
             $this->activityLogs->record('Added tag', $tag->name, 'fa-solid fa-tag', 'lime');
             $this->invalidatePortfolioCache();
 
-            return $tag;
+            return $tag->loadCount(['projects', 'posts']);
         });
+    }
+
+    /**
+     * @param  array<int, string>  $names
+     */
+    public function resolveTagIdsFromNames(array $names): array
+    {
+        return collect($names)
+            ->map(fn (string $n): string => trim($n))
+            ->filter()
+            ->map(function (string $name): int {
+                $slug = Str::slug($name);
+                $tag = Tag::firstOrCreate(['slug' => $slug], ['name' => $name]);
+
+                return $tag->id;
+            })
+            ->unique()
+            ->values()
+            ->all();
     }
 
     /**
@@ -102,7 +124,7 @@ class CategoryTagService
             $this->activityLogs->record('Updated tag', $tag->name, 'fa-solid fa-tag', 'sky');
             $this->invalidatePortfolioCache();
 
-            return $tag->refresh();
+            return $tag->refresh()->loadCount(['projects', 'posts']);
         });
     }
 

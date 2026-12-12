@@ -59,10 +59,29 @@ class AdminCrudViewsTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)[^>]*>/i', $html);
         }
 
-        // Verify Dashboard renders live seeded DB metrics
+        // Verify Dashboard renders live seeded DB metrics, chart series, and dynamic notifications
         $dashboardHtml = $this->actingAs($admin)->get('/admin')->getContent();
         $this->assertStringContainsString('Tanvir Ahmed', $dashboardHtml);
         $this->assertStringContainsString('Structuring large Laravel projects with a service &amp; repository layer', $dashboardHtml);
         $this->assertStringContainsString('Arialkha Limited', $dashboardHtml);
+        $this->assertStringContainsString('data-chart=', $dashboardHtml);
+        $this->assertStringContainsString('New message from Tanvir Ahmed', $dashboardHtml);
+        $this->assertStringContainsString('Views by category', $dashboardHtml);
+    }
+
+    public function test_auth_views_use_admin_design_without_inline_scripts_or_register(): void
+    {
+        foreach (['/login', '/forgot-password', '/reset-password/sample-token'] as $path) {
+            $response = $this->get($path);
+            $response->assertOk();
+
+            $html = $response->getContent();
+            $this->assertStringContainsString('auth-body', $html);
+            $this->assertStringContainsString('auth-wrap', $html);
+            $this->assertStringContainsString('assets/admin/css/admin.css', $html);
+            $this->assertStringContainsString('content="noindex, nofollow"', $html);
+            $this->assertStringNotContainsString('/register', $html);
+            $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)[^>]*>/i', $html);
+        }
     }
 }

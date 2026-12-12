@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Services\Blog;
 
 use App\Models\Post;
+use App\Services\Portfolio\CategoryTagService;
 use App\Services\System\ActivityLogService;
 use App\Services\System\InvalidatesPortfolioCache;
+use App\Services\System\MediaService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -17,6 +21,8 @@ class PostService
 
     public function __construct(
         private readonly ActivityLogService $activityLogs,
+        private readonly MediaService $media,
+        private readonly CategoryTagService $categoryTags,
     ) {}
 
     /**
@@ -26,6 +32,7 @@ class PostService
     {
         return Post::query()
             ->with(['category', 'tags'])
+            ->withCount(['comments' => fn ($q) => $q->where('is_approved', true)])
             ->when($publicOnly, fn ($query) => $query->where('status', 'published'))
             ->when(! empty($filters['status']), fn ($query) => $query->where('status', $filters['status']))
             ->when(! empty($filters['category']), function ($query) use ($filters): void {
@@ -37,7 +44,7 @@ class PostService
                 $query->whereHas('tags', fn ($q) => $q->where('slug', $slug));
             })
             ->when(! empty($filters['search']), function ($query) use ($filters): void {
-                $term = '%' . trim((string) $filters['search']) . '%';
+                $term = '%'.trim((string) $filters['search']).'%';
                 $query->where(fn ($q) => $q->where('title', 'like', $term)->orWhere('excerpt', 'like', $term));
             })
             ->latest('published_at')
@@ -48,7 +55,15 @@ class PostService
     public function findBySlug(string $slug, bool $publicOnly = true): Post
     {
         return Post::query()
-            ->with(['category', 'tags', 'comments' => fn ($query) => $query->where('is_approved', true)->latest()])
+            ->with([
+                'category',
+                'tags',
+                'comments' => fn ($query) => $query
+                    ->whereNull('parent_id')
+                    ->where('is_approved', true)
+                    ->with(['replies' => fn ($rq) => $rq->where('is_approved', true)->oldest()])
+                    ->latest(),
+            ])
             ->when($publicOnly, fn ($query) => $query->where('status', 'published'))
             ->where('slug', $slug)
             ->firstOrFail();
@@ -64,7 +79,7 @@ class PostService
             ->first();
     }
 
-    public function popular(int $limit = 3, ?int $excludeId = null): \Illuminate\Database\Eloquent\Collection
+    public function popular(int $limit = 3, ?int $excludeId = null): Collection
     {
         return Post::query()
             ->with('category')
@@ -81,7 +96,7 @@ class PostService
     }
 
     /**
-     * @return array{previous: ?Post, next: ?Post, related: \Illuminate\Database\Eloquent\Collection}
+     * @return array{previous: ?Post, next: ?Post, related: Collection}
      */
     public function relatedAndAdjacent(Post $post): array
     {
@@ -115,14 +130,11 @@ class PostService
     /**
      * @param  array<string, mixed>  $data
      */
-    public function create(array $data): Post
+    public function create(array $data, ?UploadedFile $coverFile = null): Post
     {
-        return DB::transaction(function () use ($data): Post {
-            $tagIds = $data['tag_ids'] ?? [];
-            $categoryIds = $data['category_ids'] ?? (! empty($data['category_id']) ? [$data['category_id']] : []);
-            unset($data['tag_ids'], $data['category_ids']);
-
-            $data['slug'] = $data['slug'] ?? Str::slug((string) $data['title']);
+        return DB::transaction(function () use ($data, $coverFile): Post {
+            [$data, $categoryIds, $tagIds] = $this->prepareAttributes($data, $coverFile);
+            $data['slug'] = ! empty($data['slug']) ? (string) $data['slug'] : Str::slug((string) $data['title']);
             if (($data['status'] ?? 'published') === 'published' && empty($data['published_at'])) {
                 $data['published_at'] = now();
             }
@@ -145,12 +157,10 @@ class PostService
     /**
      * @param  array<string, mixed>  $data
      */
-    public function update(Post $post, array $data): Post
+    public function update(Post $post, array $data, ?UploadedFile $coverFile = null): Post
     {
-        return DB::transaction(function () use ($post, $data): Post {
-            $tagIds = $data['tag_ids'] ?? null;
-            $categoryIds = $data['category_ids'] ?? null;
-            unset($data['tag_ids'], $data['category_ids']);
+        return DB::transaction(function () use ($post, $data, $coverFile): Post {
+            [$data, $categoryIds, $tagIds] = $this->prepareAttributes($data, $coverFile, $post);
 
             $post->update($data);
 
@@ -182,5 +192,31 @@ class PostService
             $this->activityLogs->record('Deleted post', $title, 'fa-regular fa-trash-can', 'rose');
             $this->invalidatePortfolioCache();
         });
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array{0: array<string, mixed>, 1: ?array<int, int>, 2: ?array<int, int>}
+     */
+    private function prepareAttributes(array $data, ?UploadedFile $coverFile, ?Post $existing = null): array
+    {
+        $categoryIds = $data['category_ids'] ?? (! empty($data['category_id']) ? [(int) $data['category_id']] : null);
+        $tagIds = $data['tag_ids'] ?? null;
+
+        if (! empty($data['tag_names']) && is_array($data['tag_names'])) {
+            $tagIds = array_values(array_unique(array_merge(
+                is_array($tagIds) ? $tagIds : [],
+                $this->categoryTags->resolveTagIdsFromNames($data['tag_names'])
+            )));
+        }
+
+        unset($data['category_ids'], $data['tag_ids'], $data['tag_names'], $data['cover']);
+
+        if ($coverFile !== null) {
+            $uploaded = $this->media->upload($coverFile, (string) ($data['title'] ?? $existing?->title ?? 'Post cover'), 'blog', 'Blog');
+            $data['cover_image'] = $uploaded->file_path;
+        }
+
+        return [$data, $categoryIds, $tagIds];
     }
 }

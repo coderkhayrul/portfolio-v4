@@ -25,7 +25,7 @@ class ServiceController extends Controller
 
     public function store(SaveServiceRequest $request): JsonResponse
     {
-        $service = $this->services->create($request->validated());
+        $service = $this->services->create($request->validated(), $request->file('cover'));
 
         return (new ServiceResource($service))->response()->setStatusCode(201);
     }
@@ -37,7 +37,7 @@ class ServiceController extends Controller
 
     public function update(SaveServiceRequest $request, Service $service): ServiceResource
     {
-        return new ServiceResource($this->services->update($service, $request->validated()));
+        return new ServiceResource($this->services->update($service, $request->validated(), $request->file('cover')));
     }
 
     public function destroy(Service $service): JsonResponse

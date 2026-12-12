@@ -7,10 +7,12 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\DigitalProductResource;
 use App\Http\Resources\V1\ExperienceResource;
+use App\Http\Resources\V1\FaqResource;
 use App\Http\Resources\V1\GithubRepoResource;
 use App\Http\Resources\V1\PageResource;
 use App\Http\Resources\V1\PostResource;
 use App\Http\Resources\V1\ProjectResource;
+use App\Http\Resources\V1\ServicePlanResource;
 use App\Http\Resources\V1\ServiceResource;
 use App\Http\Resources\V1\SkillResource;
 use App\Services\Blog\PostService;
@@ -63,6 +65,18 @@ class PublicPortfolioController extends Controller
     public function services(): AnonymousResourceCollection
     {
         return ServiceResource::collection($this->services->list(activeOnly: true));
+    }
+
+    public function plans(): AnonymousResourceCollection
+    {
+        return ServicePlanResource::collection($this->services->listPlans(activeOnly: true));
+    }
+
+    public function faqs(Request $request): AnonymousResourceCollection
+    {
+        return FaqResource::collection(
+            $this->services->listFaqs($request->query('group'), activeOnly: true)
+        );
     }
 
     public function projects(Request $request): AnonymousResourceCollection

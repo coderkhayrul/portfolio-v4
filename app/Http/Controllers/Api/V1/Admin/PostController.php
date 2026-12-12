@@ -28,7 +28,7 @@ class PostController extends Controller
 
     public function store(SavePostRequest $request): JsonResponse
     {
-        $post = $this->posts->create($request->validated());
+        $post = $this->posts->create($request->validated(), $request->file('cover'));
 
         return (new PostResource($post))->response()->setStatusCode(201);
     }
@@ -40,7 +40,7 @@ class PostController extends Controller
 
     public function update(SavePostRequest $request, Post $post): PostResource
     {
-        return new PostResource($this->posts->update($post, $request->validated()));
+        return new PostResource($this->posts->update($post, $request->validated(), $request->file('cover')));
     }
 
     public function destroy(Post $post): JsonResponse

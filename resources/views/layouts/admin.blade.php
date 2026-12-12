@@ -1,3 +1,12 @@
+@php
+  $authUser = auth()->user();
+  $avatarUrl = $authUser?->avatar ? asset($authUser->avatar) : asset('assets/admin/img/profile.svg');
+  $userTitle = $authUser?->job_title ?: 'Administrator';
+  $unreadCount = (int) ($unread_messages ?? 0);
+  $pendingCount = (int) ($pending_comments ?? 0);
+  $hasAlerts = $unreadCount > 0 || $pendingCount > 0;
+  $notificationItems = $notifications ?? [];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
 <head>
@@ -33,7 +42,7 @@
       </a>
       <button class="icon-btn d-lg-none" id="sidebarClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <nav class="side-nav">
+    <nav class="side-nav" aria-label="Admin sidebar navigation">
       <div class="nav-group">Main</div>
       <a href="{{ route('admin.dashboard') }}" class="side-link {{ request()->routeIs('admin.dashboard', 'dashboard') ? 'active' : '' }}" title="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="label">Dashboard</span></a>
 
@@ -49,8 +58,8 @@
       <a href="{{ route('admin.products.index') }}" class="side-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
 
       <div class="nav-group">Engagement</div>
-      <a href="{{ route('admin.messages.index') }}" class="side-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span> @if (($unread_messages ?? 0) > 0)<span class="nav-badge count">{{ $unread_messages }}</span>@endif</a>
-      <a href="{{ route('admin.comments.index') }}" class="side-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span> @if (($pending_comments ?? 0) > 0)<span class="nav-badge count">{{ $pending_comments }}</span>@endif</a>
+      <a href="{{ route('admin.messages.index') }}" class="side-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span>@if ($unreadCount > 0)<span class="nav-badge count">{{ $unreadCount }}</span>@endif</a>
+      <a href="{{ route('admin.comments.index') }}" class="side-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span>@if ($pendingCount > 0)<span class="nav-badge count">{{ $pendingCount }}</span>@endif</a>
       <a href="{{ route('admin.subscribers.index') }}" class="side-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
 
       <div class="nav-group">System</div>
@@ -82,7 +91,7 @@
       <div class="top-title d-lg-none">@yield('page_title', 'Dashboard')</div>
       <div class="top-search d-none d-lg-flex">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" placeholder="Search posts, projects, messages…" aria-label="Search">
+        <input type="search" id="adminGlobalSearch" placeholder="Search posts, projects, messages…" aria-label="Search">
         <kbd>Ctrl K</kbd>
       </div>
       <div class="top-actions">
@@ -90,27 +99,31 @@
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
 
         <div class="dropdown">
-          <button class="icon-btn has-dot" type="button" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <button class="icon-btn {{ $hasAlerts ? 'has-dot' : '' }}" type="button" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
           <div class="dropdown-menu dropdown-menu-end drop-panel">
             <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
-            <a href="{{ route('admin.messages.index') }}" class="drop-item unread"><span class="di-icon lime"><i class="fa-solid fa-envelope"></i></span><span><b>New message from Tanvir Ahmed</b><small>2 min ago</small></span></a>
-            <a href="{{ route('admin.comments.index') }}" class="drop-item unread"><span class="di-icon sky"><i class="fa-solid fa-comment"></i></span><span><b>New comment on "Laravel queues…"</b><small>1 hour ago</small></span></a>
-            <a href="{{ route('admin.subscribers.index') }}" class="drop-item"><span class="di-icon violet"><i class="fa-solid fa-user-plus"></i></span><span><b>3 new newsletter subscribers</b><small>Today</small></span></a>
-            <a href="{{ route('admin.settings.index') }}" class="drop-item"><span class="di-icon amber"><i class="fa-solid fa-shield-halved"></i></span><span><b>SSL certificate renews in 12 days</b><small>Yesterday</small></span></a>
+            @forelse ($notificationItems as $item)
+              <a href="{{ $item['url'] }}" class="drop-item {{ $item['unread'] ? 'unread' : '' }}">
+                <span class="di-icon {{ $item['tone'] }}"><i class="{{ $item['icon'] }}"></i></span>
+                <span><b>{{ $item['title'] }}</b><small>{{ $item['time'] }}</small></span>
+              </a>
+            @empty
+              <div class="px-3 py-3 text-muted-c small">All caught up &mdash; no new notifications.</div>
+            @endforelse
             <a href="{{ route('admin.messages.index') }}" class="drop-foot">View all notifications</a>
           </div>
         </div>
 
         <div class="dropdown">
           <button class="profile-btn" type="button" data-bs-toggle="dropdown" aria-label="Account">
-            <img src="{{ asset('assets/frontend/img/profile.svg') }}" alt="{{ auth()->user()->name ?? 'Khayrul Islam Shanto' }}">
-            <span class="d-none d-xl-block text-start"><b>{{ auth()->user()->name ?? 'Khayrul Islam' }}</b><small>Administrator</small></span>
+            <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}">
+            <span class="d-none d-xl-block text-start"><b>{{ $authUser?->name ?? 'Khayrul Islam' }}</b><small>{{ $userTitle }}</small></span>
             <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
           </button>
           <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
             <div class="drop-user">
-              <img src="{{ asset('assets/frontend/img/profile.svg') }}" alt="{{ auth()->user()->name ?? 'Khayrul Islam Shanto' }}">
-              <div><b>{{ auth()->user()->name ?? 'Khayrul Islam Shanto' }}</b><small>{{ auth()->user()->email ?? 'hello@example.com' }}</small></div>
+              <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}">
+              <div><b>{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}</b><small>{{ $authUser?->email ?? 'hello@khayrul.dev' }}</small></div>
             </div>
             <a href="{{ route('admin.profile.edit') }}" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
             <a href="{{ route('admin.settings.index') }}" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>
@@ -143,7 +156,7 @@
     <div class="ab-center">
       <button type="button" data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
     </div>
-    <a href="{{ route('admin.messages.index') }}" class="ab-item {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"><i class="fa-solid fa-envelope"></i>Inbox @if (($unread_messages ?? 0) > 0)<span class="ab-dot">{{ $unread_messages }}</span>@endif</a>
+    <a href="{{ route('admin.messages.index') }}" class="ab-item {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"><i class="fa-solid fa-envelope"></i>Inbox @if ($unreadCount > 0)<span class="ab-dot">{{ $unreadCount }}</span>@endif</a>
     <button class="ab-item" id="bottomMenu" type="button"><i class="fa-solid fa-grip"></i>Menu</button>
   </nav>
 
@@ -176,7 +189,7 @@
           <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body">
-          <p class="mb-0 text-muted small" id="confirmDeleteMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+          <p class="mb-0 text-muted-c small" id="confirmDeleteMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button>

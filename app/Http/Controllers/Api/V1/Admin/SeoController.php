@@ -7,6 +7,9 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Admin\UpdateSeoRequest;
 use App\Http\Resources\V1\PageResource;
+use App\Http\Resources\V1\PostResource;
+use App\Http\Resources\V1\ProjectResource;
+use App\Http\Resources\V1\RedirectResource;
 use App\Http\Resources\V1\SettingResource;
 use App\Services\System\SeoService;
 use Illuminate\Http\JsonResponse;
@@ -24,6 +27,9 @@ class SeoController extends Controller
         return response()->json([
             'defaults' => SettingResource::collection($overview['defaults']),
             'pages' => PageResource::collection($overview['pages']),
+            'posts' => PostResource::collection($overview['posts']),
+            'projects' => ProjectResource::collection($overview['projects']),
+            'redirects' => RedirectResource::collection($overview['redirects']),
         ]);
     }
 
@@ -35,6 +41,9 @@ class SeoController extends Controller
             'message' => 'SEO settings updated.',
             'defaults' => SettingResource::collection($overview['defaults']),
             'pages' => PageResource::collection($overview['pages']),
+            'posts' => PostResource::collection($overview['posts']),
+            'projects' => ProjectResource::collection($overview['projects']),
+            'redirects' => RedirectResource::collection($overview['redirects']),
         ]);
     }
 }

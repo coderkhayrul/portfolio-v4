@@ -23,8 +23,16 @@ class SettingController extends Controller
 
     public function update(UpdateSettingsRequest $request): AnonymousResourceCollection
     {
+        $uploads = array_filter([
+            'site_logo' => $request->file('logo'),
+            'site_favicon' => $request->file('favicon'),
+            'profile_photo' => $request->file('profile_photo'),
+            'cv_path' => $request->file('cv_file'),
+            'seo_og_image' => $request->file('og_image'),
+        ]);
+
         return SettingResource::collection(
-            $this->settings->updateMany($request->validated('settings'))
+            $this->settings->updateMany($request->validated('settings', []), $uploads)
         );
     }
 }

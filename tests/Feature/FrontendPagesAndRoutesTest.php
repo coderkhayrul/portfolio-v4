@@ -132,6 +132,22 @@ class FrontendPagesAndRoutesTest extends TestCase
         $this->assertStringContainsString('.pdf', (string) $download->headers->get('content-disposition'));
     }
 
+    public function test_home_and_portfolio_api_work_on_database_cache_with_serializable_classes_disabled(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        config(['cache.default' => 'database']);
+        Cache::forgetDriver('database');
+        Cache::flush();
+
+        // First request populates database cache; second request reads from serialized cache
+        $this->get('/')->assertOk()->assertSee('Khayrul Islam Shanto');
+        $this->get('/')->assertOk()->assertSee('Khayrul Islam Shanto');
+
+        $this->getJson('/api/v1/portfolio')->assertOk();
+        $this->getJson('/api/v1/portfolio')->assertOk();
+    }
+
     public function test_admin_web_routes_require_authentication(): void
     {
         $this->get('/admin')->assertRedirect('/login');

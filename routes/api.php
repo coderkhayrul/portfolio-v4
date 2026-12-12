@@ -6,15 +6,18 @@ use App\Http\Controllers\Api\V1\Admin\CategoryController;
 use App\Http\Controllers\Api\V1\Admin\CommentController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController;
 use App\Http\Controllers\Api\V1\Admin\ExperienceController;
+use App\Http\Controllers\Api\V1\Admin\FaqController;
 use App\Http\Controllers\Api\V1\Admin\MediaController;
 use App\Http\Controllers\Api\V1\Admin\MessageController;
 use App\Http\Controllers\Api\V1\Admin\PageController;
 use App\Http\Controllers\Api\V1\Admin\PostController;
 use App\Http\Controllers\Api\V1\Admin\ProductController;
 use App\Http\Controllers\Api\V1\Admin\ProjectController;
+use App\Http\Controllers\Api\V1\Admin\RedirectController;
 use App\Http\Controllers\Api\V1\Admin\RepositoryController;
 use App\Http\Controllers\Api\V1\Admin\SeoController;
 use App\Http\Controllers\Api\V1\Admin\ServiceController;
+use App\Http\Controllers\Api\V1\Admin\ServicePlanController;
 use App\Http\Controllers\Api\V1\Admin\SettingController;
 use App\Http\Controllers\Api\V1\Admin\SkillController;
 use App\Http\Controllers\Api\V1\Admin\SubscriberController;
@@ -37,6 +40,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('/health', 'health')->name('health');
         Route::get('/portfolio', 'portfolio')->name('portfolio');
         Route::get('/services', 'services')->name('services.index');
+        Route::get('/plans', 'plans')->name('plans.index');
+        Route::get('/faqs', 'faqs')->name('faqs.index');
         Route::get('/projects', 'projects')->name('projects.index');
         Route::get('/projects/{slug}', 'projectShow')->name('projects.show');
         Route::get('/posts', 'posts')->name('posts.index');
@@ -81,6 +86,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('/activity-logs', [DashboardController::class, 'activityLogs'])->name('activity-logs');
 
             Route::apiResource('services', ServiceController::class);
+            Route::apiResource('plans', ServicePlanController::class);
+            Route::apiResource('faqs', FaqController::class);
             Route::apiResource('projects', ProjectController::class);
             Route::apiResource('posts', PostController::class);
             Route::apiResource('categories', CategoryController::class);
@@ -89,11 +96,21 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::apiResource('skills', SkillController::class);
             Route::apiResource('repositories', RepositoryController::class);
             Route::apiResource('products', ProductController::class);
+
+            Route::post('/messages/mark-all-read', [MessageController::class, 'markAllRead'])->name('messages.mark-all-read');
+            Route::post('/messages/{message}/reply', [MessageController::class, 'reply'])->name('messages.reply');
             Route::apiResource('messages', MessageController::class)->only(['index', 'show', 'update', 'destroy']);
+
+            Route::post('/comments/{comment}/reply', [CommentController::class, 'reply'])->name('comments.reply');
             Route::apiResource('comments', CommentController::class)->only(['index', 'show', 'update', 'destroy']);
-            Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'show', 'destroy']);
-            Route::apiResource('media', MediaController::class)->only(['index', 'store', 'show', 'destroy']);
-            Route::apiResource('pages', PageController::class)->only(['index', 'show', 'update']);
+
+            Route::post('/subscribers/import', [SubscriberController::class, 'import'])->name('subscribers.import');
+            Route::post('/subscribers/campaign', [SubscriberController::class, 'sendCampaign'])->name('subscribers.campaign');
+            Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'store', 'show', 'destroy']);
+
+            Route::apiResource('media', MediaController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+            Route::apiResource('pages', PageController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+            Route::apiResource('redirects', RedirectController::class);
 
             Route::get('/seo', [SeoController::class, 'index'])->name('seo.index');
             Route::put('/seo', [SeoController::class, 'update'])->name('seo.update');

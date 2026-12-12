@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Services\Blog;
 
 use App\Events\NewsletterSubscribed;
+use App\Models\NewsletterCampaign;
 use App\Models\Subscriber;
 use App\Services\System\ActivityLogService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
 class NewsletterService
@@ -16,17 +18,36 @@ class NewsletterService
         private readonly ActivityLogService $activityLogs,
     ) {}
 
-    public function paginate(int $perPage = 20): LengthAwarePaginator
+    /**
+     * @param  array{status?: ?string, search?: ?string}  $filters
+     */
+    public function paginate(int $perPage = 20, array $filters = []): LengthAwarePaginator
     {
-        return Subscriber::query()->latest()->paginate($perPage);
+        return Subscriber::query()
+            ->when(! empty($filters['status']) && $filters['status'] !== 'all', fn ($q) => $q->where('status', (string) $filters['status']))
+            ->when(! empty($filters['search']), function ($q) use ($filters): void {
+                $term = '%'.trim((string) $filters['search']).'%';
+                $q->where(fn ($sub) => $sub->where('email', 'like', $term)->orWhere('name', 'like', $term));
+            })
+            ->latest()
+            ->paginate($perPage);
     }
 
-    public function subscribe(string $email): Subscriber
+    /**
+     * @param  array{email: string, name?: ?string, source?: ?string}  $meta
+     */
+    public function subscribe(string $email, array $meta = []): Subscriber
     {
-        $subscriber = DB::transaction(function () use ($email): Subscriber {
+        $subscriber = DB::transaction(function () use ($email, $meta): Subscriber {
             $record = Subscriber::updateOrCreate(
                 ['email' => strtolower(trim($email))],
-                ['is_active' => true]
+                [
+                    'name' => $meta['name'] ?? null,
+                    'source' => $meta['source'] ?? 'Footer',
+                    'is_active' => true,
+                    'status' => 'active',
+                    'subscribed_at' => now(),
+                ]
             );
 
             $this->activityLogs->record('Subscribed', $record->email, 'fa-solid fa-user-plus', 'violet');
@@ -37,6 +58,91 @@ class NewsletterService
         event(new NewsletterSubscribed($subscriber));
 
         return $subscriber;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function update(Subscriber $subscriber, array $data): Subscriber
+    {
+        return DB::transaction(function () use ($subscriber, $data): Subscriber {
+            if (array_key_exists('status', $data)) {
+                $data['is_active'] = $data['status'] === 'active';
+            } elseif (array_key_exists('is_active', $data)) {
+                $data['status'] = $data['is_active'] ? 'active' : 'unsub';
+            }
+
+            $subscriber->update($data);
+
+            return $subscriber->refresh();
+        });
+    }
+
+    public function importCsv(UploadedFile $file): int
+    {
+        return DB::transaction(function () use ($file): int {
+            $handle = fopen($file->getRealPath(), 'r');
+            if ($handle === false) {
+                return 0;
+            }
+
+            $imported = 0;
+            $rowIndex = 0;
+            while (($row = fgetcsv($handle)) !== false) {
+                $rowIndex++;
+                $email = strtolower(trim((string) ($row[0] ?? '')));
+                $name = isset($row[1]) ? trim((string) $row[1]) : null;
+
+                if ($rowIndex === 1 && $email === 'email') {
+                    continue;
+                }
+                if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    continue;
+                }
+
+                Subscriber::updateOrCreate(
+                    ['email' => $email],
+                    [
+                        'name' => $name ?: null,
+                        'source' => 'Import',
+                        'is_active' => true,
+                        'status' => 'active',
+                        'subscribed_at' => now(),
+                    ]
+                );
+                $imported++;
+            }
+
+            fclose($handle);
+            $this->activityLogs->record('Imported subscribers', "{$imported} subscribers from CSV", 'fa-solid fa-file-import', 'sky');
+
+            return $imported;
+        });
+    }
+
+    /**
+     * @param  array{subject: string, post_id?: ?int, body: string, scheduled_at?: ?string}  $data
+     */
+    public function createCampaign(array $data): NewsletterCampaign
+    {
+        return DB::transaction(function () use ($data): NewsletterCampaign {
+            $activeCount = Subscriber::query()->where('is_active', true)->count();
+            $isScheduled = ! empty($data['scheduled_at']);
+
+            $campaign = NewsletterCampaign::create([
+                'subject' => $data['subject'],
+                'post_id' => $data['post_id'] ?? null,
+                'body' => $data['body'],
+                'status' => $isScheduled ? 'scheduled' : 'sent',
+                'recipients_count' => $activeCount,
+                'scheduled_at' => $data['scheduled_at'] ?? null,
+                'sent_at' => $isScheduled ? null : now(),
+            ]);
+
+            $this->activityLogs->record('Newsletter campaign', $campaign->subject, 'fa-regular fa-paper-plane', 'lime');
+
+            return $campaign;
+        });
     }
 
     public function delete(Subscriber $subscriber): void

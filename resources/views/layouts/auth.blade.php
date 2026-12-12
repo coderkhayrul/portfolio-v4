@@ -40,9 +40,9 @@
         <p>Projects, blog posts, services, messages and media &mdash; update everything on khayrul.dev without touching code.</p>
 
         <div class="auth-preview">
-          <img src="{{ asset('assets/frontend/img/projects/gallery-dashboard.svg') }}" alt="Admin dashboard preview">
-          <div class="ap-float f1"><i class="fa-solid fa-eye"></i><div><b>24,580</b><small>visits this month</small></div></div>
-          <div class="ap-float f2"><i class="fa-solid fa-envelope"></i><div><b>5 new</b><small>client messages</small></div></div>
+          <img src="{{ asset('assets/admin/img/projects/gallery-dashboard.svg') }}" alt="Admin dashboard preview">
+          <div class="ap-float f1"><i class="fa-solid fa-layer-group"></i><div><b>Portfolio</b><small>dynamic &amp; cached</small></div></div>
+          <div class="ap-float f2"><i class="fa-solid fa-shield-halved"></i><div><b>Sanctum</b><small>secured CMS API</small></div></div>
         </div>
 
         <ul class="auth-points">

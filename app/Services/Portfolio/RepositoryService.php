@@ -18,10 +18,11 @@ class RepositoryService
         private readonly ActivityLogService $activityLogs,
     ) {}
 
-    public function list(bool $featuredOnly = false): Collection
+    public function list(bool $featuredOnly = false, bool $visibleOnly = false): Collection
     {
         return GithubRepo::query()
-            ->when($featuredOnly, fn ($query) => $query->where('is_featured', true))
+            ->when($featuredOnly, fn ($query) => $query->where('is_visible', true)->where('is_featured', true))
+            ->when(! $featuredOnly && $visibleOnly, fn ($query) => $query->where('is_visible', true))
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();

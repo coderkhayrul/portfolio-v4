@@ -18,7 +18,18 @@ class PostCommentController extends Controller
 
     public function store(StoreCommentRequest $request, string $slug): JsonResponse
     {
-        $comment = $this->comments->submitForPost($slug, $request->validated());
+        $validated = $request->validated();
+
+        $comment = $this->comments->submitForPost(
+            $slug,
+            [
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'website' => $validated['website_url'] ?? null,
+                'body' => $validated['body'],
+            ],
+            $request->ip()
+        );
 
         return response()->json([
             'message' => 'Thanks! Your comment is awaiting moderation.',

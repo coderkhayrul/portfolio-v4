@@ -24,7 +24,9 @@ class GithubRepoResource extends JsonResource
             'forks' => $this->forks,
             'repo_url' => $this->repo_url,
             'is_featured' => $this->is_featured,
+            'is_visible' => (bool) ($this->is_visible ?? true),
             'sort_order' => $this->sort_order,
+            'repo_updated_at' => $this->repo_updated_at?->toIso8601String(),
         ];
     }
 }
