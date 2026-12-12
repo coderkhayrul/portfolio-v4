@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a06"/><stop offset="1" stop-color="#1a2e05"/></linearGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<radialGradient id="gl" cx=".8" cy=".4" r=".5"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/><rect width="1200" height="675" fill="url(#gl)"/>
+<rect x="80" y="90" width="122" height="40" rx="20" fill="#c6f432" opacity=".18"/><text x="102" y="117" font-size="15" fill="#c6f432" font-weight="700" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace">CAREER</text>
+<text x="80" y="300" font-size="50" fill="#ffffff" font-weight="800" text-anchor="start" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">Leading a small dev team:</text><text x="80" y="362" font-size="50" fill="#ffffff" font-weight="800" text-anchor="start" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif">lessons from my first year</text>
+<text x="80" y="590" font-size="18" fill="#ffffff" fill-opacity=".55" font-weight="500" text-anchor="start" font-family="'JetBrains Mono',Consolas,monospace">khayrul.dev / blog</text>
+<rect x="80" y="610" width="60" height="4" rx="2" fill="#c6f432" />
+<g opacity=".95"><circle cx="880" cy="230" r="32" fill="#c6f432" opacity="0.5"/><path d="M830,330 a50,50 0 0 1 100,0" fill="#c6f432" opacity="0.5"/><circle cx="960" cy="230" r="32" fill="#c6f432" opacity="0.75"/><path d="M910,330 a50,50 0 0 1 100,0" fill="#c6f432" opacity="0.75"/><circle cx="1040" cy="230" r="32" fill="#c6f432" opacity="1.0"/><path d="M990,330 a50,50 0 0 1 100,0" fill="#c6f432" opacity="1.0"/></g>
+</svg>
