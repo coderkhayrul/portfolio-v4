@@ -455,3 +455,40 @@ h1, h2, h3, h4, h5, h6 { color: var(--text); }
   .input-ico .form-control, .btn-lg-c { height: 54px; font-size: 16px; } /* 16px stops iOS zoom on focus */
 }
 .check-c .ck-text { font-style: normal; }
+
+/* =========================================================
+   ADMIN CRUD FORMS, TABLES & MEDIA LIBRARY
+========================================================= */
+.admin-form .form-label { font-size: .84rem; font-weight: 500; color: var(--text); margin-bottom: .4rem; }
+.admin-form .form-control,
+.admin-form .form-select {
+  background: var(--card-2); border: 1px solid var(--border-strong); color: var(--text);
+  border-radius: 12px; padding: .62rem .9rem; font-size: .92rem;
+}
+.admin-form .form-control::placeholder { color: var(--muted); opacity: .7; }
+.admin-form .form-control:focus,
+.admin-form .form-select:focus {
+  background: var(--card-2); color: var(--text); border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px rgba(198, 244, 50, .12);
+}
+.admin-form .form-text { color: var(--muted); font-size: .78rem; }
+.admin-form .form-check-input { background-color: var(--card-2); border-color: var(--border-strong); }
+.admin-form .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.admin-form .is-invalid { border-color: #f43f5e !important; }
+.admin-form .invalid-feedback { color: #f43f5e; font-size: .78rem; }
+
+.dropzone-c {
+  border: 2px dashed var(--border-strong); border-radius: 18px; padding: 2.2rem 1.5rem;
+  text-align: center; background: var(--card-2); cursor: pointer; transition: all .2s;
+}
+.dropzone-c:hover, .dropzone-c.dragover { border-color: var(--accent-ink); background: rgba(198, 244, 50, .06); }
+.dropzone-c i { font-size: 2rem; color: var(--accent-ink); margin-bottom: .75rem; }
+.media-card { overflow: hidden; height: 100%; display: flex; flex-direction: column; padding: 0; }
+.media-thumb { height: 150px; background: var(--card-2); display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--border); }
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.media-body { padding: .95rem 1rem; flex: 1; display: flex; flex-direction: column; gap: .35rem; }
+.media-name { font-size: .86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-meta { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--muted); }
+.badge-s.danger { background: rgba(244, 63, 94, .14); color: #f43f5e; }
+.btn-danger-soft { background: rgba(244, 63, 94, .14); color: #f43f5e; border: 1px solid rgba(244, 63, 94, .3); border-radius: 12px; padding: .6rem 1.1rem; font-weight: 600; }
+.btn-danger-soft:hover { background: #f43f5e; color: #fff; }

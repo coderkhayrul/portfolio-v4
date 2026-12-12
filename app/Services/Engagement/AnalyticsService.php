@@ -104,4 +104,17 @@ class AnalyticsService
             'recent_activity' => $this->activityLogs->latest(6),
         ];
     }
+
+    /**
+     * Lightweight badge counts for the admin sidebar and notifications.
+     *
+     * @return array{unread_messages: int, pending_comments: int}
+     */
+    public function sidebarBadges(): array
+    {
+        return [
+            'unread_messages' => Message::query()->where('is_read', false)->count(),
+            'pending_comments' => Comment::query()->where('is_approved', false)->count(),
+        ];
+    }
 }

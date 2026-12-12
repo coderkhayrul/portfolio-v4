@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Services\Engagement\AnalyticsService;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as BladeView;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,5 +24,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        View::composer('layouts.admin', function (BladeView $view): void {
+            $badges = app(AnalyticsService::class)->sidebarBadges();
+            $view->with($badges);
+        });
     }
 }

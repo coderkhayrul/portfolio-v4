@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Admin\AdminPageController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ModuleController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\PageController;
 use Illuminate\Support\Facades\Route;
@@ -28,7 +31,7 @@ Route::controller(PageController::class)->group(function (): void {
 | Authenticated Admin Web Routes (/admin/*)
 |--------------------------------------------------------------------------
 */
-Route::get('/dashboard', [AdminPageController::class, 'dashboard'])
+Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -41,25 +44,43 @@ Route::middleware('auth')->group(function (): void {
 Route::middleware('auth')
     ->prefix('admin')
     ->name('admin.')
-    ->controller(AdminPageController::class)
     ->group(function (): void {
-        Route::get('/', 'dashboard')->name('dashboard');
-        Route::get('/pages', 'module')->defaults('module', 'pages')->name('pages.index');
-        Route::get('/services', 'module')->defaults('module', 'services')->name('services.index');
-        Route::get('/projects', 'module')->defaults('module', 'projects')->name('projects.index');
-        Route::get('/posts', 'module')->defaults('module', 'posts')->name('posts.index');
-        Route::get('/taxonomies', 'module')->defaults('module', 'taxonomies')->name('taxonomies.index');
-        Route::get('/experiences', 'module')->defaults('module', 'experiences')->name('experiences.index');
-        Route::get('/skills', 'module')->defaults('module', 'skills')->name('skills.index');
-        Route::get('/repositories', 'module')->defaults('module', 'repositories')->name('repositories.index');
-        Route::get('/products', 'module')->defaults('module', 'products')->name('products.index');
-        Route::get('/messages', 'module')->defaults('module', 'messages')->name('messages.index');
-        Route::get('/comments', 'module')->defaults('module', 'comments')->name('comments.index');
-        Route::get('/subscribers', 'module')->defaults('module', 'subscribers')->name('subscribers.index');
-        Route::get('/media', 'module')->defaults('module', 'media')->name('media.index');
-        Route::get('/seo', 'module')->defaults('module', 'seo')->name('seo.index');
-        Route::get('/profile', 'module')->defaults('module', 'profile')->name('profile.edit');
-        Route::get('/settings', 'module')->defaults('module', 'settings')->name('settings.index');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::controller(AdminProjectController::class)
+            ->prefix('projects')
+            ->name('projects.')
+            ->group(function (): void {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::get('/{project}/edit', 'edit')->name('edit');
+            });
+
+        Route::controller(AdminPostController::class)
+            ->prefix('posts')
+            ->name('posts.')
+            ->group(function (): void {
+                Route::get('/', 'index')->name('index');
+                Route::get('/create', 'create')->name('create');
+                Route::get('/{post}/edit', 'edit')->name('edit');
+            });
+
+        Route::controller(ModuleController::class)->group(function (): void {
+            Route::get('/pages', 'pages')->name('pages.index');
+            Route::get('/services', 'services')->name('services.index');
+            Route::get('/taxonomies', 'taxonomies')->name('taxonomies.index');
+            Route::get('/experiences', 'experiences')->name('experiences.index');
+            Route::get('/skills', 'skills')->name('skills.index');
+            Route::get('/repositories', 'repositories')->name('repositories.index');
+            Route::get('/products', 'products')->name('products.index');
+            Route::get('/messages', 'messages')->name('messages.index');
+            Route::get('/comments', 'comments')->name('comments.index');
+            Route::get('/subscribers', 'subscribers')->name('subscribers.index');
+            Route::get('/media', 'media')->name('media.index');
+            Route::get('/seo', 'seo')->name('seo.index');
+            Route::get('/profile', 'profile')->name('profile.edit');
+            Route::get('/settings', 'settings')->name('settings.index');
+        });
     });
 
 require __DIR__.'/auth.php';

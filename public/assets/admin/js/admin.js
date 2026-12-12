@@ -65,14 +65,6 @@ $(function () {
     toast("All notifications marked as read.");
   });
 
-  /* ---------- Delete (demo) ---------- */
-  $(document).on("click", ".js-delete", function () {
-    const $row = $(this).closest("tr");
-    $row.fadeOut(250, () => $row.remove());
-    toast("Item moved to trash.");
-    // Laravel: $.ajax({ url: "/admin/posts/" + id, method: "DELETE", headers: { "X-CSRF-TOKEN": ... } })
-  });
-
   /* =========================================================
      VISITORS CHART (pure SVG — no library)
      Replace DEMO data with data from your Laravel controller.

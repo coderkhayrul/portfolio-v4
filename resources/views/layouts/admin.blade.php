@@ -49,8 +49,8 @@
       <a href="{{ route('admin.products.index') }}" class="side-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
 
       <div class="nav-group">Engagement</div>
-      <a href="{{ route('admin.messages.index') }}" class="side-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span><span class="nav-badge count">5</span></a>
-      <a href="{{ route('admin.comments.index') }}" class="side-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span><span class="nav-badge count">3</span></a>
+      <a href="{{ route('admin.messages.index') }}" class="side-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span> @if (($unread_messages ?? 0) > 0)<span class="nav-badge count">{{ $unread_messages }}</span>@endif</a>
+      <a href="{{ route('admin.comments.index') }}" class="side-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span> @if (($pending_comments ?? 0) > 0)<span class="nav-badge count">{{ $pending_comments }}</span>@endif</a>
       <a href="{{ route('admin.subscribers.index') }}" class="side-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
 
       <div class="nav-group">System</div>
@@ -143,7 +143,7 @@
     <div class="ab-center">
       <button type="button" data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
     </div>
-    <a href="{{ route('admin.messages.index') }}" class="ab-item {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"><i class="fa-solid fa-envelope"></i>Inbox<span class="ab-dot">5</span></a>
+    <a href="{{ route('admin.messages.index') }}" class="ab-item {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}"><i class="fa-solid fa-envelope"></i>Inbox @if (($unread_messages ?? 0) > 0)<span class="ab-dot">{{ $unread_messages }}</span>@endif</a>
     <button class="ab-item" id="bottomMenu" type="button"><i class="fa-solid fa-grip"></i>Menu</button>
   </nav>
 
@@ -157,11 +157,30 @@
         </div>
         <div class="modal-body">
           <div class="row g-3">
-            <div class="col-6"><a href="{{ route('admin.posts.index') }}" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
-            <div class="col-6"><a href="{{ route('admin.projects.index') }}" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
+            <div class="col-6"><a href="{{ route('admin.posts.create') }}" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
+            <div class="col-6"><a href="{{ route('admin.projects.create') }}" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
             <div class="col-6"><a href="{{ route('admin.services.index') }}" class="qc-item"><i class="fa-solid fa-layer-group"></i><b>Service</b><small>New offering</small></a></div>
             <div class="col-6"><a href="{{ route('admin.media.index') }}" class="qc-item"><i class="fa-solid fa-cloud-arrow-up"></i><b>Upload Media</b><small>Images &amp; files</small></a></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Delete</h5>
+          <button class="icon-btn" type="button" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 text-muted small" id="confirmDeleteMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="confirmDeleteBtn">Delete</button>
         </div>
       </div>
     </div>
@@ -174,6 +193,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="{{ asset('assets/admin/js/modules/api-client.js') }}"></script>
   <script src="{{ asset('assets/admin/js/admin.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/crud.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/engagement.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/media.js') }}"></script>
   @stack('scripts')
 </body>
 </html>
