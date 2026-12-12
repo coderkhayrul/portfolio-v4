@@ -257,15 +257,12 @@ $(function () {
     return a && b;
   };
   $("#loginForm").on("validate-field", validateLogin).on("submit", function (e) {
-    e.preventDefault();
     const $f = $(this);
-    if (!validateLogin()) return fail($f);
+    if (!validateLogin()) {
+      e.preventDefault();
+      return fail($f);
+    }
     busy($f, true, "Signing in…");
-    // Laravel: $.post("/admin/login", $f.serialize()).done(...).fail(...)
-    setTimeout(() => {
-      window.adminToast && window.adminToast("Signed in successfully. Redirecting…");
-      setTimeout(() => { window.location.href = "dashboard.html"; }, 700);
-    }, 900);
   });
 
   /* ---- Register ---- */

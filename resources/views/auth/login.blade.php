@@ -1,47 +1,83 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.auth')
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+@section('title', 'Sign In — Admin · khayrul.dev')
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+@section('content')
+  <div class="auth-head">
+    <span class="auth-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+    <h1>Welcome back</h1>
+    <p>Sign in to manage your portfolio.</p>
+  </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+  @if (session('status'))
+    <div class="alert alert-success small mb-3" role="alert">
+      {{ session('status') }}
+    </div>
+  @endif
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+  <form id="loginForm" class="auth-form" method="POST" action="{{ route('login') }}" novalidate>
+    @csrf
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+    <div class="mb-3">
+      <label class="form-label" for="email">Email address</label>
+      <div class="input-ico">
+        <i class="fa-regular fa-envelope"></i>
+        <input
+          type="email"
+          class="form-control @error('email') is-invalid @enderror"
+          id="email"
+          name="email"
+          value="{{ old('email') }}"
+          placeholder="you@example.com"
+          autocomplete="username"
+          required
+          autofocus
+        >
+      </div>
+      <div class="invalid-msg @error('email') show @enderror">
+        @error('email')
+          <i class="fa-solid fa-circle-exclamation"></i>{{ $message }}
+        @enderror
+      </div>
+    </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <label class="form-label" for="password">Password</label>
+        @if (Route::has('password.request'))
+          <a href="{{ route('password.request') }}" class="link-s small">Forgot password?</a>
+        @endif
+      </div>
+      <div class="input-ico">
+        <i class="fa-solid fa-lock"></i>
+        <input
+          type="password"
+          class="form-control @error('password') is-invalid @enderror"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+        <button type="button" class="pw-toggle" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+      </div>
+      <div class="invalid-msg @error('password') show @enderror">
+        @error('password')
+          <i class="fa-solid fa-circle-exclamation"></i>{{ $message }}
+        @enderror
+      </div>
+    </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <label class="check-c" for="remember_me">
+        <input id="remember_me" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+        <span></span>Remember me
+      </label>
+      <span class="caps-warn" hidden><i class="fa-solid fa-triangle-exclamation me-1"></i>Caps Lock is on</span>
+    </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+    <button type="submit" class="btn btn-accent w-100 btn-lg-c">
+      <span class="btn-text">Sign In</span><i class="fa-solid fa-arrow-right ms-2"></i>
+    </button>
+  </form>
+@endsection

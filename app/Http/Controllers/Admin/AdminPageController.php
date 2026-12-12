@@ -10,11 +10,11 @@ use Illuminate\View\View;
 class AdminPageController extends Controller
 {
     /**
-     * Render the admin dashboard or module view until full admin mastering.
+     * Render the admin dashboard view.
      */
     public function dashboard(): View
     {
-        return view('dashboard');
+        return view('admin.dashboard');
     }
 
     /**
@@ -22,7 +22,7 @@ class AdminPageController extends Controller
      */
     public function module(string $module = 'dashboard'): View
     {
-        return view('dashboard', [
+        return view('admin.dashboard', [
             'activeModule' => $module,
         ]);
     }
