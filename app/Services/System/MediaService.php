@@ -116,4 +116,45 @@ class MediaService
             $this->activityLogs->record('Deleted media', $fileName, 'fa-regular fa-trash-can', 'rose');
         });
     }
+
+    /**
+     * @return array{total_count: int, total_bytes: int, image_bytes: int, doc_bytes: int, video_bytes: int, missing_alt: int, folders: array<string, int>}
+     */
+    public function stats(): array
+    {
+        $items = Media::query()->select(['folder', 'mime_type', 'file_size', 'alt_text'])->get();
+        $folders = [];
+        $imageBytes = 0;
+        $docBytes = 0;
+        $videoBytes = 0;
+        $missingAlt = 0;
+
+        foreach ($items as $item) {
+            $folder = $item->folder ?: 'Uploads';
+            $folders[$folder] = ($folders[$folder] ?? 0) + 1;
+            $mime = (string) $item->mime_type;
+            $size = (int) $item->file_size;
+
+            if (str_starts_with($mime, 'image/')) {
+                $imageBytes += $size;
+                if (trim((string) $item->alt_text) === '') {
+                    $missingAlt++;
+                }
+            } elseif (str_starts_with($mime, 'video/')) {
+                $videoBytes += $size;
+            } else {
+                $docBytes += $size;
+            }
+        }
+
+        return [
+            'total_count' => $items->count(),
+            'total_bytes' => $imageBytes + $docBytes + $videoBytes,
+            'image_bytes' => $imageBytes,
+            'doc_bytes' => $docBytes,
+            'video_bytes' => $videoBytes,
+            'missing_alt' => $missingAlt,
+            'folders' => $folders,
+        ];
+    }
 }

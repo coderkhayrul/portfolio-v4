@@ -139,7 +139,7 @@
       </div>
     </header>
 
-    <main class="admin-content">
+    <main class="admin-content @yield('main_class')">
       @yield('content')
     </main>
 
@@ -211,6 +211,7 @@
   <script src="{{ asset('assets/admin/js/modules/content-editors.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/engagement.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/media.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/seo-settings.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

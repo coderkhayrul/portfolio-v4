@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\Blog\CommentService;
 use App\Services\Blog\NewsletterService;
+use App\Services\Blog\PostService;
 use App\Services\Career\ExperienceService;
 use App\Services\Career\ServiceOfferingService;
 use App\Services\Career\SkillService;
@@ -79,40 +80,51 @@ class ModuleController extends Controller
     public function messages(MessageService $messages): View
     {
         return view('admin.messages.index', [
-            'messages' => $messages->paginate(null, 20),
+            'messages' => $messages->paginate(null, 50),
+            'folderCounts' => $messages->folderCounts(),
         ]);
     }
 
-    public function comments(CommentService $comments): View
+    public function comments(CommentService $comments, PostService $posts, SettingService $settings): View
     {
         return view('admin.comments.index', [
-            'comments' => $comments->paginate(null, 20),
+            'comments' => $comments->paginate(null, 50),
+            'statusCounts' => $comments->statusCounts(),
+            'posts' => $posts->paginate(['status' => 'published'], 50),
+            'settings' => $settings->keyValueMap(),
         ]);
     }
 
-    public function subscribers(NewsletterService $newsletter): View
+    public function subscribers(NewsletterService $newsletter, PostService $posts): View
     {
         return view('admin.subscribers.index', [
-            'subscribers' => $newsletter->paginate(25),
+            'subscribers' => $newsletter->paginate(50),
+            'stats' => $newsletter->stats(),
+            'latestPosts' => $posts->paginate(['status' => 'published'], 10),
         ]);
     }
 
     public function media(MediaService $media): View
     {
         return view('admin.media.index', [
-            'mediaItems' => $media->paginate(24),
+            'mediaItems' => $media->paginate(48),
+            'stats' => $media->stats(),
         ]);
     }
 
-    public function seo(SeoService $seo): View
+    public function seo(SeoService $seo, MediaService $media, SettingService $settings): View
     {
-        return view('admin.seo.index', $seo->overview());
+        return view('admin.seo.index', array_merge($seo->overview(), [
+            'mediaStats' => $media->stats(),
+            'settings' => $settings->keyValueMap(),
+        ]));
     }
 
-    public function profile(Request $request): View
+    public function profile(Request $request, SettingService $settings): View
     {
         return view('admin.profile.edit', [
             'user' => $request->user(),
+            'settings' => $settings->keyValueMap(),
         ]);
     }
 
@@ -120,6 +132,7 @@ class ModuleController extends Controller
     {
         return view('admin.settings.index', [
             'settings' => $settings->all()->groupBy('group'),
+            'settingMap' => $settings->keyValueMap(),
         ]);
     }
 }

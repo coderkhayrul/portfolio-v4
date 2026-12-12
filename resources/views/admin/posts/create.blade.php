@@ -6,22 +6,15 @@
 @section('content')
   <div class="page-head">
     <div>
-      <div class="crumb-s"><a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-house"></i></a><span>/</span><a href="{{ route('admin.posts.index') }}">Blog Posts</a><span>/</span>Create</div>
-      <h1>Write Blog Post</h1>
-      <p>Publish or schedule a new technical article.</p>
+      <div class="crumb-s"><a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-house"></i></a><span>/</span><a href="{{ route('admin.posts.index') }}">Blog Posts</a><span>/</span>New</div>
+      <h1>Write a new post</h1>
+      <p>Write in Markdown — use the toolbar or switch to Preview to see how it looks.</p>
     </div>
     <div class="head-actions">
       <a href="{{ route('admin.posts.index') }}" class="btn btn-ghost"><i class="fa-solid fa-arrow-left me-2"></i>Back</a>
+      <button type="submit" form="contentForm" class="btn btn-accent"><i class="fa-solid fa-paper-plane me-2"></i>Publish</button>
     </div>
   </div>
 
-  <div class="a-card">
-    <form class="admin-form js-api-form" data-action="{{ route('api.v1.admin.posts.store') }}" data-method="POST" data-redirect="{{ route('admin.posts.index') }}" novalidate>
-      @include('admin.posts._form')
-      <div class="mt-4 d-flex gap-2">
-        <button type="submit" class="btn btn-accent"><i class="fa-solid fa-floppy-disk me-2"></i>Save Post</button>
-        <a href="{{ route('admin.posts.index') }}" class="btn btn-ghost">Cancel</a>
-      </div>
-    </form>
-  </div>
+  @include('admin.posts._form')
 @endsection

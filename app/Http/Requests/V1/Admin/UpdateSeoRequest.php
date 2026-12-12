@@ -46,6 +46,20 @@ class UpdateSeoRequest extends FormRequest
             'pages.*.focus_keyword' => ['nullable', 'string', 'max:120'],
             'pages.*.canonical_url' => ['nullable', 'url', 'max:255'],
             'pages.*.allow_indexing' => ['sometimes', 'boolean'],
+            'posts' => ['nullable', 'array'],
+            'posts.*.slug' => ['required_with:posts', 'string', 'exists:posts,slug'],
+            'posts.*.meta_title' => ['nullable', 'string', 'max:180'],
+            'posts.*.meta_description' => ['nullable', 'string', 'max:500'],
+            'posts.*.focus_keyword' => ['nullable', 'string', 'max:120'],
+            'posts.*.canonical_url' => ['nullable', 'url', 'max:255'],
+            'posts.*.allow_indexing' => ['sometimes', 'boolean'],
+            'projects' => ['nullable', 'array'],
+            'projects.*.slug' => ['required_with:projects', 'string', 'exists:projects,slug'],
+            'projects.*.meta_title' => ['nullable', 'string', 'max:180'],
+            'projects.*.meta_description' => ['nullable', 'string', 'max:500'],
+            'projects.*.focus_keyword' => ['nullable', 'string', 'max:120'],
+            'projects.*.canonical_url' => ['nullable', 'url', 'max:255'],
+            'projects.*.allow_indexing' => ['sometimes', 'boolean'],
         ];
     }
 }

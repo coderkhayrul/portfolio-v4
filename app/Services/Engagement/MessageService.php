@@ -163,6 +163,21 @@ class MessageService
         return Message::query()->where('is_read', false)->update(['is_read' => true]);
     }
 
+    /**
+     * @return array{inbox: int, starred: int, unread: int, archived: int, spam: int, trash: int}
+     */
+    public function folderCounts(): array
+    {
+        return [
+            'inbox' => Message::query()->where('folder', 'inbox')->count(),
+            'starred' => Message::query()->where('is_starred', true)->where('folder', '!=', 'trash')->count(),
+            'unread' => Message::query()->where('is_read', false)->where('folder', '!=', 'trash')->count(),
+            'archived' => Message::query()->where('folder', 'archived')->count(),
+            'spam' => Message::query()->where('folder', 'spam')->count(),
+            'trash' => Message::query()->where('folder', 'trash')->count(),
+        ];
+    }
+
     public function delete(Message $message): void
     {
         DB::transaction(function () use ($message): void {

@@ -78,20 +78,22 @@ class SeoService
                 }
             }
 
-            foreach ($payload['pages'] ?? [] as $pageData) {
-                $updateFields = array_filter([
-                    'meta_title' => $pageData['meta_title'] ?? null,
-                    'meta_description' => $pageData['meta_description'] ?? null,
-                    'focus_keyword' => $pageData['focus_keyword'] ?? null,
-                    'canonical_url' => $pageData['canonical_url'] ?? null,
-                ], static fn ($v) => $v !== null);
+            foreach ([Page::class => 'pages', Post::class => 'posts', Project::class => 'projects'] as $modelClass => $groupKey) {
+                foreach ($payload[$groupKey] ?? [] as $itemData) {
+                    $updateFields = array_filter([
+                        'meta_title' => $itemData['meta_title'] ?? null,
+                        'meta_description' => $itemData['meta_description'] ?? null,
+                        'focus_keyword' => $itemData['focus_keyword'] ?? null,
+                        'canonical_url' => $itemData['canonical_url'] ?? null,
+                    ], static fn ($v) => $v !== null);
 
-                if (array_key_exists('allow_indexing', $pageData)) {
-                    $updateFields['allow_indexing'] = (bool) $pageData['allow_indexing'];
-                }
+                    if (array_key_exists('allow_indexing', $itemData)) {
+                        $updateFields['allow_indexing'] = (bool) $itemData['allow_indexing'];
+                    }
 
-                if ($updateFields !== []) {
-                    Page::where('slug', $pageData['slug'])->update($updateFields);
+                    if ($updateFields !== []) {
+                        $modelClass::where('slug', $itemData['slug'])->update($updateFields);
+                    }
                 }
             }
 

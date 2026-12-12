@@ -145,6 +145,21 @@ class NewsletterService
         });
     }
 
+    /**
+     * @return array{total: int, active: int, unsub: int, bounced: int, this_month: int, avg_open_rate: int}
+     */
+    public function stats(): array
+    {
+        return [
+            'total' => Subscriber::query()->count(),
+            'active' => Subscriber::query()->where('status', 'active')->count(),
+            'unsub' => Subscriber::query()->where('status', 'unsub')->count(),
+            'bounced' => Subscriber::query()->where('status', 'bounced')->count(),
+            'this_month' => Subscriber::query()->where('created_at', '>=', now()->startOfMonth())->count(),
+            'avg_open_rate' => (int) round((float) (Subscriber::query()->where('status', 'active')->avg('open_rate') ?? 0)),
+        ];
+    }
+
     public function delete(Subscriber $subscriber): void
     {
         DB::transaction(function () use ($subscriber): void {

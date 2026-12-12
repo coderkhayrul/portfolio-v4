@@ -4,11 +4,19 @@
 @section('page_title', 'Profile')
 
 @section('content')
+@php
+  $avatar = ($settings['profile_photo'] ?? '') ?: 'assets/frontend/img/profile.svg';
+  $cvPath = $settings['cv_path'] ?? '';
+@endphp
+
   <div class="page-head">
     <div>
       <div class="crumb-s"><a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-house"></i></a><span>/</span>Profile</div>
       <h1>Admin Profile</h1>
-      <p>Update your administrator name, login email, and password.</p>
+      <p>Manage your login account, password, and shortcut to public portfolio bio.</p>
+    </div>
+    <div class="head-actions">
+      <a href="{{ route('admin.settings.index') }}#profile" class="btn btn-ghost"><i class="fa-solid fa-sliders me-2"></i>Public Bio &amp; CV</a>
     </div>
   </div>
 
@@ -21,7 +29,18 @@
   <div class="row g-4">
     <div class="col-lg-6">
       <div class="a-card h-100">
-        <div class="card-head"><div><h5>Account Information</h5><small>Update your name and email address</small></div></div>
+        <div class="card-head"><div><h5>Account Information</h5><small>Administrator name and sign-in email</small></div></div>
+        <div class="d-flex align-items-center gap-3 p-3 mb-3 rounded-3" style="background:var(--card-2);border:1px solid var(--border)">
+          <img src="{{ asset($avatar) }}" alt="{{ $user->name }}" class="rounded-circle" style="width:56px;height:56px;object-fit:cover;">
+          <div class="min-w-0">
+            <b class="d-block text-truncate">{{ $settings['owner_name'] ?? $user->name }}</b>
+            <small class="text-muted-c d-block text-truncate">{{ $settings['role_title'] ?? 'Administrator' }}</small>
+            @if ($cvPath)
+              <span class="mono small text-accent"><i class="fa-regular fa-file-pdf me-1"></i>CV uploaded</span>
+            @endif
+          </div>
+        </div>
+
         <form method="POST" action="{{ route('profile.update') }}" class="admin-form">
           @csrf
           @method('patch')

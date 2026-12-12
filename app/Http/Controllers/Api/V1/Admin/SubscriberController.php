@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Admin\ImportSubscribersRequest;
 use App\Http\Requests\V1\Admin\SendNewsletterCampaignRequest;
 use App\Http\Requests\V1\Admin\StoreSubscriberRequest;
+use App\Http\Requests\V1\Admin\UpdateSubscriberRequest;
 use App\Http\Resources\V1\NewsletterCampaignResource;
 use App\Http\Resources\V1\SubscriberResource;
 use App\Models\Subscriber;
@@ -49,6 +50,11 @@ class SubscriberController extends Controller
     public function show(Subscriber $subscriber): SubscriberResource
     {
         return new SubscriberResource($subscriber);
+    }
+
+    public function update(UpdateSubscriberRequest $request, Subscriber $subscriber): SubscriberResource
+    {
+        return new SubscriberResource($this->newsletter->update($subscriber, $request->validated()));
     }
 
     public function import(ImportSubscribersRequest $request): JsonResponse

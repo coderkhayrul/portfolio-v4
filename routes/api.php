@@ -108,7 +108,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::post('/subscribers/import', [SubscriberController::class, 'import'])->name('subscribers.import');
             Route::post('/subscribers/campaign', [SubscriberController::class, 'sendCampaign'])->name('subscribers.campaign');
-            Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'store', 'show', 'destroy']);
+            Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
             Route::apiResource('media', MediaController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
             Route::apiResource('pages', PageController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
@@ -118,6 +118,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::put('/seo', [SeoController::class, 'update'])->name('seo.update');
             Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
             Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+            Route::post('/settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clear-cache');
         });
     });
 });
