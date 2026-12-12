@@ -73,7 +73,20 @@ $(function () {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const id = e.target.id;
-      $(".site-nav .nav-link").removeClass("active").filter(function () { const h = $(this).attr("href"); return h === "index.html#" + id || (id === "home" && h === "index.html"); }).addClass("active");
+      $(".site-nav .nav-link").removeClass("active").filter(function () {
+        const href = $(this).attr("href") || "";
+        const hashIndex = href.indexOf("#");
+        const hash = hashIndex !== -1 ? href.slice(hashIndex) : "";
+        if (hash === "#" + id) return true;
+        if (id === "home" && hash === "") {
+          try {
+            return new URL(href, location.origin).pathname === location.pathname;
+          } catch (err) {
+            return href === "/";
+          }
+        }
+        return false;
+      }).addClass("active");
       $(".bn-item").removeClass("active").filter('[data-target="' + bottomMap[id] + '"]').addClass("active");
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
@@ -171,25 +184,28 @@ $(function () {
   });
 
   /* ---------- Command palette (Ctrl/Cmd + K) ---------- */
-  const cmdModal = new bootstrap.Modal("#cmdModal");
-  $(document).on("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmdModal.toggle(); }
-  });
-  $("#cmdModal").on("shown.bs.modal", () => $("#cmdInput").val("").trigger("input").trigger("focus"));
-  $("#cmdInput").on("input", function () {
-    const q = $(this).val().toLowerCase();
-    $(".cmd-item").removeClass("sel").each(function () { $(this).toggle($(this).text().toLowerCase().includes(q)); });
-    $(".cmd-item:visible").first().addClass("sel");
-  }).on("keydown", function (e) {
-    const $vis = $(".cmd-item:visible"), i = $vis.index($(".cmd-item.sel"));
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const n = e.key === "ArrowDown" ? Math.min(i + 1, $vis.length - 1) : Math.max(i - 1, 0);
-      $vis.removeClass("sel").eq(n).addClass("sel");
-    }
-    if (e.key === "Enter") { const href = $(".cmd-item.sel").attr("href"); if (href) { cmdModal.hide(); location.href = href; } }
-  });
-  $(".cmd-item").on("click", () => cmdModal.hide());
+  const cmdEl = document.getElementById("cmdModal");
+  if (cmdEl) {
+    const cmdModal = new bootstrap.Modal(cmdEl);
+    $(document).on("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmdModal.toggle(); }
+    });
+    $("#cmdModal").on("shown.bs.modal", () => $("#cmdInput").val("").trigger("input").trigger("focus"));
+    $("#cmdInput").on("input", function () {
+      const q = $(this).val().toLowerCase();
+      $(".cmd-item").removeClass("sel").each(function () { $(this).toggle($(this).text().toLowerCase().includes(q)); });
+      $(".cmd-item:visible").first().addClass("sel");
+    }).on("keydown", function (e) {
+      const $vis = $(".cmd-item:visible"), i = $vis.index($(".cmd-item.sel"));
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const n = e.key === "ArrowDown" ? Math.min(i + 1, $vis.length - 1) : Math.max(i - 1, 0);
+        $vis.removeClass("sel").eq(n).addClass("sel");
+      }
+      if (e.key === "Enter") { const href = $(".cmd-item.sel").attr("href"); if (href) { cmdModal.hide(); location.href = href; } }
+    });
+    $(".cmd-item").on("click", () => cmdModal.hide());
+  }
 
   /* ---------- Year ---------- */
   $("#year").text(new Date().getFullYear());
