@@ -8,17 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class DigitalProduct extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'title',
         'slug',
+        'type',
         'short_desc',
         'price',
         'old_price',
         'thumbnail',
         'thumb_tint',
         'badge_text',
+        'version',
+        'sales_count',
         'demo_url',
+        'file_path',
         'tags_json',
         'status',
         'sort_order',
@@ -32,6 +36,7 @@ class DigitalProduct extends Model
         return [
             'price' => 'decimal:2',
             'old_price' => 'decimal:2',
+            'sales_count' => 'integer',
             'tags_json' => 'array',
             'sort_order' => 'integer',
         ];

@@ -10,22 +10,27 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Project extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'title',
         'slug',
         'category_id',
         'summary',
+        'overview',
         'challenge',
+        'constraints_json',
         'approach',
+        'approach_json',
         'outcome',
         'architecture_json',
         'tech_stack_json',
         'highlights_json',
         'metrics_json',
+        'learnings',
         'client',
         'role',
         'timeline',
+        'team_size',
         'year',
         'live_url',
         'github_url',
@@ -34,8 +39,14 @@ class Project extends Model
         'gallery_json',
         'is_flagship',
         'is_featured',
+        'show_home',
         'status',
         'sort_order',
+        'meta_title',
+        'meta_description',
+        'focus_keyword',
+        'canonical_url',
+        'allow_indexing',
     ];
 
     /**
@@ -44,6 +55,8 @@ class Project extends Model
     protected function casts(): array
     {
         return [
+            'constraints_json' => 'array',
+            'approach_json' => 'array',
             'architecture_json' => 'array',
             'tech_stack_json' => 'array',
             'highlights_json' => 'array',
@@ -51,6 +64,8 @@ class Project extends Model
             'gallery_json' => 'array',
             'is_flagship' => 'boolean',
             'is_featured' => 'boolean',
+            'show_home' => 'boolean',
+            'allow_indexing' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

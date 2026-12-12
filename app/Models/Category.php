@@ -10,13 +10,25 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Category extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'slug',
         'type',
+        'color',
         'description',
+        'sort_order',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'sort_order' => 'integer',
+        ];
+    }
 
     public function projects(): HasMany
     {

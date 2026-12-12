@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hire Me — Khayrul Islam Shanto | Start Your Project</title>
+  <meta name="description" content="Hire Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.">
+  <meta name="theme-color" content="#060b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <!-- =====================================================
+       HEADER / NAVBAR
+  ====================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">KS</span>
+          <span>khayrul.dev<small>web engineer</small></span>
+        </a>
+
+        <ul class="navbar-nav mx-auto d-none d-lg-flex">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="kbd-hint d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#cmdModal">
+            <i class="fa-solid fa-magnifying-glass"></i> Jump to… <kbd>Ctrl K</kbd>
+          </span>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+          <a class="icon-btn d-none d-sm-inline-grid" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="hire.html" class="btn btn-accent d-none d-lg-inline-block py-2 active">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          <button class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu (Offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="max-width: 320px;">
+    <div class="offcanvas-header oc-head">
+      <a class="brand" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+      <button class="icon-btn oc-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <a class="menu-link" href="about.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-user"></i> About Me</a>
+      <a class="menu-link" href="services.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group"></i> Services</a>
+      <a class="menu-link" href="index.html#skills" data-bs-dismiss="offcanvas"><i class="fa-solid fa-code"></i> Skills</a>
+      <a class="menu-link" href="about.html#journey" data-bs-dismiss="offcanvas"><i class="fa-solid fa-briefcase"></i> Experience</a>
+      <a class="menu-link" href="projects.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-folder-open"></i> Projects</a>
+      <a class="menu-link" href="index.html#github" data-bs-dismiss="offcanvas"><i class="fa-brands fa-github"></i> Open Source</a>
+      <a class="menu-link" href="index.html#products" data-bs-dismiss="offcanvas"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
+      <a class="menu-link" href="blog.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-pen-nib"></i> Blog</a>
+      <a class="menu-link" href="contact.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="menu-link" href="hire.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-handshake"></i> Hire Me</a>
+      <div class="mt-auto pt-4">
+        <a href="hire.html" class="btn btn-accent w-100" data-bs-dismiss="offcanvas">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        <div class="social justify-content-center mt-3">
+          <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:hello@example.com"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+    <section class="page-hero pb-5">
+      <div class="container">
+        <nav class="crumb reveal" aria-label="breadcrumb">
+          <a href="index.html"><i class="fa-solid fa-house"></i></a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Hire Me</span>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-7">
+            <div class="prompt-line reveal d1"><span class="text-accent">khayrul@dev</span>:~$ ./hire --start-project</div>
+            <h1 class="page-title reveal d1">Let's work <span class="outline">together</span><span class="text-accent">.</span></h1>
+            <p class="sec-sub reveal d2">Tell me about your project in 2 minutes. You'll get a clear plan, timeline and fixed quote — usually within 24 hours.</p>
+          </div>
+          <div class="col-lg-5 reveal d2">
+            <div class="hire-facts">
+              <div><i class="fa-solid fa-bolt"></i><b>&lt; 24h</b><small>Reply time</small></div>
+              <div><i class="fa-solid fa-tag"></i><b>$150+</b><small>Starting price</small></div>
+              <div><i class="fa-solid fa-earth-asia"></i><b>GMT+6</b><small>Remote worldwide</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ENGAGEMENT MODELS
+    ====================================================== -->
+    <section class="pt-0 pb-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="card-c card-lift engage" data-engage="project">
+              <span class="engage-ico"><i class="fa-solid fa-rocket"></i></span>
+              <h4>Fixed-price project</h4>
+              <p>Best for websites, online stores and apps with a clear scope.</p>
+              <ul><li><i class="fa-solid fa-check"></i>Fixed quote &amp; timeline</li><li><i class="fa-solid fa-check"></i>Milestone payments</li><li><i class="fa-solid fa-check"></i>Free support after launch</li></ul>
+              <div class="engage-foot"><span><small>from</small><b>$299</b></span><button type="button" class="btn btn-ghost js-choose" data-engage="project">Choose <i class="fa-solid fa-arrow-down ms-1"></i></button></div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal d1">
+            <div class="card-c card-lift engage hot" data-engage="retainer">
+              <span class="engage-flag">POPULAR</span>
+              <span class="engage-ico"><i class="fa-solid fa-arrows-rotate"></i></span>
+              <h4>Monthly retainer</h4>
+              <p>Ongoing development, improvements and maintenance for your product.</p>
+              <ul><li><i class="fa-solid fa-check"></i>Reserved hours every month</li><li><i class="fa-solid fa-check"></i>Priority support</li><li><i class="fa-solid fa-check"></i>Monthly progress report</li></ul>
+              <div class="engage-foot"><span><small>from</small><b>$500<em>/mo</em></b></span><button type="button" class="btn btn-accent js-choose" data-engage="retainer">Choose <i class="fa-solid fa-arrow-down ms-1"></i></button></div>
+            </div>
+          </div>
+          <div class="col-md-4 reveal d2">
+            <div class="card-c card-lift engage" data-engage="contract">
+              <span class="engage-ico"><i class="fa-solid fa-user-tie"></i></span>
+              <h4>Contract / Team lead</h4>
+              <p>I join your team as a senior Laravel developer or technical lead.</p>
+              <ul><li><i class="fa-solid fa-check"></i>Part-time or full-time</li><li><i class="fa-solid fa-check"></i>Architecture &amp; code reviews</li><li><i class="fa-solid fa-check"></i>Works in your tools &amp; process</li></ul>
+              <div class="engage-foot"><span><small>rate</small><b>Let's talk</b></span><button type="button" class="btn btn-ghost js-choose" data-engage="contract">Choose <i class="fa-solid fa-arrow-down ms-1"></i></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PROJECT REQUEST WIZARD
+    ====================================================== -->
+    <section class="band" id="start">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <div class="sec-label reveal">Project request</div>
+            <h2 class="sec-title mb-4 reveal d1">Start your project</h2>
+
+            <div class="card-c wizard reveal" id="wizard">
+              <!-- progress -->
+              <div class="wz-steps" role="tablist" aria-label="Form steps">
+                <button type="button" class="wz-step active" data-step="1"><span>1</span><em>Services</em></button>
+                <button type="button" class="wz-step" data-step="2" disabled><span>2</span><em>Project</em></button>
+                <button type="button" class="wz-step" data-step="3" disabled><span>3</span><em>Budget</em></button>
+                <button type="button" class="wz-step" data-step="4" disabled><span>4</span><em>Details</em></button>
+                <button type="button" class="wz-step" data-step="5" disabled><span>5</span><em>Review</em></button>
+              </div>
+              <div class="wz-bar"><span id="wzBar"></span></div>
+
+              <form id="hireForm" novalidate>
+                <!-- Laravel: @csrf -->
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+
+                <!-- STEP 1 -->
+                <fieldset class="wz-pane active" data-step="1">
+                  <legend>How would you like to work together?</legend>
+                  <div class="opt-grid three">
+                    <label class="opt-card"><input type="radio" name="engagement" value="project" checked><span><i class="fa-solid fa-rocket"></i><b>Fixed project</b><small>Clear scope &amp; price</small></span></label>
+                    <label class="opt-card"><input type="radio" name="engagement" value="retainer"><span><i class="fa-solid fa-arrows-rotate"></i><b>Retainer</b><small>Monthly ongoing work</small></span></label>
+                    <label class="opt-card"><input type="radio" name="engagement" value="contract"><span><i class="fa-solid fa-user-tie"></i><b>Contract hire</b><small>Join your team</small></span></label>
+                  </div>
+                  <legend class="mt-4">What do you need? <small>select all that apply</small></legend>
+                  <div class="opt-grid">
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Web Design"><span><i class="fa-solid fa-pen-ruler"></i>Web Design</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Web Development"><span><i class="fa-solid fa-code"></i>Web Development</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Custom Application"><span><i class="fa-solid fa-cubes"></i>Custom Application</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="E-Commerce"><span><i class="fa-solid fa-cart-shopping"></i>E-Commerce</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="API Development"><span><i class="fa-solid fa-plug"></i>API Development</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Server & Deployment"><span><i class="fa-solid fa-server"></i>Server &amp; Deployment</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Maintenance & Support"><span><i class="fa-solid fa-screwdriver-wrench"></i>Maintenance</span></label>
+                    <label class="opt-chip"><input type="checkbox" name="services[]" value="Something else"><span><i class="fa-solid fa-ellipsis"></i>Something else</span></label>
+                  </div>
+                  <div class="wz-err" data-for="services">Please choose at least one service.</div>
+                </fieldset>
+
+                <!-- STEP 2 -->
+                <fieldset class="wz-pane" data-step="2">
+                  <legend>Tell me about the project</legend>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="hName">Project name <small class="text-muted-c">(optional)</small></label>
+                      <input type="text" class="form-control" id="hName" name="project_name" placeholder="e.g. Urban Wear online store">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hType">Project type</label>
+                      <select class="form-select" id="hType" name="project_type">
+                        <option>New project from scratch</option>
+                        <option>Redesign / rebuild existing site</option>
+                        <option>Add features to existing app</option>
+                        <option>Fix bugs / improve speed</option>
+                        <option>Not sure yet</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label d-flex justify-content-between" for="hDesc"><span>Describe what you want to build *</span><span class="mono small" id="descCount">0 / 30+</span></label>
+                      <textarea class="form-control" id="hDesc" name="description" rows="6" placeholder="What does your business do? Who are the users? What are the main features you need?" required></textarea>
+                      <div class="wz-err" data-for="description">Please describe your project (at least 30 characters).</div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">What do you already have?</label>
+                      <div class="opt-grid">
+                        <label class="opt-chip sm"><input type="checkbox" name="have[]" value="Design / mockups"><span>Design / mockups</span></label>
+                        <label class="opt-chip sm"><input type="checkbox" name="have[]" value="Content & images"><span>Content &amp; images</span></label>
+                        <label class="opt-chip sm"><input type="checkbox" name="have[]" value="Existing website"><span>Existing website</span></label>
+                        <label class="opt-chip sm"><input type="checkbox" name="have[]" value="Domain & hosting"><span>Domain &amp; hosting</span></label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hRef">Reference / current website</label>
+                      <input type="url" class="form-control" id="hRef" name="reference" placeholder="https://">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Attach a brief <small class="text-muted-c">(PDF, DOC, ZIP · 10MB)</small></label>
+                      <label class="file-pick"><i class="fa-solid fa-paperclip"></i><span id="briefName">Choose a file…</span><input type="file" name="brief" id="hBrief" accept=".pdf,.doc,.docx,.zip,.png,.jpg" hidden></label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- STEP 3 -->
+                <fieldset class="wz-pane" data-step="3">
+                  <legend>Budget</legend>
+                  <div class="opt-grid">
+                    <label class="opt-chip"><input type="radio" name="budget" value="Under $500"><span>&lt; $500</span></label>
+                    <label class="opt-chip"><input type="radio" name="budget" value="$500 – $2k"><span>$500 – $2k</span></label>
+                    <label class="opt-chip"><input type="radio" name="budget" value="$2k – $5k"><span>$2k – $5k</span></label>
+                    <label class="opt-chip"><input type="radio" name="budget" value="$5k – $10k"><span>$5k – $10k</span></label>
+                    <label class="opt-chip"><input type="radio" name="budget" value="$10k+"><span>$10k+</span></label>
+                    <label class="opt-chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label>
+                  </div>
+                  <div class="wz-err" data-for="budget">Please choose a budget range — "Not sure yet" is fine too.</div>
+                  <legend class="mt-4">Timeline</legend>
+                  <div class="opt-grid">
+                    <label class="opt-chip"><input type="radio" name="timeline" value="ASAP"><span><i class="fa-solid fa-bolt"></i>ASAP</span></label>
+                    <label class="opt-chip"><input type="radio" name="timeline" value="2–4 weeks"><span>2–4 weeks</span></label>
+                    <label class="opt-chip"><input type="radio" name="timeline" value="1–2 months"><span>1–2 months</span></label>
+                    <label class="opt-chip"><input type="radio" name="timeline" value="3+ months"><span>3+ months</span></label>
+                    <label class="opt-chip"><input type="radio" name="timeline" value="Flexible" checked><span>Flexible</span></label>
+                  </div>
+                  <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                      <label class="form-label" for="hStart">Ideal start date</label>
+                      <input type="date" class="form-control" id="hStart" name="start_date">
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- STEP 4 -->
+                <fieldset class="wz-pane" data-step="4">
+                  <legend>Your details</legend>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="hFull">Full name *</label>
+                      <input type="text" class="form-control" id="hFull" name="name" placeholder="John Doe" autocomplete="name" required>
+                      <div class="wz-err" data-for="name">Please enter your name.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hEmail">Email *</label>
+                      <input type="email" class="form-control" id="hEmail" name="email" placeholder="john@company.com" autocomplete="email" required>
+                      <div class="wz-err" data-for="email">Please enter a valid email address.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hPhone">Phone / WhatsApp</label>
+                      <input type="tel" class="form-control" id="hPhone" name="phone" placeholder="+880 …" autocomplete="tel">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hCompany">Company</label>
+                      <input type="text" class="form-control" id="hCompany" name="company" placeholder="Optional" autocomplete="organization">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hCountry">Country</label>
+                      <select class="form-select" id="hCountry" name="country">
+                        <option>Bangladesh</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>Australia</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="hSource">How did you find me?</label>
+                      <select class="form-select" id="hSource" name="source">
+                        <option>Google search</option><option>LinkedIn</option><option>GitHub</option><option>Facebook</option><option>Blog article</option><option>Referral from a friend</option><option>Other</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Best way to reach you</label>
+                      <div class="opt-grid">
+                        <label class="opt-chip sm"><input type="radio" name="contact_pref" value="Email" checked><span><i class="fa-regular fa-envelope"></i>Email</span></label>
+                        <label class="opt-chip sm"><input type="radio" name="contact_pref" value="WhatsApp"><span><i class="fa-brands fa-whatsapp"></i>WhatsApp</span></label>
+                        <label class="opt-chip sm"><input type="radio" name="contact_pref" value="Video call"><span><i class="fa-solid fa-video"></i>Video call</span></label>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="check-row"><input type="checkbox" name="consent" id="hConsent" required><span>I agree that my details are used to reply to this request. No spam, ever.</span></label>
+                      <div class="wz-err" data-for="consent">Please tick this box so I can reply to you.</div>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <!-- STEP 5 -->
+                <fieldset class="wz-pane" data-step="5">
+                  <legend>Review your request</legend>
+                  <div class="review" id="review"></div>
+                </fieldset>
+
+                <div class="wz-nav">
+                  <button type="button" class="btn btn-ghost" id="wzBack" hidden><i class="fa-solid fa-arrow-left me-2"></i>Back</button>
+                  <span class="wz-count mono" id="wzCount">Step 1 of 5</span>
+                  <button type="button" class="btn btn-accent" id="wzNext">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+                  <button type="submit" class="btn btn-accent" id="wzSubmit" hidden><i class="fa-regular fa-paper-plane me-2"></i>Send request</button>
+                </div>
+              </form>
+
+              <!-- success -->
+              <div class="wz-done" id="wzDone" hidden>
+                <span class="done-ico"><i class="fa-solid fa-check"></i></span>
+                <h3>Request sent — thank you!</h3>
+                <p>I've received your project details and will reply to <b id="doneEmail">you</b> within 24 hours.</p>
+                <div class="done-ref mono">Reference: <b id="doneRef">KS-0000</b></div>
+                <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+                  <a href="projects.html" class="btn btn-ghost"><i class="fa-solid fa-folder-open me-2"></i>Browse my work</a>
+                  <button type="button" class="btn btn-accent" id="wzAgain"><i class="fa-solid fa-plus me-2"></i>Send another request</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side -->
+          <div class="col-lg-4">
+            <div class="hire-side">
+              <div class="card-c side-box reveal">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <img src="assets/img/profile.svg" alt="Khayrul Islam Shanto" class="side-avatar">
+                  <div><b class="d-block">Khayrul Islam Shanto</b><small class="text-muted-c">Web Engineer · Team Lead</small></div>
+                </div>
+                <div class="avail-row"><span class="pulse"></span><span>Available for new projects</span></div>
+                <div class="side-meta">
+                  <div><small>Local time</small><b class="mono js-dhaka-time">--:--</b></div>
+                  <div><small>Reply time</small><b class="mono">&lt; 24h</b></div>
+                </div>
+              </div>
+
+              <div class="card-c side-box reveal d1">
+                <h6 class="side-title">// what happens next</h6>
+                <ol class="next-steps">
+                  <li><b>I review your request</b><span>Within 24 hours</span></li>
+                  <li><b>Free discovery call</b><span>20–30 minutes to clarify goals</span></li>
+                  <li><b>Proposal &amp; fixed quote</b><span>Scope, timeline, milestones</span></li>
+                  <li><b>We start building</b><span>Weekly demos &amp; updates</span></li>
+                </ol>
+              </div>
+
+              <div class="card-c side-box reveal d2">
+                <h6 class="side-title">// prefer to chat?</h6>
+                <a href="https://wa.me/8801000000000" target="_blank" rel="noopener" class="quick-link"><i class="fa-brands fa-whatsapp"></i><span><b>WhatsApp</b><small>+880 1X00-000000</small></span><i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i></a>
+                <a href="mailto:hello@example.com" class="quick-link"><i class="fa-regular fa-envelope"></i><span><b>Email</b><small>hello@example.com</small></span><i class="fa-solid fa-arrow-up-right-from-square ms-auto"></i></a>
+                <a href="contact.html" class="quick-link"><i class="fa-regular fa-comments"></i><span><b>General question</b><small>Use the contact page</small></span><i class="fa-solid fa-arrow-right ms-auto"></i></a>
+              </div>
+
+              <div class="card-c side-box reveal d3">
+                <h6 class="side-title">// my promise</h6>
+                <ul class="promise">
+                  <li><i class="fa-solid fa-shield-halved"></i>Your idea stays confidential (NDA on request)</li>
+                  <li><i class="fa-solid fa-file-code"></i>You own 100% of the source code</li>
+                  <li><i class="fa-solid fa-handshake"></i>Fixed quotes — no hidden costs</li>
+                  <li><i class="fa-solid fa-headset"></i>Free support period after launch</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAQ
+    ====================================================== -->
+    <section id="faq">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="sec-label reveal">FAQ</div>
+            <h2 class="sec-title reveal d1">Before you hire</h2>
+            <p class="sec-sub mt-3 reveal d2">Still unsure? These answers usually help.</p>
+          </div>
+          <div class="col-lg-8 reveal d1">
+            <div class="accordion faq" id="hireFaq">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#hf1">How soon can you start?</button></h3>
+                <div id="hf1" class="accordion-collapse collapse show" data-bs-parent="#hireFaq"><div class="accordion-body">Small projects can usually start within a week. For larger projects or contracts, we agree on a start date during the discovery call.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hf2">How do payments work?</button></h3>
+                <div id="hf2" class="accordion-collapse collapse" data-bs-parent="#hireFaq"><div class="accordion-body">Fixed projects are split into milestones (for example 40% / 40% / 20%). Retainers are billed monthly in advance. I accept bank transfer, bKash, Payoneer and Wise.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hf3">Will you sign an NDA?</button></h3>
+                <div id="hf3" class="accordion-collapse collapse" data-bs-parent="#hireFaq"><div class="accordion-body">Yes. I'm happy to sign an NDA before you share sensitive details about your idea or business.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hf4">Can you work with my existing team?</button></h3>
+                <div id="hf4" class="accordion-collapse collapse" data-bs-parent="#hireFaq"><div class="accordion-body">Absolutely — as a contractor or team lead I work inside your tools (GitHub, Jira, Slack, etc.), join stand-ups and review your team's code.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+          <p class="text-muted-c mt-3">Web Engineer &amp; Laravel Team Lead building custom software, websites and e-commerce solutions that scale.</p>
+          <div class="social mt-4">
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// navigate</h6>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="hire.html">Hire Me</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// services</h6>
+          <ul>
+            <li><a href="services.html">Web Design</a></li>
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">Custom Apps</a></li>
+            <li><a href="services.html">E-Commerce</a></li>
+            <li><a href="shop.html">Digital Products</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h6>// newsletter</h6>
+          <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
+          <form class="newsletter" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required aria-label="Email">
+            <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© <span id="year"></span> Khayrul Islam Shanto. All rights reserved.</span>
+        <span class="mono small">Built with <i class="fa-solid fa-heart text-accent"></i> Laravel &amp; Bootstrap · Dhaka</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom app nav -->
+  <nav class="bottom-nav d-lg-none" aria-label="Mobile navigation">
+    <a href="index.html" class="bn-item" data-target="home"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="about.html" class="bn-item" data-target="about"><i class="fa-solid fa-user"></i>About</a>
+    <div class="bn-center"><a href="hire.html" aria-label="Hire me"><i class="fa-solid fa-paper-plane"></i></a></div>
+    <a href="projects.html" class="bn-item" data-target="projects"><i class="fa-solid fa-folder-open"></i>Projects</a>
+    <a href="blog.html" class="bn-item" data-target="blog"><i class="fa-solid fa-pen-nib"></i>Blog</a>
+  </nav>
+
+  <button class="icon-btn to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Command palette -->
+  <div class="modal fade" id="cmdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <input type="text" class="form-control cmd-input" id="cmdInput" placeholder="Type to jump to a section…" autocomplete="off">
+        <div class="cmd-list" id="cmdList">
+          <a class="cmd-item" href="index.html#home"><i class="fa-solid fa-house"></i>Home<small>00</small></a>
+          <a class="cmd-item" href="about.html"><i class="fa-solid fa-user"></i>About Me<small>page</small></a>
+          <a class="cmd-item" href="services.html"><i class="fa-solid fa-layer-group"></i>Services<small>page</small></a>
+          <a class="cmd-item" href="index.html#skills"><i class="fa-solid fa-code"></i>Skills &amp; Toolkit<small>03</small></a>
+          <a class="cmd-item" href="about.html#journey"><i class="fa-solid fa-briefcase"></i>Experience<small>04</small></a>
+          <a class="cmd-item" href="projects.html"><i class="fa-solid fa-folder-open"></i>All Projects<small>page</small></a>
+          <a class="cmd-item" href="index.html#github"><i class="fa-brands fa-github"></i>Open Source<small>06</small></a>
+          <a class="cmd-item" href="index.html#products"><i class="fa-solid fa-bag-shopping"></i>Digital Products<small>07</small></a>
+          <a class="cmd-item" href="blog.html"><i class="fa-solid fa-pen-nib"></i>Blog<small>page</small></a>
+          <a class="cmd-item" href="contact.html"><i class="fa-solid fa-envelope"></i>Contact<small>page</small></a>
+          <a class="cmd-item" href="hire.html"><i class="fa-solid fa-handshake"></i>Hire Me<small>page</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom script -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

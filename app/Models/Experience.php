@@ -8,11 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Experience extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'role',
         'company',
+        'employment_type',
         'period',
+        'start_date',
+        'end_date',
         'location',
         'description',
         'highlights_json',

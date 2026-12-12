@@ -6,16 +6,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Comment extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'post_id',
+        'parent_id',
         'name',
         'email',
+        'website',
         'body',
         'is_approved',
+        'status',
+        'ip_address',
+        'is_admin_reply',
     ];
 
     /**
@@ -25,11 +31,22 @@ class Comment extends Model
     {
         return [
             'is_approved' => 'boolean',
+            'is_admin_reply' => 'boolean',
         ];
     }
 
     public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class);
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function replies(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id');
     }
 }

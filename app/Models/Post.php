@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Post extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'title',
         'slug',
@@ -23,8 +23,14 @@ class Post extends Model
         'read_time',
         'views_count',
         'is_featured',
+        'comments_enabled',
         'status',
         'published_at',
+        'meta_title',
+        'meta_description',
+        'focus_keyword',
+        'canonical_url',
+        'allow_indexing',
     ];
 
     /**
@@ -36,6 +42,8 @@ class Post extends Model
             'read_time' => 'integer',
             'views_count' => 'integer',
             'is_featured' => 'boolean',
+            'comments_enabled' => 'boolean',
+            'allow_indexing' => 'boolean',
             'published_at' => 'datetime',
         ];
     }
@@ -60,15 +68,19 @@ class Post extends Model
         return $this->hasMany(Comment::class);
     }
 
+    public function newsletterCampaigns(): HasMany
+    {
+        return $this->hasMany(NewsletterCampaign::class);
+    }
+
     /**
      * Return sanitized HTML for rich-text blog post rendering.
      */
     public function safeContent(): string
     {
         $allowedTags = '<p><br><h2><h3><h4><h5><ul><ol><li><strong><em><b><i><code><pre><blockquote><a><table><thead><tbody><tr><th><td><div><span><figure><img>';
-        $cleaned = strip_tags($this->content, $allowedTags);
+        $cleaned = strip_tags((string) $this->content, $allowedTags);
 
-        // Strip inline event handlers and javascript: URIs
         $cleaned = (string) preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $cleaned);
         $cleaned = (string) preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1="#"', $cleaned);
 

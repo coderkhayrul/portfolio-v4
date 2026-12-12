@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Comments — Admin · khayrul.dev</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060b16">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Admin styles -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="side-head">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">KS</span>
+        <span class="label">khayrul.dev<small>admin panel</small></span>
+      </a>
+      <button class="icon-btn d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="side-nav">
+        <div class="nav-group">Main</div>
+        <a href="dashboard.html" class="side-link" title="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="label">Dashboard</span></a>
+        <div class="nav-group">Content</div>
+        <a href="pages.html" class="side-link" title="Pages"><i class="fa-solid fa-file-lines"></i><span class="label">Pages</span></a>
+        <a href="services.html" class="side-link" title="Services"><i class="fa-solid fa-layer-group"></i><span class="label">Services</span></a>
+        <a href="projects.html" class="side-link" title="Projects"><i class="fa-solid fa-folder-open"></i><span class="label">Projects</span></a>
+        <a href="posts.html" class="side-link" title="Blog Posts"><i class="fa-solid fa-pen-nib"></i><span class="label">Blog Posts</span></a>
+        <a href="categories.html" class="side-link" title="Categories &amp; Tags"><i class="fa-solid fa-tags"></i><span class="label">Categories &amp; Tags</span></a>
+        <a href="experience.html" class="side-link" title="Experience"><i class="fa-solid fa-briefcase"></i><span class="label">Experience</span></a>
+        <a href="skills.html" class="side-link" title="Skills"><i class="fa-solid fa-code"></i><span class="label">Skills</span></a>
+        <a href="repositories.html" class="side-link" title="GitHub Repos"><i class="fa-brands fa-github"></i><span class="label">GitHub Repos</span></a>
+        <a href="products.html" class="side-link" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
+        <div class="nav-group">Engagement</div>
+        <a href="messages.html" class="side-link" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span><span class="nav-badge count">5</span></a>
+        <a href="comments.html" class="side-link active" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span><span class="nav-badge count">3</span></a>
+        <a href="subscribers.html" class="side-link" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
+        <div class="nav-group">System</div>
+        <a href="media.html" class="side-link" title="Media Library"><i class="fa-solid fa-photo-film"></i><span class="label">Media Library</span></a>
+        <a href="seo.html" class="side-link" title="SEO"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="label">SEO</span></a>
+        <a href="settings.html" class="side-link" title="Settings"><i class="fa-solid fa-gear"></i><span class="label">Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" class="side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span class="label">View Website</span></a>
+      <a href="login.html" class="side-link danger"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a>
+    </div>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars-staggered"></i></button>
+      <div class="top-title d-lg-none">Comments</div>
+      <div class="top-search d-none d-lg-flex">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search posts, projects, messages…" aria-label="Search">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm d-none d-md-inline-flex"><i class="fa-solid fa-globe me-2"></i>View Site</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+
+        <div class="dropdown">
+          <button class="icon-btn has-dot" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel">
+            <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
+            <a href="messages.html" class="drop-item unread"><span class="di-icon lime"><i class="fa-solid fa-envelope"></i></span><span><b>New message from Tanvir Ahmed</b><small>2 min ago</small></span></a>
+            <a href="comments.html" class="drop-item unread"><span class="di-icon sky"><i class="fa-solid fa-comment"></i></span><span><b>New comment on "Laravel queues…"</b><small>1 hour ago</small></span></a>
+            <a href="subscribers.html" class="drop-item"><span class="di-icon violet"><i class="fa-solid fa-user-plus"></i></span><span><b>3 new newsletter subscribers</b><small>Today</small></span></a>
+            <a href="#" class="drop-item"><span class="di-icon amber"><i class="fa-solid fa-shield-halved"></i></span><span><b>SSL certificate renews in 12 days</b><small>Yesterday</small></span></a>
+            <a href="#" class="drop-foot">View all notifications</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="profile-btn" data-bs-toggle="dropdown" aria-label="Account">
+            <img src="../assets/img/profile.svg" alt="Khayrul Islam Shanto">
+            <span class="d-none d-xl-block text-start"><b>Khayrul Islam</b><small>Administrator</small></span>
+            <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
+            <div class="drop-user"><img src="../assets/img/profile.svg" alt=""><div><b>Khayrul Islam Shanto</b><small>hello@example.com</small></div></div>
+            <a href="profile.html" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
+            <a href="settings.html" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="../index.html" target="_blank" class="drop-link"><i class="fa-solid fa-globe"></i>View Website</a>
+            <a href="login.html" class="drop-link danger"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <div class="page-head">
+        <div>
+          <div class="crumb-s"><a href="dashboard.html"><i class="fa-solid fa-house"></i></a><span>/</span>Comments</div>
+          <h1>Comments</h1>
+          <p>Review and reply to comments on your blog posts.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-ghost js-empty-spam"><i class="fa-solid fa-broom me-2"></i>Empty spam</button>
+          <button type="button" class="btn btn-accent js-approve-all"><i class="fa-solid fa-check-double me-2"></i>Approve all pending</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat"><span class="stat-icon sky"><i class="fa-solid fa-comments"></i></span><div><b data-stat="all">9</b><small>Total comments</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat"><span class="stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></span><div><b data-stat="pending">3</b><small>Awaiting review</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat"><span class="stat-icon lime"><i class="fa-solid fa-circle-check"></i></span><div><b data-stat="approved">4</b><small>Approved</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat"><span class="stat-icon rose"><i class="fa-solid fa-ban"></i></span><div><b data-stat="spam">2</b><small>Spam blocked</small></div></div></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <div class="pill-tabs" id="cmTabs">
+        <button type="button" class="" data-f="all">All <span class="cnt" data-cnt="all">9</span></button>
+        <button type="button" class="active" data-f="pending">Pending <span class="cnt" data-cnt="pending">3</span></button>
+        <button type="button" class="" data-f="approved">Approved <span class="cnt" data-cnt="approved">4</span></button>
+        <button type="button" class="" data-f="spam">Spam <span class="cnt" data-cnt="spam">2</span></button>
+        <button type="button" class="" data-f="trash">Trash <span class="cnt" data-cnt="trash">1</span></button>
+          </div>
+
+          <div class="a-card cm-toolbar">
+            <div class="search-sm"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="cmSearch" placeholder="Search comments, names or emails…" aria-label="Search comments"></div>
+            <select class="form-select form-select-sm sel-sm" id="cmPost" aria-label="Filter by post"><option value="all">All posts</option><option value="svc">Structuring large Laravel projects with a servic…</option><option value="inv">Designing an order &amp; inventory system that never…</option><option value="dep">Deploying Laravel on Ubuntu with Nginx, SSL &amp; Cl…</option><option value="que">Laravel queues in production: Supervisor, retrie…</option></select>
+            <div class="bulk-bar w-100" id="cmBulk">
+              <span class="mono"><b id="cmBulkCount">0</b> selected</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="cmSelAll">Select all</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-bulk="approved"><i class="fa-solid fa-check me-1"></i>Approve</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-bulk="spam"><i class="fa-solid fa-ban me-1"></i>Spam</button>
+              <button type="button" class="btn btn-danger-c btn-sm ms-auto" data-bulk="trash"><i class="fa-regular fa-trash-can me-1"></i>Trash</button>
+            </div>
+          </div>
+
+          <div class="cm-list" id="cmList">
+            <article class="a-card cm cm-pending" data-cm="{&quot;id&quot;: 0, &quot;status&quot;: &quot;pending&quot;, &quot;post&quot;: &quot;svc&quot;}" data-status="pending" data-post="svc">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Mahmud Hasan"><span></span></label>
+                <span class="avatar-i lime">MH</span>
+                <div class="cm-who">
+                  <b>Mahmud Hasan</b>
+                  <span class="cm-meta"><a href="mailto:mahmud.h@gmail.com" class="mono">mahmud.h@gmail.com</a><span class="mono">IP 103.112.xx.41</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s warn cm-status">Pending</span><small class="mono" title="13 Dec 2026, 03:15">15 min ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Structuring large Laravel projects with a service &amp; repository layer</b></a>
+              <p class="cm-text">Great article! One question — where do you put validation that depends on the database, like checking stock before placing an order? In the FormRequest or the service?</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm cm-pending" data-cm="{&quot;id&quot;: 1, &quot;status&quot;: &quot;pending&quot;, &quot;post&quot;: &quot;que&quot;}" data-status="pending" data-post="que">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Priya Sen"><span></span></label>
+                <span class="avatar-i sky">PS</span>
+                <div class="cm-who">
+                  <b>Priya Sen</b>
+                  <span class="cm-meta"><a href="mailto:priya.sen@outlook.com" class="mono">priya.sen@outlook.com</a><a href="https://priyasen.dev" target="_blank" rel="noopener nofollow" class="cm-site"><i class="fa-solid fa-link me-1"></i>priyasen.dev</a><span class="mono">IP 49.37.xx.120</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s warn cm-status">Pending</span><small class="mono" title="13 Dec 2026, 02:28">1 hour ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Laravel queues in production: Supervisor, retries &amp; failed jobs</b></a>
+              <p class="cm-text">We had the exact problem with jobs silently failing after a deploy. Restarting Supervisor fixed it — thanks for the tip about `queue:restart` in the deploy script!</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm cm-pending" data-cm="{&quot;id&quot;: 2, &quot;status&quot;: &quot;pending&quot;, &quot;post&quot;: &quot;dep&quot;}" data-status="pending" data-post="dep">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Ahsan Kabir"><span></span></label>
+                <span class="avatar-i violet">AK</span>
+                <div class="cm-who">
+                  <b>Ahsan Kabir</b>
+                  <span class="cm-meta"><a href="mailto:ahsan.k@yahoo.com" class="mono">ahsan.k@yahoo.com</a><span class="mono">IP 202.134.xx.9</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s warn cm-status">Pending</span><small class="mono" title="13 Dec 2026, 00:40">3 hours ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Deploying Laravel on Ubuntu with Nginx, SSL &amp; Cloudflare</b></a>
+              <p class="cm-text">Should I use Cloudflare&#x27;s Full (strict) SSL mode with a Let&#x27;s Encrypt certificate on the server, or is Flexible enough?</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 3, &quot;status&quot;: &quot;spam&quot;, &quot;post&quot;: &quot;svc&quot;}" data-status="spam" data-post="svc">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Cheap SEO Services"><span></span></label>
+                <span class="avatar-i amber">CS</span>
+                <div class="cm-who">
+                  <b>Cheap SEO Services</b>
+                  <span class="cm-meta"><a href="mailto:buy@backlinks4u.xyz" class="mono">buy@backlinks4u.xyz</a><a href="http://backlinks4u.xyz" target="_blank" rel="noopener nofollow" class="cm-site"><i class="fa-solid fa-link me-1"></i>backlinks4u.xyz</a><span class="mono">IP 185.220.xx.3</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s bad cm-status">Spam</span><small class="mono" title="12 Dec 2026, 22:10">5 hours ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Structuring large Laravel projects with a service &amp; repository layer</b></a>
+              <p class="cm-text">Nice post!!! Visit our website for cheap backlinks and #1 ranking on Google guaranteed. Best price in market.</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 4, &quot;status&quot;: &quot;approved&quot;, &quot;post&quot;: &quot;svc&quot;}" data-status="approved" data-post="svc">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Tasnim Ara"><span></span></label>
+                <span class="avatar-i rose">TA</span>
+                <div class="cm-who">
+                  <b>Tasnim Ara</b>
+                  <span class="cm-meta"><a href="mailto:tasnim.ara@gmail.com" class="mono">tasnim.ara@gmail.com</a><span class="mono">IP 103.92.xx.77</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s ok cm-status">Approved</span><small class="mono" title="12 Dec 2026, 14:05">Yesterday</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Structuring large Laravel projects with a service &amp; repository layer</b></a>
+              <p class="cm-text">This cleared up so much confusion for me. I&#x27;ve been putting everything in controllers for two years 😅 Going to refactor our project this week.</p>
+              <div class="cm-thread"><div class="cm-reply"><span class="avatar-i lime sm"><img src="../assets/img/profile.svg" alt=""></span><div><b>Khayrul Islam <span class="badge-s ok ms-1">Author</span></b><small class="mono">12 Dec, 15:20</small><p>Glad it helped, Tasnim! Start with the module that changes most often — you&#x27;ll feel the difference quickly.</p></div></div></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 5, &quot;status&quot;: &quot;approved&quot;, &quot;post&quot;: &quot;inv&quot;}" data-status="approved" data-post="inv">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Mark Johnson"><span></span></label>
+                <span class="avatar-i lime">MJ</span>
+                <div class="cm-who">
+                  <b>Mark Johnson</b>
+                  <span class="cm-meta"><a href="mailto:mark.j@devmail.com" class="mono">mark.j@devmail.com</a><a href="https://markj.io" target="_blank" rel="noopener nofollow" class="cm-site"><i class="fa-solid fa-link me-1"></i>markj.io</a><span class="mono">IP 81.2.xx.14</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s ok cm-status">Approved</span><small class="mono" title="11 Dec 2026, 19:32">2 days ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Designing an order &amp; inventory system that never oversells</b></a>
+              <p class="cm-text">Row locking with lockForUpdate() saved us during a flash sale. Do you also reserve stock when the item is added to the cart, or only at checkout?</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 6, &quot;status&quot;: &quot;approved&quot;, &quot;post&quot;: &quot;dep&quot;}" data-status="approved" data-post="dep">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Nayeem Islam"><span></span></label>
+                <span class="avatar-i sky">NI</span>
+                <div class="cm-who">
+                  <b>Nayeem Islam</b>
+                  <span class="cm-meta"><a href="mailto:nayeem@techbd.net" class="mono">nayeem@techbd.net</a><span class="mono">IP 103.4.xx.200</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s ok cm-status">Approved</span><small class="mono" title="10 Dec 2026, 11:47">3 days ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Deploying Laravel on Ubuntu with Nginx, SSL &amp; Cloudflare</b></a>
+              <p class="cm-text">Followed this step by step on a fresh DigitalOcean droplet and everything worked first time. Bookmarked!</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 7, &quot;status&quot;: &quot;approved&quot;, &quot;post&quot;: &quot;que&quot;}" data-status="approved" data-post="que">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Rina Das"><span></span></label>
+                <span class="avatar-i violet">RD</span>
+                <div class="cm-who">
+                  <b>Rina Das</b>
+                  <span class="cm-meta"><a href="mailto:rina.das@gmail.com" class="mono">rina.das@gmail.com</a><span class="mono">IP 103.67.xx.56</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s ok cm-status">Approved</span><small class="mono" title="09 Dec 2026, 08:12">4 days ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Laravel queues in production: Supervisor, retries &amp; failed jobs</b></a>
+              <p class="cm-text">Could you write a follow-up about Horizon vs plain Supervisor? Would love to know which you prefer for small projects.</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 8, &quot;status&quot;: &quot;spam&quot;, &quot;post&quot;: &quot;inv&quot;}" data-status="spam" data-post="inv">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Win iPhone Now"><span></span></label>
+                <span class="avatar-i amber">WI</span>
+                <div class="cm-who">
+                  <b>Win iPhone Now</b>
+                  <span class="cm-meta"><a href="mailto:promo@winprize.top" class="mono">promo@winprize.top</a><a href="http://winprize.top" target="_blank" rel="noopener nofollow" class="cm-site"><i class="fa-solid fa-link me-1"></i>winprize.top</a><span class="mono">IP 45.155.xx.88</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s bad cm-status">Spam</span><small class="mono" title="08 Dec 2026, 03:01">5 days ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Designing an order &amp; inventory system that never oversells</b></a>
+              <p class="cm-text">Congratulations!! You have been selected to win a free iPhone 16. Click the link to claim your prize now.</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+            <article class="a-card cm" data-cm="{&quot;id&quot;: 9, &quot;status&quot;: &quot;trash&quot;, &quot;post&quot;: &quot;svc&quot;}" data-status="trash" data-post="svc">
+              <div class="cm-head">
+                <label class="check-c cm-check"><input type="checkbox" class="cm-sel" aria-label="Select comment by Sohel Rana"><span></span></label>
+                <span class="avatar-i rose">SR</span>
+                <div class="cm-who">
+                  <b>Sohel Rana</b>
+                  <span class="cm-meta"><a href="mailto:sohel.rana@gmail.com" class="mono">sohel.rana@gmail.com</a><span class="mono">IP 103.230.xx.17</span></span>
+                </div>
+                <div class="cm-right"><span class="badge-s muted cm-status">Trash</span><small class="mono" title="06 Dec 2026, 21:44">1 week ago</small></div>
+              </div>
+              <a href="../blog-details.html#comments" target="_blank" class="cm-post"><i class="fa-regular fa-file-lines me-2"></i>on <b>Structuring large Laravel projects with a service &amp; repository layer</b></a>
+              <p class="cm-text">test comment please ignore</p>
+              <div class="cm-thread"></div>
+              <div class="cm-actions">
+                <button type="button" class="cm-btn ok js-approve"><i class="fa-solid fa-check"></i><span>Approve</span></button>
+                <button type="button" class="cm-btn js-unapprove"><i class="fa-solid fa-rotate-left"></i><span>Unapprove</span></button>
+                <button type="button" class="cm-btn js-reply"><i class="fa-solid fa-reply"></i><span>Reply</span></button>
+                <button type="button" class="cm-btn js-edit"><i class="fa-regular fa-pen-to-square"></i><span>Edit</span></button>
+                <button type="button" class="cm-btn warn js-spam"><i class="fa-solid fa-ban"></i><span>Spam</span></button>
+                <button type="button" class="cm-btn js-notspam"><i class="fa-solid fa-shield-halved"></i><span>Not spam</span></button>
+                <button type="button" class="cm-btn js-restore"><i class="fa-solid fa-trash-arrow-up"></i><span>Restore</span></button>
+                <button type="button" class="cm-btn danger js-trash"><i class="fa-regular fa-trash-can"></i><span>Trash</span></button>
+                <button type="button" class="cm-btn danger js-delete"><i class="fa-solid fa-xmark"></i><span>Delete forever</span></button>
+              </div>
+            </article>
+          </div>
+          <div class="a-card empty-row" id="cmEmpty"><i class="fa-regular fa-comments"></i><span id="cmEmptyText">No comments here.</span></div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="side-sticky">
+            <form class="a-card st-card" id="cmSettings" novalidate>
+              <div class="st-card-head"><h5>Moderation settings</h5><small>Rules for new comments.</small></div>
+              <label class="switch-row mb-2"><span><b>Allow comments</b><small>Show the comment form on blog posts</small></span><span class="form-switch-c"><input type="checkbox" name="enabled" checked><span></span></span></label>
+              <label class="switch-row mb-2"><span><b>Hold for approval</b><small>New comments wait until you approve them</small></span><span class="form-switch-c"><input type="checkbox" name="moderate" checked><span></span></span></label>
+              <label class="switch-row mb-2"><span><b>Auto-approve returning people</b><small>If they already have an approved comment</small></span><span class="form-switch-c"><input type="checkbox" name="trusted" checked><span></span></span></label>
+              <label class="switch-row mb-3"><span><b>Email me on new comments</b><small>hello@example.com</small></span><span class="form-switch-c"><input type="checkbox" name="notify" checked><span></span></span></label>
+              <div class="row g-3">
+                <div class="col-6"><label class="form-label">Close comments after</label><select class="form-select" name="close"><option>Never</option><option>30 days</option><option selected>90 days</option><option>1 year</option></select></div>
+                <div class="col-6"><label class="form-label">Links before spam</label><select class="form-select" name="links"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></div>
+                <div class="col-12"><label class="form-label">Blocked words <small class="text-muted-c fw-normal">one per line</small></label><textarea class="form-control mono" name="blocked" rows="4">backlinks
+casino
+free iphone
+crypto giveaway</textarea></div>
+              </div>
+              <button type="submit" class="btn btn-accent w-100 mt-3"><i class="fa-solid fa-floppy-disk me-2"></i>Save settings</button>
+            </form>
+
+            <div class="a-card st-card">
+              <div class="st-card-head"><h5>Most discussed</h5><small>Posts with the most comments.</small></div>
+              <a href="../blog-details.html#comments" target="_blank" class="mini-post"><span class="mp-thumb"><img src="../assets/img/blog/service-repository-layer.svg" alt=""></span><span><b>Structuring large Laravel projects with a service &amp; repository layer</b><small>1 approved · 1 pending</small></span></a>
+              <a href="../blog-details.html#comments" target="_blank" class="mini-post"><span class="mp-thumb"><img src="../assets/img/blog/inventory-never-oversells.svg" alt=""></span><span><b>Designing an order &amp; inventory system that never oversells</b><small>1 approved · 0 pending</small></span></a>
+              <a href="../blog-details.html#comments" target="_blank" class="mini-post"><span class="mp-thumb"><img src="../assets/img/blog/deploy-laravel-ubuntu.svg" alt=""></span><span><b>Deploying Laravel on Ubuntu with Nginx, SSL &amp; Cloudflare</b><small>1 approved · 1 pending</small></span></a>
+              <a href="../blog-details.html#comments" target="_blank" class="mini-post"><span class="mp-thumb"><img src="../assets/img/blog/laravel-queues-production.svg" alt=""></span><span><b>Laravel queues in production: Supervisor, retries &amp; failed jobs</b><small>1 approved · 1 pending</small></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="admin-footer">
+      <span>© <span class="js-year"></span> khayrul.dev — Admin Panel</span>
+      <span class="mono">v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- Mobile bottom nav (app-like) -->
+  <nav class="admin-bottom d-lg-none" aria-label="Admin navigation">
+    <a href="dashboard.html" class="ab-item"><i class="fa-solid fa-gauge-high"></i>Home</a>
+    <a href="posts.html" class="ab-item"><i class="fa-solid fa-pen-nib"></i>Posts</a>
+    <div class="ab-center">
+      <button data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <a href="messages.html" class="ab-item"><i class="fa-solid fa-envelope"></i>Inbox<span class="ab-dot">5</span></a>
+    <button class="ab-item" id="bottomMenu"><i class="fa-solid fa-grip"></i>Menu</button>
+  </nav>
+
+  <!-- Quick create modal -->
+  <div class="modal fade" id="quickCreate" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create new</h5>
+          <button class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-6"><a href="post-create.html" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
+            <div class="col-6"><a href="project-create.html" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
+            <div class="col-6"><a href="services.html" class="qc-item"><i class="fa-solid fa-layer-group"></i><b>Service</b><small>New offering</small></a></div>
+            <div class="col-6"><a href="media.html" class="qc-item"><i class="fa-solid fa-cloud-arrow-up"></i><b>Upload Media</b><small>Images &amp; files</small></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

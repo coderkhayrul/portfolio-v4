@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects — Khayrul Islam Shanto | Laravel & E-Commerce Portfolio</title>
+  <meta name="description" content="Projects by Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.">
+  <meta name="theme-color" content="#060b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <!-- =====================================================
+       HEADER / NAVBAR
+  ====================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">KS</span>
+          <span>khayrul.dev<small>web engineer</small></span>
+        </a>
+
+        <ul class="navbar-nav mx-auto d-none d-lg-flex">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="kbd-hint d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#cmdModal">
+            <i class="fa-solid fa-magnifying-glass"></i> Jump to… <kbd>Ctrl K</kbd>
+          </span>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+          <a class="icon-btn d-none d-sm-inline-grid" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="hire.html" class="btn btn-accent d-none d-lg-inline-block py-2">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          <button class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu (Offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="max-width: 320px;">
+    <div class="offcanvas-header oc-head">
+      <a class="brand" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+      <button class="icon-btn oc-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <a class="menu-link" href="about.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-user"></i> About Me</a>
+      <a class="menu-link" href="services.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group"></i> Services</a>
+      <a class="menu-link" href="index.html#skills" data-bs-dismiss="offcanvas"><i class="fa-solid fa-code"></i> Skills</a>
+      <a class="menu-link" href="about.html#journey" data-bs-dismiss="offcanvas"><i class="fa-solid fa-briefcase"></i> Experience</a>
+      <a class="menu-link" href="projects.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-folder-open"></i> Projects</a>
+      <a class="menu-link" href="index.html#github" data-bs-dismiss="offcanvas"><i class="fa-brands fa-github"></i> Open Source</a>
+      <a class="menu-link" href="index.html#products" data-bs-dismiss="offcanvas"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
+      <a class="menu-link" href="blog.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-pen-nib"></i> Blog</a>
+      <a class="menu-link" href="contact.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="menu-link" href="hire.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-handshake"></i> Hire Me</a>
+      <div class="mt-auto pt-4">
+        <a href="hire.html" class="btn btn-accent w-100" data-bs-dismiss="offcanvas">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        <div class="social justify-content-center mt-3">
+          <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:hello@example.com"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+    <section class="page-hero pb-5">
+      <div class="container">
+        <nav class="crumb reveal" aria-label="breadcrumb">
+          <a href="index.html"><i class="fa-solid fa-house"></i></a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Projects</span>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-7">
+            <div class="prompt-line reveal d1"><span class="text-accent">khayrul@dev</span>:~$ ls ./projects</div>
+            <h1 class="page-title reveal d1">My <span class="outline">work</span><span class="text-accent">.</span></h1>
+            <p class="sec-sub reveal d2">E-commerce platforms, custom business applications, websites and open-source tools — designed, built and shipped to production.</p>
+          </div>
+          <div class="col-lg-5 reveal d2">
+            <div class="hero-stats">
+              <div><b><span class="counter" data-count="12">0</span></b><small>Showcased</small></div>
+              <div><b><span class="counter" data-count="50">0</span><span>+</span></b><small>Delivered</small></div>
+              <div><b><span class="counter" data-count="4">0</span></b><small>Categories</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FEATURED
+    ====================================================== -->
+    <section class="pt-0 pb-5" id="featured">
+      <div class="container">
+        <div class="card-c flagship reveal">
+          <div class="row g-0">
+            <div class="col-lg-6">
+              <div class="flagship-body">
+                <span class="chip star mb-3"><i class="fa-solid fa-star"></i> Featured Case Study</span>
+                <h2 class="fw-bold mb-2" style="letter-spacing:-.02em">Multi-Vendor Marketplace</h2>
+                <p class="text-muted-c">A complete marketplace platform where multiple sellers manage their own stores, products, orders and payouts — with a central admin controlling everything.</p>
+                <div class="row g-3 my-3">
+                  <div class="col-6"><div class="mini-fact"><small>Role</small><b>Architect &amp; Lead Dev</b></div></div>
+                  <div class="col-6"><div class="mini-fact"><small>Type</small><b>E-Commerce</b></div></div>
+                  <div class="col-6"><div class="mini-fact"><small>Year</small><b>2025</b></div></div>
+                  <div class="col-6"><div class="mini-fact"><small>Stack</small><b>Laravel · Vue</b></div></div>
+                </div>
+                <ul class="mb-4">
+                  <li><i class="fa-solid fa-check"></i>Vendor dashboard with commission &amp; payout system</li>
+                  <li><i class="fa-solid fa-check"></i>Payment gateway &amp; courier API integration</li>
+                  <li><i class="fa-solid fa-check"></i>Inventory, coupons, reports &amp; role permissions</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="project-details.html" class="btn btn-accent">Read Case Study <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                  <a href="#" class="btn btn-ghost"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>Live Demo</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="thumb lg t-lime">
+                  <img src="assets/img/projects/multi-vendor-marketplace.svg" alt="Multi-Vendor" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ALL PROJECTS
+    ====================================================== -->
+    <section class="pt-0" id="work">
+      <div class="toolbar">
+        <div class="container">
+          <div class="row g-2 align-items-center">
+            <div class="col-lg-5 order-lg-2">
+              <div class="d-flex gap-2">
+                <div class="search-box flex-grow-1">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="search" class="form-control" id="pSearch" placeholder="Search projects or tech…" aria-label="Search projects">
+                  <kbd class="d-none d-md-inline">/</kbd>
+                </div>
+                <select class="form-select w-auto" id="pSort" aria-label="Sort projects">
+                  <option value="latest">Latest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="az">A – Z</option>
+                </select>
+                <div class="view-toggle d-none d-md-flex">
+                  <button class="active" data-view="grid" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+                  <button data-view="list" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7 order-lg-1">
+              <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All<span class="cnt">12</span></button>
+                <button class="filter-btn" data-filter="ecommerce">E-Commerce<span class="cnt">3</span></button>
+                <button class="filter-btn" data-filter="app">Custom App<span class="cnt">4</span></button>
+                <button class="filter-btn" data-filter="web">Website<span class="cnt">3</span></button>
+                <button class="filter-btn" data-filter="oss">Open Source<span class="cnt">2</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="result-line" id="resultLine">showing <b>12</b> projects</div>
+        <div class="row g-4" id="workGrid">
+          <div class="col-md-6 col-lg-4 project-item" data-cat="ecommerce" data-year="2025" data-title="Multi-Vendor Marketplace" data-order="0">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-lime">
+                  <img src="assets/img/projects/multi-vendor-marketplace.svg" alt="Multi-Vendor Marketplace" loading="lazy"><span class="p-badge hot">FEATURED</span></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// e-commerce</span><span class="project-year">2025</span></div>
+                <h5><a href="project-details.html">Multi-Vendor Marketplace</a></h5>
+                <p>Marketplace where sellers run their own stores with commission, payouts and a powerful admin panel.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Vue.js</span><span class="chip">MySQL</span><span class="chip">Redis</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="app" data-year="2026" data-title="Customer Ledger &amp; Accounting" data-order="1">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-sky">
+                  <img src="assets/img/projects/customer-ledger.svg" alt="Customer Ledger &amp; Accounting" loading="lazy"><span class="p-badge hot">NEW</span></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// custom app</span><span class="project-year">2026</span></div>
+                <h5><a href="project-details.html">Customer Ledger &amp; Accounting</a></h5>
+                <p>Customer due tracking, payments, invoices and printable ledger statements for small businesses.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">jQuery</span><span class="chip">Ajax</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="app" data-year="2025" data-title="Inventory &amp; POS System" data-order="2">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-violet">
+                  <img src="assets/img/projects/inventory-pos.svg" alt="Inventory &amp; POS System" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// custom app</span><span class="project-year">2025</span></div>
+                <h5><a href="project-details.html">Inventory &amp; POS System</a></h5>
+                <p>Point-of-sale with barcode, stock control, purchases, returns and daily sales reports.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Bootstrap</span><span class="chip">MySQL</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="ecommerce" data-year="2024" data-title="Fashion Online Store" data-order="3">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-rose">
+                  <img src="assets/img/projects/fashion-store.svg" alt="Fashion Online Store" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// e-commerce</span><span class="project-year">2024</span></div>
+                <h5><a href="project-details.html">Fashion Online Store</a></h5>
+                <p>Mobile-first store with product variants, wishlist, coupons, payment gateway and order tracking.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Tailwind</span><span class="chip">MySQL</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="ecommerce" data-year="2024" data-title="Grocery Delivery Platform" data-order="4">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-amber">
+                  <img src="assets/img/projects/grocery-delivery.svg" alt="Grocery Delivery Platform" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// e-commerce</span><span class="project-year">2024</span></div>
+                <h5><a href="project-details.html">Grocery Delivery Platform</a></h5>
+                <p>Online grocery with delivery zones, time slots, wallet and courier tracking.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">REST API</span><span class="chip">Vue.js</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="app" data-year="2024" data-title="Business ERP Dashboard" data-order="5">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-sky">
+                  <img src="assets/img/projects/erp-dashboard.svg" alt="Business ERP Dashboard" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// custom app</span><span class="project-year">2024</span></div>
+                <h5><a href="project-details.html">Business ERP Dashboard</a></h5>
+                <p>HR, payroll, accounts and CRM modules in one dashboard with role-based permissions.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Vue.js</span><span class="chip">API</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="oss" data-year="2025" data-title="Laravel E-Commerce Starter" data-order="6">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-lime">
+                  <img src="assets/img/projects/laravel-ecommerce-starter.svg" alt="Laravel E-Commerce Starter" loading="lazy"><span class="p-badge">OPEN SOURCE</span></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// open source</span><span class="project-year">2025</span></div>
+                <h5><a href="project-details.html">Laravel E-Commerce Starter</a></h5>
+                <p>Open-source starter kit for building online stores quickly with Laravel and Bootstrap.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Open Source</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="web" data-year="2023" data-title="Corporate Company Website" data-order="7">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-amber">
+                  <img src="assets/img/projects/corporate-website.svg" alt="Corporate Company Website" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// website</span><span class="project-year">2023</span></div>
+                <h5><a href="project-details.html">Corporate Company Website</a></h5>
+                <p>SEO-friendly corporate site with CMS, blog, careers and multi-language support.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Bootstrap</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="web" data-year="2023" data-title="Education &amp; LMS Portal" data-order="8">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-violet">
+                  <img src="assets/img/projects/lms-portal.svg" alt="Education &amp; LMS Portal" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// website</span><span class="project-year">2023</span></div>
+                <h5><a href="project-details.html">Education &amp; LMS Portal</a></h5>
+                <p>Courses, enrolment, online exams, results and auto-generated certificates.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">jQuery</span><span class="chip">MySQL</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="app" data-year="2022" data-title="Clinic Management System" data-order="9">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-rose">
+                  <img src="assets/img/projects/clinic-management.svg" alt="Clinic Management System" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// custom app</span><span class="project-year">2022</span></div>
+                <h5><a href="project-details.html">Clinic Management System</a></h5>
+                <p>Appointments, patient records, prescriptions and billing for clinics.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Ajax</span><span class="chip">Bootstrap</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="oss" data-year="2024" data-title="Courier API Wrapper" data-order="10">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-sky">
+                  <img src="assets/img/projects/courier-api.svg" alt="Courier API Wrapper" loading="lazy"><span class="p-badge">OPEN SOURCE</span></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// open source</span><span class="project-year">2024</span></div>
+                <h5><a href="project-details.html">Courier API Wrapper</a></h5>
+                <p>Unified PHP package for integrating popular Bangladeshi courier services.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">PHP</span><span class="chip">Package</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 project-item" data-cat="web" data-year="2022" data-title="Real Estate Listing Portal" data-order="11">
+            <div class="card-c card-lift project-card">
+              <a href="project-details.html" class="thumb t-lime">
+                  <img src="assets/img/projects/real-estate-portal.svg" alt="Real Estate Listing Portal" loading="lazy"></a>
+              <div class="project-body">
+                <div class="project-top"><span class="project-cat">// website</span><span class="project-year">2022</span></div>
+                <h5><a href="project-details.html">Real Estate Listing Portal</a></h5>
+                <p>Property listings with advanced search, map view, agent profiles and enquiries.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3"><span class="chip">Laravel</span><span class="chip">Vue.js</span></div>
+                <div class="project-actions">
+                  <a href="project-details.html" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="#" class="icon-btn" aria-label="Live preview" title="Live preview"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <i class="fa-solid fa-folder-open d-block"></i>
+          <h5>No projects found</h5>
+          <p class="text-muted-c mb-3">Try a different keyword or category.</p>
+          <button class="btn btn-ghost" id="resetFilters"><i class="fa-solid fa-rotate-left me-2"></i>Reset filters</button>
+        </div>
+
+        <div class="text-center mt-5">
+          <button class="btn btn-ghost" id="loadMore"><i class="fa-solid fa-plus me-2"></i>Load more projects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INDUSTRIES
+    ====================================================== -->
+    <section class="band" id="industries">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-4">
+            <div class="sec-label reveal">Industries</div>
+            <h2 class="sec-title reveal d1">Businesses I've built for</h2>
+            <p class="sec-sub mt-3 reveal d2">Different industries, same goal — software that saves time and grows revenue.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="row g-3 row-cols-2 row-cols-md-3">
+              <div class="col reveal"><div class="industry"><i class="fa-solid fa-shirt"></i>Fashion &amp; Retail</div></div>
+              <div class="col reveal d1"><div class="industry"><i class="fa-solid fa-basket-shopping"></i>Grocery</div></div>
+              <div class="col reveal d2"><div class="industry"><i class="fa-solid fa-graduation-cap"></i>Education</div></div>
+              <div class="col reveal"><div class="industry"><i class="fa-solid fa-stethoscope"></i>Healthcare</div></div>
+              <div class="col reveal d1"><div class="industry"><i class="fa-solid fa-house-chimney"></i>Real Estate</div></div>
+              <div class="col reveal d2"><div class="industry"><i class="fa-solid fa-industry"></i>Manufacturing</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+    <section>
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="row align-items-center g-4 position-relative" style="z-index:1">
+            <div class="col-lg-8">
+              <h2 class="mb-2">Have a project in mind?</h2>
+              <p class="mb-0">Let's turn your idea into the next project on this page.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="index.html#contact" class="btn btn-dark"><i class="fa-regular fa-paper-plane me-2"></i>Start a Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+          <p class="text-muted-c mt-3">Web Engineer &amp; Laravel Team Lead building custom software, websites and e-commerce solutions that scale.</p>
+          <div class="social mt-4">
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// navigate</h6>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="hire.html">Hire Me</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// services</h6>
+          <ul>
+            <li><a href="services.html">Web Design</a></li>
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">Custom Apps</a></li>
+            <li><a href="services.html">E-Commerce</a></li>
+            <li><a href="shop.html">Digital Products</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h6>// newsletter</h6>
+          <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
+          <form class="newsletter" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required aria-label="Email">
+            <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© <span id="year"></span> Khayrul Islam Shanto. All rights reserved.</span>
+        <span class="mono small">Built with <i class="fa-solid fa-heart text-accent"></i> Laravel &amp; Bootstrap · Dhaka</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom app nav -->
+  <nav class="bottom-nav d-lg-none" aria-label="Mobile navigation">
+    <a href="index.html" class="bn-item" data-target="home"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="about.html" class="bn-item" data-target="about"><i class="fa-solid fa-user"></i>About</a>
+    <div class="bn-center"><a href="hire.html" aria-label="Hire me"><i class="fa-solid fa-paper-plane"></i></a></div>
+    <a href="projects.html" class="bn-item active" data-target="projects"><i class="fa-solid fa-folder-open"></i>Projects</a>
+    <a href="blog.html" class="bn-item" data-target="blog"><i class="fa-solid fa-pen-nib"></i>Blog</a>
+  </nav>
+
+  <button class="icon-btn to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Command palette -->
+  <div class="modal fade" id="cmdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <input type="text" class="form-control cmd-input" id="cmdInput" placeholder="Type to jump to a section…" autocomplete="off">
+        <div class="cmd-list" id="cmdList">
+          <a class="cmd-item" href="index.html#home"><i class="fa-solid fa-house"></i>Home<small>00</small></a>
+          <a class="cmd-item" href="about.html"><i class="fa-solid fa-user"></i>About Me<small>page</small></a>
+          <a class="cmd-item" href="services.html"><i class="fa-solid fa-layer-group"></i>Services<small>page</small></a>
+          <a class="cmd-item" href="index.html#skills"><i class="fa-solid fa-code"></i>Skills &amp; Toolkit<small>03</small></a>
+          <a class="cmd-item" href="about.html#journey"><i class="fa-solid fa-briefcase"></i>Experience<small>04</small></a>
+          <a class="cmd-item" href="projects.html"><i class="fa-solid fa-folder-open"></i>All Projects<small>page</small></a>
+          <a class="cmd-item" href="index.html#github"><i class="fa-brands fa-github"></i>Open Source<small>06</small></a>
+          <a class="cmd-item" href="index.html#products"><i class="fa-solid fa-bag-shopping"></i>Digital Products<small>07</small></a>
+          <a class="cmd-item" href="blog.html"><i class="fa-solid fa-pen-nib"></i>Blog<small>page</small></a>
+          <a class="cmd-item" href="contact.html"><i class="fa-solid fa-envelope"></i>Contact<small>page</small></a>
+          <a class="cmd-item" href="hire.html"><i class="fa-solid fa-handshake"></i>Hire Me<small>page</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom script -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

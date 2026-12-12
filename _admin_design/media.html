@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Media Library — Admin · khayrul.dev</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060b16">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Admin styles -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="side-head">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">KS</span>
+        <span class="label">khayrul.dev<small>admin panel</small></span>
+      </a>
+      <button class="icon-btn d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="side-nav">
+        <div class="nav-group">Main</div>
+        <a href="dashboard.html" class="side-link" title="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="label">Dashboard</span></a>
+        <div class="nav-group">Content</div>
+        <a href="pages.html" class="side-link" title="Pages"><i class="fa-solid fa-file-lines"></i><span class="label">Pages</span></a>
+        <a href="services.html" class="side-link" title="Services"><i class="fa-solid fa-layer-group"></i><span class="label">Services</span></a>
+        <a href="projects.html" class="side-link" title="Projects"><i class="fa-solid fa-folder-open"></i><span class="label">Projects</span></a>
+        <a href="posts.html" class="side-link" title="Blog Posts"><i class="fa-solid fa-pen-nib"></i><span class="label">Blog Posts</span></a>
+        <a href="categories.html" class="side-link" title="Categories &amp; Tags"><i class="fa-solid fa-tags"></i><span class="label">Categories &amp; Tags</span></a>
+        <a href="experience.html" class="side-link" title="Experience"><i class="fa-solid fa-briefcase"></i><span class="label">Experience</span></a>
+        <a href="skills.html" class="side-link" title="Skills"><i class="fa-solid fa-code"></i><span class="label">Skills</span></a>
+        <a href="repositories.html" class="side-link" title="GitHub Repos"><i class="fa-brands fa-github"></i><span class="label">GitHub Repos</span></a>
+        <a href="products.html" class="side-link" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
+        <div class="nav-group">Engagement</div>
+        <a href="messages.html" class="side-link" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span><span class="nav-badge count">5</span></a>
+        <a href="comments.html" class="side-link" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span><span class="nav-badge count">3</span></a>
+        <a href="subscribers.html" class="side-link" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
+        <div class="nav-group">System</div>
+        <a href="media.html" class="side-link active" title="Media Library"><i class="fa-solid fa-photo-film"></i><span class="label">Media Library</span></a>
+        <a href="seo.html" class="side-link" title="SEO"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="label">SEO</span></a>
+        <a href="settings.html" class="side-link" title="Settings"><i class="fa-solid fa-gear"></i><span class="label">Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" class="side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span class="label">View Website</span></a>
+      <a href="login.html" class="side-link danger"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a>
+    </div>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars-staggered"></i></button>
+      <div class="top-title d-lg-none">Media</div>
+      <div class="top-search d-none d-lg-flex">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search posts, projects, messages…" aria-label="Search">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm d-none d-md-inline-flex"><i class="fa-solid fa-globe me-2"></i>View Site</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+
+        <div class="dropdown">
+          <button class="icon-btn has-dot" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel">
+            <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
+            <a href="messages.html" class="drop-item unread"><span class="di-icon lime"><i class="fa-solid fa-envelope"></i></span><span><b>New message from Tanvir Ahmed</b><small>2 min ago</small></span></a>
+            <a href="comments.html" class="drop-item unread"><span class="di-icon sky"><i class="fa-solid fa-comment"></i></span><span><b>New comment on "Laravel queues…"</b><small>1 hour ago</small></span></a>
+            <a href="subscribers.html" class="drop-item"><span class="di-icon violet"><i class="fa-solid fa-user-plus"></i></span><span><b>3 new newsletter subscribers</b><small>Today</small></span></a>
+            <a href="#" class="drop-item"><span class="di-icon amber"><i class="fa-solid fa-shield-halved"></i></span><span><b>SSL certificate renews in 12 days</b><small>Yesterday</small></span></a>
+            <a href="#" class="drop-foot">View all notifications</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="profile-btn" data-bs-toggle="dropdown" aria-label="Account">
+            <img src="../assets/img/profile.svg" alt="Khayrul Islam Shanto">
+            <span class="d-none d-xl-block text-start"><b>Khayrul Islam</b><small>Administrator</small></span>
+            <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
+            <div class="drop-user"><img src="../assets/img/profile.svg" alt=""><div><b>Khayrul Islam Shanto</b><small>hello@example.com</small></div></div>
+            <a href="profile.html" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
+            <a href="settings.html" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="../index.html" target="_blank" class="drop-link"><i class="fa-solid fa-globe"></i>View Website</a>
+            <a href="login.html" class="drop-link danger"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <div class="page-head">
+        <div>
+          <div class="crumb-s"><a href="dashboard.html"><i class="fa-solid fa-house"></i></a><span>/</span>Media</div>
+          <h1>Media Library</h1>
+          <p>All images, documents and videos used on your website.</p>
+        </div>
+        <div class="head-actions">
+          <label class="btn btn-accent mb-0"><i class="fa-solid fa-cloud-arrow-up me-2"></i>Upload files<input type="file" multiple hidden class="js-upload-input"></label>
+        </div>
+      </div>
+
+      <div class="row g-3 g-lg-4 mb-4">
+        <div class="col-lg-5">
+          <div class="a-card h-100">
+            <div class="card-head mb-2"><div><h5>Storage</h5><small><b class="text-accent mono" id="usedTxt">14.0 MB</b> of 1 GB used</small></div><span class="mono text-muted-c small">35 files</span></div>
+            <div class="storage-bar"><span class="lime-b" style="width:0.60%"></span><span class="rose-b" style="width:0.60%"></span><span class="violet-b" style="width:1.19%"></span></div>
+            <ul class="storage-legend">
+              <li><i class="lime-b"></i>Images<b class="mono">195 KB</b></li>
+              <li><i class="rose-b"></i>Documents<b class="mono">1.6 MB</b></li>
+              <li><i class="violet-b"></i>Videos<b class="mono">12.2 MB</b></li>
+            </ul>
+            <a href="#" class="alt-warn js-filter-noalt"><i class="fa-solid fa-triangle-exclamation me-2"></i>3 images have no alt text — fix for better SEO</a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <label class="dropzone h-100" id="dropzone">
+            <input type="file" multiple class="js-upload-input" hidden>
+            <span class="dz-ico"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+            <b>Drag &amp; drop files here</b>
+            <small>or <u>browse</u> · JPG, PNG, SVG, WebP, PDF, MP4 · max 20 MB each</small>
+            <div class="upload-queue" id="uploadQueue"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="folder-bar">
+          <button type="button" class="folder active" data-folder="all"><i class="fa-solid fa-photo-film"></i>All files<span class="cnt">35</span></button>
+          <button type="button" class="folder" data-folder="Projects"><i class="fa-solid fa-folder"></i>Projects<span class="cnt">17</span></button>
+          <button type="button" class="folder" data-folder="Blog"><i class="fa-solid fa-folder"></i>Blog<span class="cnt">10</span></button>
+          <button type="button" class="folder" data-folder="Products"><i class="fa-solid fa-folder"></i>Products<span class="cnt">4</span></button>
+          <button type="button" class="folder" data-folder="Profile"><i class="fa-solid fa-folder"></i>Profile<span class="cnt">1</span></button>
+          <button type="button" class="folder" data-folder="Documents"><i class="fa-solid fa-folder"></i>Documents<span class="cnt">3</span></button>
+      </div>
+
+      <div class="a-card p-0">
+        <div class="list-toolbar media-toolbar">
+          <div class="search-sm"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="mSearch" placeholder="Search files…" aria-label="Search files"></div>
+          <select class="form-select form-select-sm sel-sm" id="mType" aria-label="File type"><option value="all">All types</option><option value="image">Images</option><option value="doc">Documents</option><option value="video">Videos</option><option value="noalt">Missing alt text</option></select>
+          <select class="form-select form-select-sm sel-sm" id="mSort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Name A–Z</option><option value="size">Largest first</option></select>
+          <div class="view-toggle-a ms-auto" id="mView">
+            <button type="button" class="active" data-view="grid" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button type="button" data-view="list" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+          <div class="bulk-bar w-100" id="mBulk">
+            <span class="mono"><b id="mBulkCount">0</b> selected</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="mSelectAll">Select all</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="mClear">Clear</button>
+            <button type="button" class="btn btn-danger-c btn-sm ms-auto" id="mBulkDelete"><i class="fa-regular fa-trash-can me-1"></i>Delete</button>
+          </div>
+        </div>
+        <div class="media-grid" id="mediaGrid">
+            <div class="m-item" data-media="{&quot;id&quot;: 0, &quot;name&quot;: &quot;clinic-management.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/clinic-management.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/clinic-management.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;11 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Clinic management&quot;, &quot;date&quot;: &quot;2026-10-10&quot;}" data-type="image" data-folder="Projects" data-name="clinic-management.svg" data-size="11300" data-date="2026-10-10">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/clinic-management.svg" alt="Clinic management" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select clinic-management.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>clinic-management.svg</b><small>11 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-10-10</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 1, &quot;name&quot;: &quot;corporate-website.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/corporate-website.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/corporate-website.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;6 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Corporate website&quot;, &quot;date&quot;: &quot;2026-12-03&quot;}" data-type="image" data-folder="Projects" data-name="corporate-website.svg" data-size="6635" data-date="2026-12-03">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/corporate-website.svg" alt="Corporate website" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select corporate-website.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>corporate-website.svg</b><small>6 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-03</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 2, &quot;name&quot;: &quot;courier-api.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/courier-api.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/courier-api.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;10 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-11-10&quot;}" data-type="image" data-folder="Projects" data-name="courier-api.svg" data-size="9865" data-date="2026-11-10">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/courier-api.svg" alt="" loading="lazy"><span class="no-alt" title="Missing alt text"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select courier-api.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>courier-api.svg</b><small>10 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-11-10</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 3, &quot;name&quot;: &quot;customer-ledger.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/customer-ledger.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/customer-ledger.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;11 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Customer ledger&quot;, &quot;date&quot;: &quot;2026-11-11&quot;}" data-type="image" data-folder="Projects" data-name="customer-ledger.svg" data-size="11345" data-date="2026-11-11">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/customer-ledger.svg" alt="Customer ledger" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select customer-ledger.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>customer-ledger.svg</b><small>11 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-11-11</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 4, &quot;name&quot;: &quot;erp-dashboard.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/erp-dashboard.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/erp-dashboard.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;13 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Erp dashboard&quot;, &quot;date&quot;: &quot;2026-12-02&quot;}" data-type="image" data-folder="Projects" data-name="erp-dashboard.svg" data-size="12878" data-date="2026-12-02">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/erp-dashboard.svg" alt="Erp dashboard" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select erp-dashboard.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>erp-dashboard.svg</b><small>13 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-02</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 5, &quot;name&quot;: &quot;fashion-store.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/fashion-store.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/fashion-store.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;7 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Fashion store&quot;, &quot;date&quot;: &quot;2026-12-01&quot;}" data-type="image" data-folder="Projects" data-name="fashion-store.svg" data-size="7323" data-date="2026-12-01">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/fashion-store.svg" alt="Fashion store" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select fashion-store.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>fashion-store.svg</b><small>7 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-01</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 6, &quot;name&quot;: &quot;gallery-checkout.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/gallery-checkout.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/gallery-checkout.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;10 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Gallery checkout&quot;, &quot;date&quot;: &quot;2026-11-05&quot;}" data-type="image" data-folder="Projects" data-name="gallery-checkout.svg" data-size="9979" data-date="2026-11-05">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/gallery-checkout.svg" alt="Gallery checkout" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select gallery-checkout.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>gallery-checkout.svg</b><small>10 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-11-05</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 7, &quot;name&quot;: &quot;gallery-dashboard.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/gallery-dashboard.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/gallery-dashboard.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;11 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Gallery dashboard&quot;, &quot;date&quot;: &quot;2026-12-04&quot;}" data-type="image" data-folder="Projects" data-name="gallery-dashboard.svg" data-size="11486" data-date="2026-12-04">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/gallery-dashboard.svg" alt="Gallery dashboard" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select gallery-dashboard.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>gallery-dashboard.svg</b><small>11 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-04</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 8, &quot;name&quot;: &quot;gallery-orders.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/gallery-orders.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/gallery-orders.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;10 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-10-12&quot;}" data-type="image" data-folder="Projects" data-name="gallery-orders.svg" data-size="10012" data-date="2026-10-12">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/gallery-orders.svg" alt="" loading="lazy"><span class="no-alt" title="Missing alt text"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select gallery-orders.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>gallery-orders.svg</b><small>10 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-10-12</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 9, &quot;name&quot;: &quot;gallery-storefront.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/gallery-storefront.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/gallery-storefront.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;7 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Gallery storefront&quot;, &quot;date&quot;: &quot;2026-11-09&quot;}" data-type="image" data-folder="Projects" data-name="gallery-storefront.svg" data-size="7326" data-date="2026-11-09">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/gallery-storefront.svg" alt="Gallery storefront" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select gallery-storefront.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>gallery-storefront.svg</b><small>7 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-11-09</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 10, &quot;name&quot;: &quot;gallery-vendor.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/gallery-vendor.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/gallery-vendor.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;11 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Gallery vendor&quot;, &quot;date&quot;: &quot;2026-12-08&quot;}" data-type="image" data-folder="Projects" data-name="gallery-vendor.svg" data-size="11247" data-date="2026-12-08">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/gallery-vendor.svg" alt="Gallery vendor" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select gallery-vendor.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>gallery-vendor.svg</b><small>11 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-08</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 11, &quot;name&quot;: &quot;grocery-delivery.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/grocery-delivery.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/grocery-delivery.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;7 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Grocery delivery&quot;, &quot;date&quot;: &quot;2026-11-11&quot;}" data-type="image" data-folder="Projects" data-name="grocery-delivery.svg" data-size="7387" data-date="2026-11-11">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/grocery-delivery.svg" alt="Grocery delivery" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select grocery-delivery.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>grocery-delivery.svg</b><small>7 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-11-11</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 12, &quot;name&quot;: &quot;inventory-pos.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/inventory-pos.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/inventory-pos.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;13 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Inventory pos&quot;, &quot;date&quot;: &quot;2026-10-04&quot;}" data-type="image" data-folder="Projects" data-name="inventory-pos.svg" data-size="13768" data-date="2026-10-04">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/inventory-pos.svg" alt="Inventory pos" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select inventory-pos.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>inventory-pos.svg</b><small>13 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-10-04</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 13, &quot;name&quot;: &quot;laravel-ecommerce-starter.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/laravel-ecommerce-starter.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/laravel-ecommerce-starter.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;10 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Laravel ecommerce starter&quot;, &quot;date&quot;: &quot;2026-12-03&quot;}" data-type="image" data-folder="Projects" data-name="laravel-ecommerce-starter.svg" data-size="9883" data-date="2026-12-03">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/laravel-ecommerce-starter.svg" alt="Laravel ecommerce starter" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select laravel-ecommerce-starter.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>laravel-ecommerce-starter.svg</b><small>10 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-03</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 14, &quot;name&quot;: &quot;lms-portal.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/lms-portal.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/lms-portal.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;10 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Lms portal&quot;, &quot;date&quot;: &quot;2026-12-07&quot;}" data-type="image" data-folder="Projects" data-name="lms-portal.svg" data-size="10001" data-date="2026-12-07">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/lms-portal.svg" alt="Lms portal" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select lms-portal.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>lms-portal.svg</b><small>10 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-07</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 15, &quot;name&quot;: &quot;multi-vendor-marketplace.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/multi-vendor-marketplace.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/multi-vendor-marketplace.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;7 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Multi vendor marketplace&quot;, &quot;date&quot;: &quot;2026-12-01&quot;}" data-type="image" data-folder="Projects" data-name="multi-vendor-marketplace.svg" data-size="7326" data-date="2026-12-01">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/multi-vendor-marketplace.svg" alt="Multi vendor marketplace" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select multi-vendor-marketplace.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>multi-vendor-marketplace.svg</b><small>7 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-01</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 16, &quot;name&quot;: &quot;real-estate-portal.svg&quot;, &quot;url&quot;: &quot;../assets/img/projects/real-estate-portal.svg&quot;, &quot;path&quot;: &quot;/assets/img/projects/real-estate-portal.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Projects&quot;, &quot;size&quot;: &quot;8 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7750&quot;, &quot;alt&quot;: &quot;Real estate portal&quot;, &quot;date&quot;: &quot;2026-12-02&quot;}" data-type="image" data-folder="Projects" data-name="real-estate-portal.svg" data-size="7784" data-date="2026-12-02">
+              <div class="m-thumb">
+                <img src="../assets/img/projects/real-estate-portal.svg" alt="Real estate portal" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select real-estate-portal.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>real-estate-portal.svg</b><small>8 KB · 1200×750</small></div>
+              <span class="m-date mono">2026-12-02</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 17, &quot;name&quot;: &quot;deploy-laravel-ubuntu.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/deploy-laravel-ubuntu.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/deploy-laravel-ubuntu.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Deploy laravel ubuntu&quot;, &quot;date&quot;: &quot;2026-10-10&quot;}" data-type="image" data-folder="Blog" data-name="deploy-laravel-ubuntu.svg" data-size="2465" data-date="2026-10-10">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/deploy-laravel-ubuntu.svg" alt="Deploy laravel ubuntu" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select deploy-laravel-ubuntu.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>deploy-laravel-ubuntu.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-10-10</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 18, &quot;name&quot;: &quot;inventory-never-oversells.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/inventory-never-oversells.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/inventory-never-oversells.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Inventory never oversells&quot;, &quot;date&quot;: &quot;2026-10-05&quot;}" data-type="image" data-folder="Blog" data-name="inventory-never-oversells.svg" data-size="2027" data-date="2026-10-05">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/inventory-never-oversells.svg" alt="Inventory never oversells" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select inventory-never-oversells.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>inventory-never-oversells.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-10-05</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 19, &quot;name&quot;: &quot;jquery-ajax-crud.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/jquery-ajax-crud.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/jquery-ajax-crud.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Jquery ajax crud&quot;, &quot;date&quot;: &quot;2026-10-05&quot;}" data-type="image" data-folder="Blog" data-name="jquery-ajax-crud.svg" data-size="1927" data-date="2026-10-05">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/jquery-ajax-crud.svg" alt="Jquery ajax crud" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select jquery-ajax-crud.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>jquery-ajax-crud.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-10-05</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 20, &quot;name&quot;: &quot;laravel-queues-production.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/laravel-queues-production.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/laravel-queues-production.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Laravel queues production&quot;, &quot;date&quot;: &quot;2026-11-10&quot;}" data-type="image" data-folder="Blog" data-name="laravel-queues-production.svg" data-size="2040" data-date="2026-11-10">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/laravel-queues-production.svg" alt="Laravel queues production" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select laravel-queues-production.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>laravel-queues-production.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-11-10</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 21, &quot;name&quot;: &quot;leading-dev-team.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/leading-dev-team.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/leading-dev-team.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Leading dev team&quot;, &quot;date&quot;: &quot;2026-12-07&quot;}" data-type="image" data-folder="Blog" data-name="leading-dev-team.svg" data-size="2009" data-date="2026-12-07">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/leading-dev-team.svg" alt="Leading dev team" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select leading-dev-team.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>leading-dev-team.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-12-07</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 22, &quot;name&quot;: &quot;mysql-indexing-tips.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/mysql-indexing-tips.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/mysql-indexing-tips.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Mysql indexing tips&quot;, &quot;date&quot;: &quot;2026-12-07&quot;}" data-type="image" data-folder="Blog" data-name="mysql-indexing-tips.svg" data-size="2014" data-date="2026-12-07">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/mysql-indexing-tips.svg" alt="Mysql indexing tips" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select mysql-indexing-tips.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>mysql-indexing-tips.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-12-07</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 23, &quot;name&quot;: &quot;payment-gateway-laravel.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/payment-gateway-laravel.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/payment-gateway-laravel.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Payment gateway laravel&quot;, &quot;date&quot;: &quot;2026-11-12&quot;}" data-type="image" data-folder="Blog" data-name="payment-gateway-laravel.svg" data-size="2033" data-date="2026-11-12">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/payment-gateway-laravel.svg" alt="Payment gateway laravel" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select payment-gateway-laravel.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>payment-gateway-laravel.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-11-12</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 24, &quot;name&quot;: &quot;redis-caching-ecommerce.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/redis-caching-ecommerce.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/redis-caching-ecommerce.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Redis caching ecommerce&quot;, &quot;date&quot;: &quot;2026-12-08&quot;}" data-type="image" data-folder="Blog" data-name="redis-caching-ecommerce.svg" data-size="1846" data-date="2026-12-08">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/redis-caching-ecommerce.svg" alt="Redis caching ecommerce" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select redis-caching-ecommerce.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>redis-caching-ecommerce.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-12-08</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 25, &quot;name&quot;: &quot;role-permission-system.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/role-permission-system.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/role-permission-system.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Role permission system&quot;, &quot;date&quot;: &quot;2026-10-06&quot;}" data-type="image" data-folder="Blog" data-name="role-permission-system.svg" data-size="2044" data-date="2026-10-06">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/role-permission-system.svg" alt="Role permission system" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select role-permission-system.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>role-permission-system.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-10-06</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 26, &quot;name&quot;: &quot;service-repository-layer.svg&quot;, &quot;url&quot;: &quot;../assets/img/blog/service-repository-layer.svg&quot;, &quot;path&quot;: &quot;/assets/img/blog/service-repository-layer.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Blog&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1200\u00d7675&quot;, &quot;alt&quot;: &quot;Service repository layer&quot;, &quot;date&quot;: &quot;2026-10-01&quot;}" data-type="image" data-folder="Blog" data-name="service-repository-layer.svg" data-size="2052" data-date="2026-10-01">
+              <div class="m-thumb">
+                <img src="../assets/img/blog/service-repository-layer.svg" alt="Service repository layer" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select service-repository-layer.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>service-repository-layer.svg</b><small>2 KB · 1200×675</small></div>
+              <span class="m-date mono">2026-10-01</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 27, &quot;name&quot;: &quot;bootstrap-templates.svg&quot;, &quot;url&quot;: &quot;../assets/img/products/bootstrap-templates.svg&quot;, &quot;path&quot;: &quot;/assets/img/products/bootstrap-templates.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Products&quot;, &quot;size&quot;: &quot;2 KB&quot;, &quot;dim&quot;: &quot;1000\u00d7690&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-10-08&quot;}" data-type="image" data-folder="Products" data-name="bootstrap-templates.svg" data-size="2020" data-date="2026-10-08">
+              <div class="m-thumb">
+                <img src="../assets/img/products/bootstrap-templates.svg" alt="" loading="lazy"><span class="no-alt" title="Missing alt text"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select bootstrap-templates.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>bootstrap-templates.svg</b><small>2 KB · 1000×690</small></div>
+              <span class="m-date mono">2026-10-08</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 28, &quot;name&quot;: &quot;ecommerce-script.svg&quot;, &quot;url&quot;: &quot;../assets/img/products/ecommerce-script.svg&quot;, &quot;path&quot;: &quot;/assets/img/products/ecommerce-script.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Products&quot;, &quot;size&quot;: &quot;3 KB&quot;, &quot;dim&quot;: &quot;1000\u00d7690&quot;, &quot;alt&quot;: &quot;Ecommerce script&quot;, &quot;date&quot;: &quot;2026-10-05&quot;}" data-type="image" data-folder="Products" data-name="ecommerce-script.svg" data-size="2663" data-date="2026-10-05">
+              <div class="m-thumb">
+                <img src="../assets/img/products/ecommerce-script.svg" alt="Ecommerce script" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select ecommerce-script.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>ecommerce-script.svg</b><small>3 KB · 1000×690</small></div>
+              <span class="m-date mono">2026-10-05</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 29, &quot;name&quot;: &quot;laravel-admin-starter.svg&quot;, &quot;url&quot;: &quot;../assets/img/products/laravel-admin-starter.svg&quot;, &quot;path&quot;: &quot;/assets/img/products/laravel-admin-starter.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Products&quot;, &quot;size&quot;: &quot;3 KB&quot;, &quot;dim&quot;: &quot;1000\u00d7690&quot;, &quot;alt&quot;: &quot;Laravel admin starter&quot;, &quot;date&quot;: &quot;2026-12-07&quot;}" data-type="image" data-folder="Products" data-name="laravel-admin-starter.svg" data-size="3354" data-date="2026-12-07">
+              <div class="m-thumb">
+                <img src="../assets/img/products/laravel-admin-starter.svg" alt="Laravel admin starter" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select laravel-admin-starter.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>laravel-admin-starter.svg</b><small>3 KB · 1000×690</small></div>
+              <span class="m-date mono">2026-12-07</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 30, &quot;name&quot;: &quot;pos-inventory.svg&quot;, &quot;url&quot;: &quot;../assets/img/products/pos-inventory.svg&quot;, &quot;path&quot;: &quot;/assets/img/products/pos-inventory.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Products&quot;, &quot;size&quot;: &quot;3 KB&quot;, &quot;dim&quot;: &quot;1000\u00d7690&quot;, &quot;alt&quot;: &quot;Pos inventory&quot;, &quot;date&quot;: &quot;2026-12-05&quot;}" data-type="image" data-folder="Products" data-name="pos-inventory.svg" data-size="2596" data-date="2026-12-05">
+              <div class="m-thumb">
+                <img src="../assets/img/products/pos-inventory.svg" alt="Pos inventory" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select pos-inventory.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>pos-inventory.svg</b><small>3 KB · 1000×690</small></div>
+              <span class="m-date mono">2026-12-05</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 31, &quot;name&quot;: &quot;profile.svg&quot;, &quot;url&quot;: &quot;../assets/img/profile.svg&quot;, &quot;path&quot;: &quot;/assets/img/profile.svg&quot;, &quot;type&quot;: &quot;image&quot;, &quot;folder&quot;: &quot;Profile&quot;, &quot;size&quot;: &quot;3 KB&quot;, &quot;dim&quot;: &quot;800\u00d7880&quot;, &quot;alt&quot;: &quot;Profile&quot;, &quot;date&quot;: &quot;2026-11-09&quot;}" data-type="image" data-folder="Profile" data-name="profile.svg" data-size="3059" data-date="2026-11-09">
+              <div class="m-thumb">
+                <img src="../assets/img/profile.svg" alt="Profile" loading="lazy">
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select profile.svg"><span></span></label>
+              </div>
+              <div class="m-info"><b>profile.svg</b><small>3 KB · 800×880</small></div>
+              <span class="m-date mono">2026-11-09</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 32, &quot;name&quot;: &quot;khayrul-islam-cv.pdf&quot;, &quot;url&quot;: &quot;#&quot;, &quot;path&quot;: &quot;/uploads/documents/khayrul-islam-cv.pdf&quot;, &quot;type&quot;: &quot;doc&quot;, &quot;folder&quot;: &quot;Documents&quot;, &quot;size&quot;: &quot;277 KB&quot;, &quot;dim&quot;: &quot;2 pages&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-11-10&quot;}" data-type="doc" data-folder="Documents" data-name="khayrul-islam-cv.pdf" data-size="284000" data-date="2026-11-10">
+              <div class="m-thumb">
+                <span class="file-big rose"><i class="fa-solid fa-file-pdf"></i><em>PDF</em></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select khayrul-islam-cv.pdf"><span></span></label>
+              </div>
+              <div class="m-info"><b>khayrul-islam-cv.pdf</b><small>277 KB · 2 pages</small></div>
+              <span class="m-date mono">2026-11-10</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 33, &quot;name&quot;: &quot;marketplace-case-study.pdf&quot;, &quot;url&quot;: &quot;#&quot;, &quot;path&quot;: &quot;/uploads/documents/marketplace-case-study.pdf&quot;, &quot;type&quot;: &quot;doc&quot;, &quot;folder&quot;: &quot;Documents&quot;, &quot;size&quot;: &quot;1.4 MB&quot;, &quot;dim&quot;: &quot;8 pages&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-11-09&quot;}" data-type="doc" data-folder="Documents" data-name="marketplace-case-study.pdf" data-size="1420000" data-date="2026-11-09">
+              <div class="m-thumb">
+                <span class="file-big rose"><i class="fa-solid fa-file-pdf"></i><em>PDF</em></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select marketplace-case-study.pdf"><span></span></label>
+              </div>
+              <div class="m-info"><b>marketplace-case-study.pdf</b><small>1.4 MB · 8 pages</small></div>
+              <span class="m-date mono">2026-11-09</span>
+            </div>
+            <div class="m-item" data-media="{&quot;id&quot;: 34, &quot;name&quot;: &quot;portfolio-intro.mp4&quot;, &quot;url&quot;: &quot;#&quot;, &quot;path&quot;: &quot;/uploads/videos/portfolio-intro.mp4&quot;, &quot;type&quot;: &quot;video&quot;, &quot;folder&quot;: &quot;Documents&quot;, &quot;size&quot;: &quot;12.2 MB&quot;, &quot;dim&quot;: &quot;1920\u00d71080 \u00b7 0:42&quot;, &quot;alt&quot;: &quot;&quot;, &quot;date&quot;: &quot;2026-12-07&quot;}" data-type="video" data-folder="Documents" data-name="portfolio-intro.mp4" data-size="12800000" data-date="2026-12-07">
+              <div class="m-thumb">
+                <span class="file-big violet"><i class="fa-solid fa-file-video"></i><em>MP4</em></span>
+                <label class="check-c m-check"><input type="checkbox" class="m-sel" aria-label="Select portfolio-intro.mp4"><span></span></label>
+              </div>
+              <div class="m-info"><b>portfolio-intro.mp4</b><small>12.2 MB · 1920×1080 · 0:42</small></div>
+              <span class="m-date mono">2026-12-07</span>
+            </div>
+        </div>
+        <div class="empty-row" id="mEmpty"><i class="fa-regular fa-image"></i>No files found.</div>
+        <div class="list-foot"><span class="mono text-muted-c" id="mShowing">35 files</span><span class="mono text-muted-c">Tip: click a file to see details &amp; copy its URL</span></div>
+      </div>
+
+      <!-- File details -->
+      <div class="offcanvas offcanvas-end media-panel" tabindex="-1" id="mediaPanel" aria-labelledby="mpName">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title text-truncate" id="mpName">File</h5>
+          <button type="button" class="icon-btn" data-bs-dismiss="offcanvas" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="mp-preview" id="mpPreview"></div>
+          <dl class="mp-meta">
+            <div><dt>Type</dt><dd id="mpType"></dd></div>
+            <div><dt>Size</dt><dd id="mpSize" class="mono"></dd></div>
+            <div><dt>Dimensions</dt><dd id="mpDim" class="mono"></dd></div>
+            <div><dt>Uploaded</dt><dd id="mpDate" class="mono"></dd></div>
+            <div><dt>Folder</dt><dd id="mpFolder"></dd></div>
+          </dl>
+          <label class="form-label">File URL</label>
+          <div class="copy-field mb-3"><span class="mono" id="mpPath"></span><button type="button" class="act-btn js-copy" data-copy="#mpPath" title="Copy URL"><i class="fa-regular fa-copy"></i></button></div>
+          <form id="mpForm" novalidate>
+            <div class="mb-3 js-img-only"><label class="form-label">Alt text <small class="text-muted-c fw-normal">describe the image for Google &amp; screen readers</small></label><input class="form-control" name="alt" id="mpAlt" placeholder="e.g. Admin dashboard of the marketplace"></div>
+            <div class="mb-3"><label class="form-label">Move to folder</label><select class="form-select" name="folder" id="mpFolderSel"><option>Projects</option><option>Blog</option><option>Products</option><option>Profile</option><option>Documents</option></select></div>
+            <button type="submit" class="btn btn-accent w-100 mb-2"><i class="fa-solid fa-floppy-disk me-2"></i>Save details</button>
+          </form>
+          <div class="d-flex gap-2">
+            <a href="#" class="btn btn-ghost btn-sm flex-fill" id="mpDownload" download><i class="fa-solid fa-download me-2"></i>Download</a>
+            <button type="button" class="btn btn-danger-c btn-sm flex-fill" id="mpDelete"><i class="fa-regular fa-trash-can me-2"></i>Delete</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="admin-footer">
+      <span>© <span class="js-year"></span> khayrul.dev — Admin Panel</span>
+      <span class="mono">v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- Mobile bottom nav (app-like) -->
+  <nav class="admin-bottom d-lg-none" aria-label="Admin navigation">
+    <a href="dashboard.html" class="ab-item"><i class="fa-solid fa-gauge-high"></i>Home</a>
+    <a href="posts.html" class="ab-item"><i class="fa-solid fa-pen-nib"></i>Posts</a>
+    <div class="ab-center">
+      <button data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <a href="messages.html" class="ab-item"><i class="fa-solid fa-envelope"></i>Inbox<span class="ab-dot">5</span></a>
+    <button class="ab-item" id="bottomMenu"><i class="fa-solid fa-grip"></i>Menu</button>
+  </nav>
+
+  <!-- Quick create modal -->
+  <div class="modal fade" id="quickCreate" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create new</h5>
+          <button class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-6"><a href="post-create.html" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
+            <div class="col-6"><a href="project-create.html" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
+            <div class="col-6"><a href="services.html" class="qc-item"><i class="fa-solid fa-layer-group"></i><b>Service</b><small>New offering</small></a></div>
+            <div class="col-6"><a href="media.html" class="qc-item"><i class="fa-solid fa-cloud-arrow-up"></i><b>Upload Media</b><small>Images &amp; files</small></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

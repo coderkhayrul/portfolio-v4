@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Khayrul Islam Shanto | Web Engineer & Laravel Team Lead</title>
+  <meta name="description" content="Contact Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.">
+  <meta name="theme-color" content="#060b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+
+  <!-- =====================================================
+       HEADER / NAVBAR
+  ====================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">KS</span>
+          <span>khayrul.dev<small>web engineer</small></span>
+        </a>
+
+        <ul class="navbar-nav mx-auto d-none d-lg-flex">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="kbd-hint d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#cmdModal">
+            <i class="fa-solid fa-magnifying-glass"></i> Jump to… <kbd>Ctrl K</kbd>
+          </span>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+          <a class="icon-btn d-none d-sm-inline-grid" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="hire.html" class="btn btn-accent d-none d-lg-inline-block py-2">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          <button class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu (Offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="max-width: 320px;">
+    <div class="offcanvas-header oc-head">
+      <a class="brand" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+      <button class="icon-btn oc-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <a class="menu-link" href="about.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-user"></i> About Me</a>
+      <a class="menu-link" href="services.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group"></i> Services</a>
+      <a class="menu-link" href="index.html#skills" data-bs-dismiss="offcanvas"><i class="fa-solid fa-code"></i> Skills</a>
+      <a class="menu-link" href="about.html#journey" data-bs-dismiss="offcanvas"><i class="fa-solid fa-briefcase"></i> Experience</a>
+      <a class="menu-link" href="projects.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-folder-open"></i> Projects</a>
+      <a class="menu-link" href="index.html#github" data-bs-dismiss="offcanvas"><i class="fa-brands fa-github"></i> Open Source</a>
+      <a class="menu-link" href="index.html#products" data-bs-dismiss="offcanvas"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
+      <a class="menu-link" href="blog.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-pen-nib"></i> Blog</a>
+      <a class="menu-link" href="contact.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="menu-link" href="hire.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-handshake"></i> Hire Me</a>
+      <div class="mt-auto pt-4">
+        <a href="hire.html" class="btn btn-accent w-100" data-bs-dismiss="offcanvas">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        <div class="social justify-content-center mt-3">
+          <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:hello@example.com"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+    <section class="page-hero pb-5">
+      <div class="container">
+        <nav class="crumb reveal" aria-label="breadcrumb">
+          <a href="index.html"><i class="fa-solid fa-house"></i></a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Contact</span>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-7">
+            <div class="prompt-line reveal d1"><span class="text-accent">khayrul@dev</span>:~$ ping khayrul.dev</div>
+            <h1 class="page-title reveal d1">Say <span class="outline">hello</span><span class="text-accent">.</span></h1>
+            <p class="sec-sub reveal d2">Questions, ideas, job offers or just a hello — my inbox is always open. I reply to every message.</p>
+          </div>
+          <div class="col-lg-5 text-lg-end reveal d2">
+            <span class="status-pill" id="liveStatus"><span class="pulse"></span><span class="js-status-text">Checking availability…</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONTACT METHODS
+    ====================================================== -->
+    <section class="pt-0 pb-5">
+      <div class="container">
+        <div class="row g-3 g-lg-4">
+          <div class="col-6 col-lg-3 reveal">
+            <div class="card-c card-lift method">
+              <span class="method-ico lime"><i class="fa-regular fa-envelope"></i></span>
+              <small>Email</small>
+              <b class="text-truncate">hello@example.com</b>
+              <div class="method-act">
+                <a href="mailto:hello@example.com" class="btn btn-ghost btn-sm">Send</a>
+                <button type="button" class="icon-btn sm js-copy-val" data-copy="hello@example.com" aria-label="Copy email"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal d1">
+            <div class="card-c card-lift method">
+              <span class="method-ico green"><i class="fa-brands fa-whatsapp"></i></span>
+              <small>WhatsApp</small>
+              <b class="text-truncate">+880 1X00-000000</b>
+              <div class="method-act">
+                <a href="https://wa.me/8801000000000" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Chat</a>
+                <button type="button" class="icon-btn sm js-copy-val" data-copy="+8801000000000" aria-label="Copy number"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal d2">
+            <div class="card-c card-lift method">
+              <span class="method-ico sky"><i class="fa-solid fa-video"></i></span>
+              <small>Video call</small>
+              <b>Google Meet / Zoom</b>
+              <div class="method-act">
+                <a href="mailto:hello@example.com?subject=Let's%20schedule%20a%20call" class="btn btn-ghost btn-sm">Book a call</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal d3">
+            <div class="card-c card-lift method">
+              <span class="method-ico violet"><i class="fa-solid fa-location-dot"></i></span>
+              <small>Location</small>
+              <b>Dhaka, Bangladesh</b>
+              <div class="method-act"><span class="mono small text-muted-c"><i class="fa-regular fa-clock me-1"></i><span class="js-dhaka-time">--:--</span> GMT+6</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FORM + INFO
+    ====================================================== -->
+    <section class="band" id="message">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <div class="sec-label reveal">Send a message</div>
+            <h2 class="sec-title mb-4 reveal d1">Drop me a line</h2>
+            <div class="card-c contact-card reveal">
+              <form id="contactPageForm" novalidate>
+                <!-- Laravel: @csrf -->
+                <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="ctName">Your name *</label>
+                    <input type="text" class="form-control" id="ctName" name="name" placeholder="John Doe" autocomplete="name" required>
+                    <div class="wz-err">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="ctEmail">Email address *</label>
+                    <input type="email" class="form-control" id="ctEmail" name="email" placeholder="john@company.com" autocomplete="email" required>
+                    <div class="wz-err">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="ctSubject">What is it about?</label>
+                    <select class="form-select" id="ctSubject" name="subject">
+                      <option value="general">General question</option>
+                      <option value="project">New project inquiry</option>
+                      <option value="job">Job / contract opportunity</option>
+                      <option value="collab">Collaboration</option>
+                      <option value="feedback">Feedback on my blog or code</option>
+                      <option value="other">Something else</option>
+                    </select>
+                  </div>
+                  <div class="col-12" id="projectHint" hidden>
+                    <div class="hint-box"><i class="fa-solid fa-lightbulb"></i><span>Planning a project? The <a href="hire.html">Hire Me form</a> helps you share budget and timeline so you get a quote faster.</span></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label d-flex justify-content-between" for="ctMsg"><span>Message *</span><span class="mono small" id="ctCount">0 / 1000</span></label>
+                    <textarea class="form-control" id="ctMsg" name="message" rows="6" maxlength="1000" placeholder="How can I help you?" required></textarea>
+                    <div class="wz-err">Please write a message (at least 10 characters).</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="file-pick"><i class="fa-solid fa-paperclip"></i><span id="ctFileName">Attach a file (optional)</span><input type="file" name="attachment" id="ctFile" hidden></label>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                    <button type="submit" class="btn btn-accent" id="ctSend"><i class="fa-regular fa-paper-plane me-2"></i>Send Message</button>
+                    <small class="text-muted-c mono"><i class="fa-solid fa-lock me-1"></i>Your details are never shared.</small>
+                  </div>
+                </div>
+              </form>
+              <div class="wz-done" id="ctDone" hidden>
+                <span class="done-ico"><i class="fa-solid fa-check"></i></span>
+                <h3>Message sent!</h3>
+                <p>Thanks, <b id="ctDoneName">friend</b>. I'll get back to you within 24 hours.</p>
+                <button type="button" class="btn btn-ghost mt-3" id="ctAgain"><i class="fa-solid fa-rotate-left me-2"></i>Send another message</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hire-side">
+              <div class="card-c side-box reveal">
+                <h6 class="side-title">// working hours</h6>
+                <div class="clock-row">
+                  <div><b class="clock mono js-dhaka-time">--:--</b><small class="d-block text-muted-c">Dhaka time (GMT+6)</small></div>
+                  <span class="badge-live" id="liveBadge">—</span>
+                </div>
+                <ul class="hours" id="hours">
+                  <li data-day="6"><span>Saturday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="0"><span>Sunday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="1"><span>Monday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="2"><span>Tuesday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="3"><span>Wednesday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="4"><span>Thursday</span><b>10:00 – 20:00</b></li>
+                  <li data-day="5" class="off"><span>Friday</span><b>Closed</b></li>
+                </ul>
+                <small class="text-muted-c d-block mt-2"><i class="fa-solid fa-circle-info me-1"></i>Messages outside these hours are answered the next working day.</small>
+              </div>
+
+              <div class="card-c side-box map-card reveal d1">
+                <div class="map-art" aria-hidden="true">
+                  <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+                    <defs><pattern id="mapgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+                    <rect width="400" height="200" fill="url(#mapgrid)"/>
+                    <path d="M-10 140 C 80 110, 140 170, 230 120 S 360 90, 420 110" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="10"/>
+                    <path d="M60 -10 L 120 210 M 0 60 L 400 40 M 260 -10 L 300 210 M 0 170 L 400 190" stroke="currentColor" stroke-opacity=".12" stroke-width="4"/>
+                  </svg>
+                  <span class="map-pin"><i class="fa-solid fa-location-dot"></i></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <div><b class="d-block">Dhaka, Bangladesh</b><small class="text-muted-c">Working remotely with clients worldwide</small></div>
+                  <a href="https://maps.google.com/?q=Dhaka,Bangladesh" target="_blank" rel="noopener" class="icon-btn" aria-label="Open in Google Maps"><i class="fa-solid fa-map-location-dot"></i></a>
+                </div>
+              </div>
+
+              <div class="card-c side-box reveal d2">
+                <h6 class="side-title">// find me online</h6>
+                <div class="social-grid">
+                  <a href="https://github.com/" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+                  <a href="https://linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
+                  <a href="https://facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                  <a href="https://x.com/" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i><span>X</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+    <section>
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="row align-items-center g-4 position-relative" style="z-index:1">
+            <div class="col-lg-8">
+              <h2 class="mb-2">Have a project ready to go?</h2>
+              <p class="mb-0">Share your scope, budget and timeline — get a fixed quote within 24 hours.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="hire.html" class="btn btn-dark"><i class="fa-solid fa-handshake me-2"></i>Hire Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3" href="index.html"><span class="brand-mark">KS</span><span>khayrul.dev<small>web engineer</small></span></a>
+          <p class="text-muted-c mt-3">Web Engineer &amp; Laravel Team Lead building custom software, websites and e-commerce solutions that scale.</p>
+          <div class="social mt-4">
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// navigate</h6>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="hire.html">Hire Me</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h6>// services</h6>
+          <ul>
+            <li><a href="services.html">Web Design</a></li>
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">Custom Apps</a></li>
+            <li><a href="services.html">E-Commerce</a></li>
+            <li><a href="shop.html">Digital Products</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h6>// newsletter</h6>
+          <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
+          <form class="newsletter" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required aria-label="Email">
+            <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© <span id="year"></span> Khayrul Islam Shanto. All rights reserved.</span>
+        <span class="mono small">Built with <i class="fa-solid fa-heart text-accent"></i> Laravel &amp; Bootstrap · Dhaka</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom app nav -->
+  <nav class="bottom-nav d-lg-none" aria-label="Mobile navigation">
+    <a href="index.html" class="bn-item" data-target="home"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="about.html" class="bn-item" data-target="about"><i class="fa-solid fa-user"></i>About</a>
+    <div class="bn-center"><a href="hire.html" aria-label="Hire me"><i class="fa-solid fa-paper-plane"></i></a></div>
+    <a href="projects.html" class="bn-item" data-target="projects"><i class="fa-solid fa-folder-open"></i>Projects</a>
+    <a href="blog.html" class="bn-item" data-target="blog"><i class="fa-solid fa-pen-nib"></i>Blog</a>
+  </nav>
+
+  <button class="icon-btn to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Command palette -->
+  <div class="modal fade" id="cmdModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <input type="text" class="form-control cmd-input" id="cmdInput" placeholder="Type to jump to a section…" autocomplete="off">
+        <div class="cmd-list" id="cmdList">
+          <a class="cmd-item" href="index.html#home"><i class="fa-solid fa-house"></i>Home<small>00</small></a>
+          <a class="cmd-item" href="about.html"><i class="fa-solid fa-user"></i>About Me<small>page</small></a>
+          <a class="cmd-item" href="services.html"><i class="fa-solid fa-layer-group"></i>Services<small>page</small></a>
+          <a class="cmd-item" href="index.html#skills"><i class="fa-solid fa-code"></i>Skills &amp; Toolkit<small>03</small></a>
+          <a class="cmd-item" href="about.html#journey"><i class="fa-solid fa-briefcase"></i>Experience<small>04</small></a>
+          <a class="cmd-item" href="projects.html"><i class="fa-solid fa-folder-open"></i>All Projects<small>page</small></a>
+          <a class="cmd-item" href="index.html#github"><i class="fa-brands fa-github"></i>Open Source<small>06</small></a>
+          <a class="cmd-item" href="index.html#products"><i class="fa-solid fa-bag-shopping"></i>Digital Products<small>07</small></a>
+          <a class="cmd-item" href="blog.html"><i class="fa-solid fa-pen-nib"></i>Blog<small>page</small></a>
+          <a class="cmd-item" href="contact.html"><i class="fa-solid fa-envelope"></i>Contact<small>page</small></a>
+          <a class="cmd-item" href="hire.html"><i class="fa-solid fa-handshake"></i>Hire Me<small>page</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom script -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

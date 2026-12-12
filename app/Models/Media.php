@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Media extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'file_name',
         'file_path',
+        'folder',
+        'disk',
         'mime_type',
         'file_size',
         'alt_text',

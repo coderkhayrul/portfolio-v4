@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Experience — Admin · khayrul.dev</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060b16">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Admin styles -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="side-head">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">KS</span>
+        <span class="label">khayrul.dev<small>admin panel</small></span>
+      </a>
+      <button class="icon-btn d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="side-nav">
+        <div class="nav-group">Main</div>
+        <a href="dashboard.html" class="side-link" title="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="label">Dashboard</span></a>
+        <div class="nav-group">Content</div>
+        <a href="pages.html" class="side-link" title="Pages"><i class="fa-solid fa-file-lines"></i><span class="label">Pages</span></a>
+        <a href="services.html" class="side-link" title="Services"><i class="fa-solid fa-layer-group"></i><span class="label">Services</span></a>
+        <a href="projects.html" class="side-link" title="Projects"><i class="fa-solid fa-folder-open"></i><span class="label">Projects</span></a>
+        <a href="posts.html" class="side-link" title="Blog Posts"><i class="fa-solid fa-pen-nib"></i><span class="label">Blog Posts</span></a>
+        <a href="categories.html" class="side-link" title="Categories &amp; Tags"><i class="fa-solid fa-tags"></i><span class="label">Categories &amp; Tags</span></a>
+        <a href="experience.html" class="side-link active" title="Experience"><i class="fa-solid fa-briefcase"></i><span class="label">Experience</span></a>
+        <a href="skills.html" class="side-link" title="Skills"><i class="fa-solid fa-code"></i><span class="label">Skills</span></a>
+        <a href="repositories.html" class="side-link" title="GitHub Repos"><i class="fa-brands fa-github"></i><span class="label">GitHub Repos</span></a>
+        <a href="products.html" class="side-link" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
+        <div class="nav-group">Engagement</div>
+        <a href="messages.html" class="side-link" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span><span class="nav-badge count">5</span></a>
+        <a href="comments.html" class="side-link" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span><span class="nav-badge count">3</span></a>
+        <a href="subscribers.html" class="side-link" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
+        <div class="nav-group">System</div>
+        <a href="media.html" class="side-link" title="Media Library"><i class="fa-solid fa-photo-film"></i><span class="label">Media Library</span></a>
+        <a href="seo.html" class="side-link" title="SEO"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="label">SEO</span></a>
+        <a href="settings.html" class="side-link" title="Settings"><i class="fa-solid fa-gear"></i><span class="label">Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" class="side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span class="label">View Website</span></a>
+      <a href="login.html" class="side-link danger"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a>
+    </div>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars-staggered"></i></button>
+      <div class="top-title d-lg-none">Experience</div>
+      <div class="top-search d-none d-lg-flex">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search posts, projects, messages…" aria-label="Search">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm d-none d-md-inline-flex"><i class="fa-solid fa-globe me-2"></i>View Site</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+
+        <div class="dropdown">
+          <button class="icon-btn has-dot" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel">
+            <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
+            <a href="messages.html" class="drop-item unread"><span class="di-icon lime"><i class="fa-solid fa-envelope"></i></span><span><b>New message from Tanvir Ahmed</b><small>2 min ago</small></span></a>
+            <a href="comments.html" class="drop-item unread"><span class="di-icon sky"><i class="fa-solid fa-comment"></i></span><span><b>New comment on "Laravel queues…"</b><small>1 hour ago</small></span></a>
+            <a href="subscribers.html" class="drop-item"><span class="di-icon violet"><i class="fa-solid fa-user-plus"></i></span><span><b>3 new newsletter subscribers</b><small>Today</small></span></a>
+            <a href="#" class="drop-item"><span class="di-icon amber"><i class="fa-solid fa-shield-halved"></i></span><span><b>SSL certificate renews in 12 days</b><small>Yesterday</small></span></a>
+            <a href="#" class="drop-foot">View all notifications</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="profile-btn" data-bs-toggle="dropdown" aria-label="Account">
+            <img src="../assets/img/profile.svg" alt="Khayrul Islam Shanto">
+            <span class="d-none d-xl-block text-start"><b>Khayrul Islam</b><small>Administrator</small></span>
+            <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
+            <div class="drop-user"><img src="../assets/img/profile.svg" alt=""><div><b>Khayrul Islam Shanto</b><small>hello@example.com</small></div></div>
+            <a href="profile.html" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
+            <a href="settings.html" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="../index.html" target="_blank" class="drop-link"><i class="fa-solid fa-globe"></i>View Website</a>
+            <a href="login.html" class="drop-link danger"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <div class="page-head">
+        <div>
+          <div class="crumb-s"><a href="dashboard.html"><i class="fa-solid fa-house"></i></a><span>/</span>Experience</div>
+          <h1>Experience</h1>
+          <p>Your work history shown on the home page timeline and the About page.</p>
+        </div>
+        <div class="head-actions">
+          <a href="../about.html#journey" target="_blank" class="btn btn-ghost"><i class="fa-regular fa-eye me-2"></i>Preview</a>
+          <button type="button" class="btn btn-accent js-add-item"><i class="fa-solid fa-plus me-2"></i>Add Experience</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat h-100"><span class="stat-icon lime"><i class="fa-solid fa-briefcase"></i></span><div><b data-count-items>4</b><small>Positions</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat h-100"><span class="stat-icon sky"><i class="fa-solid fa-building"></i></span><div><b >4</b><small>Companies</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat h-100"><span class="stat-icon violet"><i class="fa-solid fa-calendar"></i></span><div><b >5+ yrs</b><small>Total experience</small></div></div></div>
+        <div class="col-6 col-lg-3"><div class="a-card mini-stat h-100"><span class="stat-icon amber"><i class="fa-solid fa-user-tie"></i></span><div><b >Team Lead</b><small>Current role</small></div></div></div>
+      </div>
+
+      <div class="job-timeline" id="jobList">
+            <div class="job current" data-item="{&quot;role&quot;: &quot;Software Developer \u00b7 Team Lead&quot;, &quot;company&quot;: &quot;Arialkha Limited&quot;, &quot;location&quot;: &quot;Dhaka, Bangladesh&quot;, &quot;type&quot;: &quot;Full-time&quot;, &quot;start&quot;: &quot;2024-01&quot;, &quot;end&quot;: &quot;&quot;, &quot;current&quot;: true, &quot;desc&quot;: &quot;Leading the development team, designing system architecture and delivering e-commerce and custom business solutions to production.&quot;, &quot;points&quot;: &quot;Lead the development team \u2014 planning, task distribution and code reviews.\nDesign system architecture for e-commerce and custom business applications.\nOwn deployment and production servers with Ubuntu, Cloudflare and SSL.&quot;, &quot;tags&quot;: &quot;Laravel, Architecture, E-Commerce, Team Lead&quot;}" draggable="false">
+              <span class="job-dot"></span>
+              <div class="a-card job-card">
+                <div class="job-top">
+                  <span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="job-date mono">Jan 2024 — Present <span class="badge-now">CURRENT</span></div>
+                    <h5>Software Developer · Team Lead</h5>
+                    <div class="job-co"><i class="fa-regular fa-building me-1"></i>Arialkha Limited <span>· Dhaka, Bangladesh · Full-time</span></div>
+                  </div>
+                  <div class="text-nowrap"><button type="button" class="act-btn js-edit-item" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button type="button" class="act-btn danger js-del-item" title="Delete"><i class="fa-regular fa-trash-can"></i></button></div>
+                </div>
+                <p class="job-desc">Leading the development team, designing system architecture and delivering e-commerce and custom business solutions to production.</p>
+                <ul class="job-pts"><li>Lead the development team — planning, task distribution and code reviews.</li><li>Design system architecture for e-commerce and custom business applications.</li><li>Own deployment and production servers with Ubuntu, Cloudflare and SSL.</li></ul>
+                <div class="d-flex flex-wrap gap-2"><span class="chip-s">Laravel</span><span class="chip-s">Architecture</span><span class="chip-s">E-Commerce</span><span class="chip-s">Team Lead</span></div>
+              </div>
+            </div>
+            <div class="job" data-item="{&quot;role&quot;: &quot;Web Engineer&quot;, &quot;company&quot;: &quot;Binary Fusion&quot;, &quot;location&quot;: &quot;Dhaka, Bangladesh&quot;, &quot;type&quot;: &quot;Full-time&quot;, &quot;start&quot;: &quot;2023-01&quot;, &quot;end&quot;: &quot;2023-12&quot;, &quot;current&quot;: false, &quot;desc&quot;: &quot;Engineered scalable web applications, REST APIs and admin systems with a focus on performance and clean code.&quot;, &quot;points&quot;: &quot;Engineered scalable web applications and REST APIs.\nImproved performance with query optimisation and caching.&quot;, &quot;tags&quot;: &quot;Laravel, REST API, MySQL&quot;}" draggable="false">
+              <span class="job-dot"></span>
+              <div class="a-card job-card">
+                <div class="job-top">
+                  <span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="job-date mono">Jan 2023 — Dec 2023</div>
+                    <h5>Web Engineer</h5>
+                    <div class="job-co"><i class="fa-regular fa-building me-1"></i>Binary Fusion <span>· Dhaka, Bangladesh · Full-time</span></div>
+                  </div>
+                  <div class="text-nowrap"><button type="button" class="act-btn js-edit-item" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button type="button" class="act-btn danger js-del-item" title="Delete"><i class="fa-regular fa-trash-can"></i></button></div>
+                </div>
+                <p class="job-desc">Engineered scalable web applications, REST APIs and admin systems with a focus on performance and clean code.</p>
+                <ul class="job-pts"><li>Engineered scalable web applications and REST APIs.</li><li>Improved performance with query optimisation and caching.</li></ul>
+                <div class="d-flex flex-wrap gap-2"><span class="chip-s">Laravel</span><span class="chip-s">REST API</span><span class="chip-s">MySQL</span></div>
+              </div>
+            </div>
+            <div class="job" data-item="{&quot;role&quot;: &quot;Web Application Developer&quot;, &quot;company&quot;: &quot;DigitalHub Solution LTD.&quot;, &quot;location&quot;: &quot;Dhaka, Bangladesh&quot;, &quot;type&quot;: &quot;Full-time&quot;, &quot;start&quot;: &quot;2021-03&quot;, &quot;end&quot;: &quot;2022-12&quot;, &quot;current&quot;: false, &quot;desc&quot;: &quot;Built custom web applications and dashboards for clients, from requirement analysis to deployment.&quot;, &quot;points&quot;: &quot;Built custom web applications and admin dashboards for clients.\nHandled the full cycle \u2014 requirements, development and deployment.&quot;, &quot;tags&quot;: &quot;PHP, Vue.js, Ajax&quot;}" draggable="false">
+              <span class="job-dot"></span>
+              <div class="a-card job-card">
+                <div class="job-top">
+                  <span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="job-date mono">Mar 2021 — Dec 2022</div>
+                    <h5>Web Application Developer</h5>
+                    <div class="job-co"><i class="fa-regular fa-building me-1"></i>DigitalHub Solution LTD. <span>· Dhaka, Bangladesh · Full-time</span></div>
+                  </div>
+                  <div class="text-nowrap"><button type="button" class="act-btn js-edit-item" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button type="button" class="act-btn danger js-del-item" title="Delete"><i class="fa-regular fa-trash-can"></i></button></div>
+                </div>
+                <p class="job-desc">Built custom web applications and dashboards for clients, from requirement analysis to deployment.</p>
+                <ul class="job-pts"><li>Built custom web applications and admin dashboards for clients.</li><li>Handled the full cycle — requirements, development and deployment.</li></ul>
+                <div class="d-flex flex-wrap gap-2"><span class="chip-s">PHP</span><span class="chip-s">Vue.js</span><span class="chip-s">Ajax</span></div>
+              </div>
+            </div>
+            <div class="job" data-item="{&quot;role&quot;: &quot;Junior Web Developer&quot;, &quot;company&quot;: &quot;Zakir Soft&quot;, &quot;location&quot;: &quot;Dhaka, Bangladesh&quot;, &quot;type&quot;: &quot;Full-time&quot;, &quot;start&quot;: &quot;2020-01&quot;, &quot;end&quot;: &quot;2021-02&quot;, &quot;current&quot;: false, &quot;desc&quot;: &quot;Started my professional journey building responsive websites and learning Laravel in real-world projects.&quot;, &quot;points&quot;: &quot;Started my professional journey building responsive websites.\nLearned Laravel through real-world client projects.&quot;, &quot;tags&quot;: &quot;HTML/CSS, Bootstrap, jQuery&quot;}" draggable="false">
+              <span class="job-dot"></span>
+              <div class="a-card job-card">
+                <div class="job-top">
+                  <span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span>
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="job-date mono">Jan 2020 — Feb 2021</div>
+                    <h5>Junior Web Developer</h5>
+                    <div class="job-co"><i class="fa-regular fa-building me-1"></i>Zakir Soft <span>· Dhaka, Bangladesh · Full-time</span></div>
+                  </div>
+                  <div class="text-nowrap"><button type="button" class="act-btn js-edit-item" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button type="button" class="act-btn danger js-del-item" title="Delete"><i class="fa-regular fa-trash-can"></i></button></div>
+                </div>
+                <p class="job-desc">Started my professional journey building responsive websites and learning Laravel in real-world projects.</p>
+                <ul class="job-pts"><li>Started my professional journey building responsive websites.</li><li>Learned Laravel through real-world client projects.</li></ul>
+                <div class="d-flex flex-wrap gap-2"><span class="chip-s">HTML/CSS</span><span class="chip-s">Bootstrap</span><span class="chip-s">jQuery</span></div>
+              </div>
+            </div>
+      </div>
+      <p class="mono small text-muted-c mt-3"><i class="fa-solid fa-grip-vertical me-2"></i>Drag cards to change the order (newest first is recommended).</p>
+
+      <div class="modal fade" id="itemModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <form class="modal-content" novalidate>
+            <div class="modal-header"><h5 class="modal-title"><span class="js-modal-title">Edit experience</span></h5><button type="button" class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Job title <span class="req">*</span></label><input class="form-control" name="role" required></div>
+                <div class="col-md-6"><label class="form-label">Company <span class="req">*</span></label><input class="form-control" name="company" required></div>
+                <div class="col-md-6"><label class="form-label">Location</label><input class="form-control" name="location" placeholder="Dhaka, Bangladesh"></div>
+                <div class="col-md-6"><label class="form-label">Employment type</label><select class="form-select" name="type"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Freelance</option><option>Internship</option></select></div>
+                <div class="col-6"><label class="form-label">Start date <span class="req">*</span></label><input type="month" class="form-control" name="start" required></div>
+                <div class="col-6"><label class="form-label">End date</label><input type="month" class="form-control" name="end"></div>
+                <div class="col-12"><label class="switch-row py-2"><span><b>I currently work here</b></span><span class="form-switch-c"><input type="checkbox" name="current"><span></span></span></label></div>
+                <div class="col-12"><label class="form-label">Short description</label><textarea class="form-control" name="desc" rows="2"></textarea></div>
+                <div class="col-12"><label class="form-label">Key achievements <small class="text-muted-c fw-normal">one per line</small></label><textarea class="form-control" name="points" rows="4"></textarea></div>
+                <div class="col-12"><label class="form-label">Skills used <small class="text-muted-c fw-normal">comma separated</small></label><input class="form-control" name="tags" placeholder="Laravel, MySQL, Vue.js"></div>
+              </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent btn-sm"><i class="fa-solid fa-floppy-disk me-2"></i>Save experience</button></div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="admin-footer">
+      <span>© <span class="js-year"></span> khayrul.dev — Admin Panel</span>
+      <span class="mono">v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- Mobile bottom nav (app-like) -->
+  <nav class="admin-bottom d-lg-none" aria-label="Admin navigation">
+    <a href="dashboard.html" class="ab-item"><i class="fa-solid fa-gauge-high"></i>Home</a>
+    <a href="posts.html" class="ab-item"><i class="fa-solid fa-pen-nib"></i>Posts</a>
+    <div class="ab-center">
+      <button data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <a href="messages.html" class="ab-item"><i class="fa-solid fa-envelope"></i>Inbox<span class="ab-dot">5</span></a>
+    <button class="ab-item" id="bottomMenu"><i class="fa-solid fa-grip"></i>Menu</button>
+  </nav>
+
+  <!-- Quick create modal -->
+  <div class="modal fade" id="quickCreate" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create new</h5>
+          <button class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-6"><a href="post-create.html" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
+            <div class="col-6"><a href="project-create.html" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
+            <div class="col-6"><a href="services.html" class="qc-item"><i class="fa-solid fa-layer-group"></i><b>Service</b><small>New offering</small></a></div>
+            <div class="col-6"><a href="media.html" class="qc-item"><i class="fa-solid fa-cloud-arrow-up"></i><b>Upload Media</b><small>Images &amp; files</small></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

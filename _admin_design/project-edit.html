@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Edit Project — Admin · khayrul.dev</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060b16">
+
+  <!-- Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Admin styles -->
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="side-head">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">KS</span>
+        <span class="label">khayrul.dev<small>admin panel</small></span>
+      </a>
+      <button class="icon-btn d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="side-nav">
+        <div class="nav-group">Main</div>
+        <a href="dashboard.html" class="side-link" title="Dashboard"><i class="fa-solid fa-gauge-high"></i><span class="label">Dashboard</span></a>
+        <div class="nav-group">Content</div>
+        <a href="pages.html" class="side-link" title="Pages"><i class="fa-solid fa-file-lines"></i><span class="label">Pages</span></a>
+        <a href="services.html" class="side-link" title="Services"><i class="fa-solid fa-layer-group"></i><span class="label">Services</span></a>
+        <a href="projects.html" class="side-link active" title="Projects"><i class="fa-solid fa-folder-open"></i><span class="label">Projects</span></a>
+        <a href="posts.html" class="side-link" title="Blog Posts"><i class="fa-solid fa-pen-nib"></i><span class="label">Blog Posts</span></a>
+        <a href="categories.html" class="side-link" title="Categories &amp; Tags"><i class="fa-solid fa-tags"></i><span class="label">Categories &amp; Tags</span></a>
+        <a href="experience.html" class="side-link" title="Experience"><i class="fa-solid fa-briefcase"></i><span class="label">Experience</span></a>
+        <a href="skills.html" class="side-link" title="Skills"><i class="fa-solid fa-code"></i><span class="label">Skills</span></a>
+        <a href="repositories.html" class="side-link" title="GitHub Repos"><i class="fa-brands fa-github"></i><span class="label">GitHub Repos</span></a>
+        <a href="products.html" class="side-link" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
+        <div class="nav-group">Engagement</div>
+        <a href="messages.html" class="side-link" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span><span class="nav-badge count">5</span></a>
+        <a href="comments.html" class="side-link" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span><span class="nav-badge count">3</span></a>
+        <a href="subscribers.html" class="side-link" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
+        <div class="nav-group">System</div>
+        <a href="media.html" class="side-link" title="Media Library"><i class="fa-solid fa-photo-film"></i><span class="label">Media Library</span></a>
+        <a href="seo.html" class="side-link" title="SEO"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="label">SEO</span></a>
+        <a href="settings.html" class="side-link" title="Settings"><i class="fa-solid fa-gear"></i><span class="label">Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" class="side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span class="label">View Website</span></a>
+      <a href="login.html" class="side-link danger"><i class="fa-solid fa-right-from-bracket"></i><span class="label">Logout</span></a>
+    </div>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars-staggered"></i></button>
+      <div class="top-title d-lg-none">Edit Project</div>
+      <div class="top-search d-none d-lg-flex">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search posts, projects, messages…" aria-label="Search">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <a href="../index.html" target="_blank" class="btn btn-ghost btn-sm d-none d-md-inline-flex"><i class="fa-solid fa-globe me-2"></i>View Site</a>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+
+        <div class="dropdown">
+          <button class="icon-btn has-dot" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel">
+            <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
+            <a href="messages.html" class="drop-item unread"><span class="di-icon lime"><i class="fa-solid fa-envelope"></i></span><span><b>New message from Tanvir Ahmed</b><small>2 min ago</small></span></a>
+            <a href="comments.html" class="drop-item unread"><span class="di-icon sky"><i class="fa-solid fa-comment"></i></span><span><b>New comment on "Laravel queues…"</b><small>1 hour ago</small></span></a>
+            <a href="subscribers.html" class="drop-item"><span class="di-icon violet"><i class="fa-solid fa-user-plus"></i></span><span><b>3 new newsletter subscribers</b><small>Today</small></span></a>
+            <a href="#" class="drop-item"><span class="di-icon amber"><i class="fa-solid fa-shield-halved"></i></span><span><b>SSL certificate renews in 12 days</b><small>Yesterday</small></span></a>
+            <a href="#" class="drop-foot">View all notifications</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="profile-btn" data-bs-toggle="dropdown" aria-label="Account">
+            <img src="../assets/img/profile.svg" alt="Khayrul Islam Shanto">
+            <span class="d-none d-xl-block text-start"><b>Khayrul Islam</b><small>Administrator</small></span>
+            <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
+            <div class="drop-user"><img src="../assets/img/profile.svg" alt=""><div><b>Khayrul Islam Shanto</b><small>hello@example.com</small></div></div>
+            <a href="profile.html" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
+            <a href="settings.html" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="../index.html" target="_blank" class="drop-link"><i class="fa-solid fa-globe"></i>View Website</a>
+            <a href="login.html" class="drop-link danger"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <div class="page-head">
+        <div>
+          <div class="crumb-s"><a href="dashboard.html"><i class="fa-solid fa-house"></i></a><span>/</span><a href="projects.html">Projects</a><span>/</span>Edit</div>
+          <h1>Edit project</h1>
+          <p>Last updated Dec 10, 2026 · featured case study</p>
+        </div>
+        <div class="head-actions">
+          <a href="projects.html" class="btn btn-ghost"><i class="fa-solid fa-arrow-left me-2"></i>Back</a>
+          <a href="../project-details.html" target="_blank" class="btn btn-ghost"><i class="fa-regular fa-eye me-2"></i>Preview</a>
+          <button type="submit" form="contentForm" class="btn btn-accent"><i class="fa-solid fa-floppy-disk me-2"></i>Update</button>
+        </div>
+      </div>
+
+      <form id="contentForm" class="svc-form" data-mode="edit" data-kind="project" data-back="projects.html" novalidate>
+        <!-- Laravel: @csrf @method('PUT') -->
+        <div class="row g-4">
+          <div class="col-xl-8">
+            <div class="a-card st-card">
+              <input class="title-input" name="title" id="cTitle" value="Multi-Vendor Marketplace" placeholder="Project name…" required>
+              <div class="field-err">Please add a project name.</div>
+              <div class="permalink mono"><i class="fa-solid fa-link me-2"></i>khayrul.dev/projects/<input name="slug" id="cSlug" value="multi-vendor-marketplace" placeholder="project-slug" aria-label="Slug"></div>
+              <label class="form-label mt-3">Short description <span class="char-count" data-for="cShort" data-max="200"></span></label>
+              <textarea class="form-control" name="short" id="cShort" rows="2" maxlength="240" placeholder="One or two sentences shown on project cards…">A complete marketplace platform where multiple sellers run their own stores — products, orders, payouts — while a central admin controls commissions, payments and delivery.</textarea>
+            </div>
+
+            <div class="a-card st-card">
+              <div class="st-card-head"><h5>Project facts</h5><small>Shown in the info strip at the top of the case study.</small></div>
+              <div class="row g-3">
+                <div class="col-md-4"><label class="form-label">Client</label><input class="form-control" name="client" value="Retail Company" placeholder="Company name"></div>
+                <div class="col-md-4"><label class="form-label">My role</label><input class="form-control" name="role" value="Architect &amp; Lead Dev" placeholder="Lead developer"></div>
+                <div class="col-md-4"><label class="form-label">Year</label><input type="number" class="form-control" name="year" value="2025" min="2010" max="2035"></div>
+                <div class="col-md-4"><label class="form-label">Timeline</label><input class="form-control" name="duration" value="4 Months" placeholder="3 Months"></div>
+                <div class="col-md-4"><label class="form-label">Team size</label><input class="form-control" name="team" value="4 People" placeholder="4 People"></div>
+                <div class="col-md-4"><label class="form-label">Category</label><select class="form-select" name="category"><option selected>E-Commerce</option><option>Custom App</option><option>Website</option><option>Open Source</option></select></div>
+                <div class="col-md-6"><label class="form-label">Live URL</label><div class="input-group-c"><span><i class="fa-solid fa-globe"></i></span><input class="form-control" name="live_url" value="https://marketplace-demo.com" placeholder="https://"></div></div>
+                <div class="col-md-6"><label class="form-label">Source code</label><div class="input-group-c"><span><i class="fa-brands fa-github"></i></span><input class="form-control" name="source_url" value="" placeholder="https://github.com/…"></div></div>
+              </div>
+            </div>
+
+            <div class="a-card st-card">
+              <div class="st-card-head"><h5>Case study</h5><small>Each part becomes a section on the project page. Markdown supported.</small></div>
+              <div class="cs-steps">
+                <div class="cs-step"><span class="cs-num">01</span><div><label class="form-label">Overview</label><textarea class="form-control" name="overview" rows="4" placeholder="What is the project and what was your role?">The client was selling through a single online store and wanted to grow into a marketplace by inviting other sellers.
+
+I was responsible for the **software architecture**, database design, leading a small development team and deploying the platform to production.</textarea></div></div>
+                <div class="cs-step"><span class="cs-num">02</span><div><label class="form-label">The problem</label><textarea class="form-control" name="problem" rows="3" placeholder="What needed to be solved?">The existing store could not support multiple sellers. Orders, stock and payouts were managed manually in spreadsheets.</textarea></div></div>
+                <div class="cs-step"><span class="cs-num">03</span><div><label class="form-label">Constraints</label>
+              <div class="rep-list" id="conList">
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="constraints[]" value="Launch in 4 months, before the festive season" placeholder="e.g. Tight 4-month deadline"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="constraints[]" value="Migrate existing data without downtime" placeholder="e.g. Tight 4-month deadline"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="constraints[]" value="Most customers shop from low-end mobile devices" placeholder="e.g. Tight 4-month deadline"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="constraints[]" value="Run on an affordable VPS" placeholder="e.g. Tight 4-month deadline"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-3 js-rep-add" data-for="conList"><i class="fa-solid fa-plus me-2"></i>Add item</button></div></div>
+                <div class="cs-step"><span class="cs-num">04</span><div><label class="form-label">My approach</label>
+              <div class="rep-list" id="appList">
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="approach[]" value="Modular architecture with a service &amp; repository layer" placeholder="e.g. Modular service architecture"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="approach[]" value="Database transactions and row locking for stock" placeholder="e.g. Modular service architecture"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="approach[]" value="Automated commission and payout jobs" placeholder="e.g. Modular service architecture"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="approach[]" value="Redis caching, queues and Cloudflare CDN" placeholder="e.g. Modular service architecture"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-3 js-rep-add" data-for="appList"><i class="fa-solid fa-plus me-2"></i>Add item</button></div></div>
+                <div class="cs-step"><span class="cs-num">05</span><div><label class="form-label">Key features</label>
+              <div class="rep-list" id="featList">
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Vendor stores &amp; dashboards" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Commission engine" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Payment gateway" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Courier integration" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Inventory control" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="rep-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control" name="features[]" value="Roles &amp; permissions" placeholder="e.g. Vendor dashboards"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-3 js-rep-add" data-for="featList"><i class="fa-solid fa-plus me-2"></i>Add item</button></div></div>
+                <div class="cs-step"><span class="cs-num">06</span><div><label class="form-label">Results <small class="text-muted-c fw-normal">number + label, e.g. "3x" · "Faster pages"</small></label>
+              <div class="rep-list" id="resList">
+                <div class="res-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control mono res-val" name="result_value[]" value="120+" placeholder="120+"><input class="form-control" name="result_label[]" value="Active vendors" placeholder="Active vendors"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="res-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control mono res-val" name="result_value[]" value="10k+" placeholder="120+"><input class="form-control" name="result_label[]" value="Products" placeholder="Active vendors"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="res-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control mono res-val" name="result_value[]" value="3x" placeholder="120+"><input class="form-control" name="result_label[]" value="Faster pages" placeholder="Active vendors"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="res-item" draggable="false"><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><input class="form-control mono res-val" name="result_value[]" value="0" placeholder="120+"><input class="form-control" name="result_label[]" value="Oversold orders" placeholder="Active vendors"><button type="button" class="act-btn danger js-rep-del" title="Remove"><i class="fa-solid fa-xmark"></i></button></div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-3 js-rep-add" data-for="resList"><i class="fa-solid fa-plus me-2"></i>Add result</button></div></div>
+                <div class="cs-step"><span class="cs-num">07</span><div><label class="form-label">What I learned</label><textarea class="form-control" name="learnings" rows="2" placeholder="One key lesson from this project…">Designing the data model for money and stock first — before writing any UI — saved weeks of rework later.</textarea></div></div>
+              </div>
+            </div>
+
+            <div class="a-card st-card">
+              <div class="st-card-head d-flex justify-content-between align-items-start gap-2"><div><h5>Gallery</h5><small>Screenshots for the project page. The first image is the cover — drag to reorder.</small></div><span class="mono small text-muted-c"><span id="galCount">5</span> images</span></div>
+              <div class="gal-grid" id="galGrid"><div class="gal-item" draggable="false"><img src="../assets/img/projects/gallery-dashboard.svg" alt=""><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><button type="button" class="gal-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button><span class="gal-cover">COVER</span><input type="hidden" name="gallery[]" value="gallery-dashboard"></div><div class="gal-item" draggable="false"><img src="../assets/img/projects/gallery-vendor.svg" alt=""><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><button type="button" class="gal-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button><input type="hidden" name="gallery[]" value="gallery-vendor"></div><div class="gal-item" draggable="false"><img src="../assets/img/projects/gallery-storefront.svg" alt=""><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><button type="button" class="gal-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button><input type="hidden" name="gallery[]" value="gallery-storefront"></div><div class="gal-item" draggable="false"><img src="../assets/img/projects/gallery-checkout.svg" alt=""><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><button type="button" class="gal-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button><input type="hidden" name="gallery[]" value="gallery-checkout"></div><div class="gal-item" draggable="false"><img src="../assets/img/projects/gallery-orders.svg" alt=""><span class="drag-h"><i class="fa-solid fa-grip-vertical"></i></span><button type="button" class="gal-del" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button><input type="hidden" name="gallery[]" value="gallery-orders"></div><label class="gal-add"><i class="fa-solid fa-plus"></i><span>Upload</span><input type="file" accept="image/*" multiple hidden id="galUpload"></label></div>
+              <small class="text-muted-c d-block mt-3 mb-2">Add from your media:</small>
+              <div class="pick-grid js-gal-pick"><button type="button" class="pick-img" data-src="../assets/img/projects/gallery-dashboard.svg" data-name="gallery-dashboard"><img src="../assets/img/projects/gallery-dashboard.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/gallery-vendor.svg" data-name="gallery-vendor"><img src="../assets/img/projects/gallery-vendor.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/gallery-storefront.svg" data-name="gallery-storefront"><img src="../assets/img/projects/gallery-storefront.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/gallery-checkout.svg" data-name="gallery-checkout"><img src="../assets/img/projects/gallery-checkout.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/gallery-orders.svg" data-name="gallery-orders"><img src="../assets/img/projects/gallery-orders.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/multi-vendor-marketplace.svg" data-name="multi-vendor-marketplace"><img src="../assets/img/projects/multi-vendor-marketplace.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/fashion-store.svg" data-name="fashion-store"><img src="../assets/img/projects/fashion-store.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/inventory-pos.svg" data-name="inventory-pos"><img src="../assets/img/projects/inventory-pos.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/customer-ledger.svg" data-name="customer-ledger"><img src="../assets/img/projects/customer-ledger.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/erp-dashboard.svg" data-name="erp-dashboard"><img src="../assets/img/projects/erp-dashboard.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/lms-portal.svg" data-name="lms-portal"><img src="../assets/img/projects/lms-portal.svg" alt="" loading="lazy"></button><button type="button" class="pick-img" data-src="../assets/img/projects/corporate-website.svg" data-name="corporate-website"><img src="../assets/img/projects/corporate-website.svg" alt="" loading="lazy"></button></div>
+            </div>
+
+            <div class="a-card st-card">
+              <div class="st-card-head"><h5>SEO</h5><small>How this appears in Google.</small></div>
+              <div class="mb-3"><label class="form-label">Meta title <span class="char-count" data-for="metaT" data-max="60"></span></label><input class="form-control js-seo-t" name="meta_title" id="metaT" maxlength="70" value="Multi-Vendor Marketplace — Case Study" placeholder="Defaults to the title"></div>
+              <div class="mb-3"><label class="form-label">Meta description <span class="char-count" data-for="metaD" data-max="160"></span></label><textarea class="form-control js-seo-d" name="meta_description" id="metaD" rows="2" maxlength="180" placeholder="Defaults to the excerpt">A complete marketplace platform built with Laravel: vendor stores, commissions, payouts and courier integration.</textarea></div>
+              <div class="serp"><small class="js-serp-url">khayrul.dev › projects › multi-vendor-marketplace</small><b class="js-serp-t">Multi-Vendor Marketplace — Case Study</b><p class="js-serp-d">A complete marketplace platform built with Laravel: vendor stores, commissions, payouts and courier integration.</p></div>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="side-sticky">
+              <div class="a-card st-card">
+                <div class="st-card-head"><h5>Publish</h5><small>Visibility on your website.</small></div>
+                <label class="form-label">Status</label>
+                <select class="form-select mb-3" name="status" id="cStatus"><option value="draft">Draft</option><option value="published" selected>Published</option></select>
+                <label class="switch-row mb-2"><span><b>Featured case study</b><small>Big card at the top of Projects</small></span><span class="form-switch-c"><input type="checkbox" name="featured" checked><span></span></span></label>
+                <label class="switch-row mb-3"><span><b>Show on home page</b><small>In "Selected work"</small></span><span class="form-switch-c"><input type="checkbox" name="show_home" checked><span></span></span></label>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-ghost btn-sm flex-fill js-save-draft">Save draft</button>
+                  <button type="submit" class="btn btn-accent btn-sm flex-fill"><i class="fa-solid fa-floppy-disk me-2"></i>Update</button>
+                </div>
+              </div>
+              <div class="a-card st-card">
+                <div class="st-card-head"><h5>Tech stack</h5><small>Type and press Enter.</small></div>
+                <div class="tag-input" data-name="tech"><span class="tag-chip">Laravel<input type="hidden" name="tech[]" value="Laravel"><button type="button" aria-label="Remove">×</button></span><span class="tag-chip">Vue.js<input type="hidden" name="tech[]" value="Vue.js"><button type="button" aria-label="Remove">×</button></span><span class="tag-chip">MySQL<input type="hidden" name="tech[]" value="MySQL"><button type="button" aria-label="Remove">×</button></span><span class="tag-chip">Redis<input type="hidden" name="tech[]" value="Redis"><button type="button" aria-label="Remove">×</button></span><span class="tag-chip">Bootstrap<input type="hidden" name="tech[]" value="Bootstrap"><button type="button" aria-label="Remove">×</button></span><span class="tag-chip">Cloudflare<input type="hidden" name="tech[]" value="Cloudflare"><button type="button" aria-label="Remove">×</button></span><input type="text" placeholder="e.g. Laravel" aria-label="e.g. Laravel"></div>
+              </div>
+            <div class="a-card st-card" style="border-color:rgba(244,63,94,.35)">
+              <div class="st-card-head"><h5>Delete project</h5><small>Move this project to trash.</small></div>
+              <button type="button" class="btn btn-danger-c btn-sm w-100 js-delete-content" data-back="projects.html"><i class="fa-regular fa-trash-can me-2"></i>Move to trash</button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="m-save d-xl-none">
+        <button type="button" class="btn btn-ghost js-save-draft">Draft</button>
+        <button type="submit" form="contentForm" class="btn btn-accent flex-grow-1"><i class="fa-solid fa-floppy-disk me-2"></i>Update project</button>
+      </div>
+
+    </main>
+
+    <footer class="admin-footer">
+      <span>© <span class="js-year"></span> khayrul.dev — Admin Panel</span>
+      <span class="mono">v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- Mobile bottom nav (app-like) -->
+  <nav class="admin-bottom d-lg-none" aria-label="Admin navigation">
+    <a href="dashboard.html" class="ab-item"><i class="fa-solid fa-gauge-high"></i>Home</a>
+    <a href="posts.html" class="ab-item"><i class="fa-solid fa-pen-nib"></i>Posts</a>
+    <div class="ab-center">
+      <button data-bs-toggle="modal" data-bs-target="#quickCreate" aria-label="Create new"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    <a href="messages.html" class="ab-item"><i class="fa-solid fa-envelope"></i>Inbox<span class="ab-dot">5</span></a>
+    <button class="ab-item" id="bottomMenu"><i class="fa-solid fa-grip"></i>Menu</button>
+  </nav>
+
+  <!-- Quick create modal -->
+  <div class="modal fade" id="quickCreate" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create new</h5>
+          <button class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-6"><a href="post-create.html" class="qc-item"><i class="fa-solid fa-pen-nib"></i><b>Blog Post</b><small>Write an article</small></a></div>
+            <div class="col-6"><a href="project-create.html" class="qc-item"><i class="fa-solid fa-folder-plus"></i><b>Project</b><small>Add to portfolio</small></a></div>
+            <div class="col-6"><a href="services.html" class="qc-item"><i class="fa-solid fa-layer-group"></i><b>Service</b><small>New offering</small></a></div>
+            <div class="col-6"><a href="media.html" class="qc-item"><i class="fa-solid fa-cloud-arrow-up"></i><b>Upload Media</b><small>Images &amp; files</small></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-c" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg"></span></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

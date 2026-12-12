@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class GithubRepo extends Model
 {
-    /** @var array<int, string> */
+    /** @var list<string> */
     protected $fillable = [
         'name',
         'description',
@@ -18,7 +18,9 @@ class GithubRepo extends Model
         'forks',
         'repo_url',
         'is_featured',
+        'is_visible',
         'sort_order',
+        'repo_updated_at',
     ];
 
     /**
@@ -30,7 +32,9 @@ class GithubRepo extends Model
             'stars' => 'integer',
             'forks' => 'integer',
             'is_featured' => 'boolean',
+            'is_visible' => 'boolean',
             'sort_order' => 'integer',
+            'repo_updated_at' => 'datetime',
         ];
     }
 }
