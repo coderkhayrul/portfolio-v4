@@ -1,5 +1,9 @@
 @php
   $groupedSkills = $skills->groupBy('group');
+  $topMeters = $skills
+    ->sortByDesc(fn ($s) => ($s->is_primary ? 1000 : 0) + (int) $s->proficiency)
+    ->take(5)
+    ->values();
 @endphp
     <!-- =====================================================
          03 TOOLKIT / SKILLS
@@ -9,15 +13,19 @@
         <div class="row g-5">
           <div class="col-lg-5">
             <div class="sec-label reveal">03 &mdash; Toolkit</div>
-            <h2 class="sec-title reveal d1">Skills &amp; technologies</h2>
+            <h2 class="sec-title reveal d1">{{ $page?->content_json['skills_heading'] ?? 'Skills & technologies' }}</h2>
             <p class="sec-sub mt-3 mb-5 reveal d2">The stack I use every day to design, build and ship. <span class="text-accent">&#9733;</span> marks my primary stack.</p>
 
             <div class="reveal d2">
-              <div class="meter"><div class="meter-head"><span>Laravel / PHP</span><span>95%</span></div><div class="meter-bar"><div data-width="95"></div></div></div>
-              <div class="meter"><div class="meter-head"><span>MySQL &amp; Database Design</span><span>90%</span></div><div class="meter-bar"><div data-width="90"></div></div></div>
-              <div class="meter"><div class="meter-head"><span>HTML / CSS / Bootstrap</span><span>92%</span></div><div class="meter-bar"><div data-width="92"></div></div></div>
-              <div class="meter"><div class="meter-head"><span>JavaScript / jQuery / Vue</span><span>85%</span></div><div class="meter-bar"><div data-width="85"></div></div></div>
-              <div class="meter"><div class="meter-head"><span>Server &amp; DevOps</span><span>82%</span></div><div class="meter-bar"><div data-width="82"></div></div></div>
+              @foreach ($topMeters as $meterSkill)
+                <div class="meter">
+                  <div class="meter-head">
+                    <span>{{ $meterSkill->name }}</span>
+                    <span>{{ $meterSkill->proficiency }}%</span>
+                  </div>
+                  <div class="meter-bar"><div data-width="{{ $meterSkill->proficiency }}"></div></div>
+                </div>
+              @endforeach
             </div>
           </div>
 

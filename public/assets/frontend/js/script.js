@@ -263,3 +263,34 @@ $(function () {
     setTimeout(() => $b.html('<i class="fa-regular fa-copy"></i> Copy'), 1800);
   });
 });
+
+/* =========================================================
+   SHARED: Dhaka clock (hire + contact pages)
+========================================================= */
+$(function () {
+  if (!$(".js-dhaka-time").length) return;
+  const OPEN = 10, CLOSE = 20, OFF_DAY = 5;
+  const dhakaNow = () => {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka",
+      hour: "2-digit",
+      minute: "2-digit",
+      weekday: "short",
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    return { h: +get("hour") % 24, m: get("minute"), day };
+  };
+  const tick = () => {
+    const n = dhakaNow(), time = String(n.h).padStart(2, "0") + ":" + n.m;
+    $(".js-dhaka-time").text(time);
+    const online = n.day !== OFF_DAY && n.h >= OPEN && n.h < CLOSE;
+    $("#liveBadge").text(online ? "● Online now" : "● Away").toggleClass("on", online).toggleClass("off", !online);
+    $(".js-status-text").text(online ? "Online now · usually replies within a few hours" : "Away right now · I'll reply next working day");
+    $("#liveStatus .pulse").css("background", online ? "#22c55e" : "#f59e0b");
+    $("#hours li").removeClass("today").filter(`[data-day="${n.day}"]`).addClass("today");
+  };
+  tick();
+  setInterval(tick, 30000);
+});

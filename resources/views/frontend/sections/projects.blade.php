@@ -6,8 +6,8 @@
         <div class="row align-items-end mb-4 g-3">
           <div class="col-lg-6">
             <div class="sec-label reveal">05 &mdash; Projects</div>
-            <h2 class="sec-title reveal d1">Selected work</h2>
-            <p class="sec-sub mt-3 reveal d2">A few things I've designed, built and shipped.</p>
+            <h2 class="sec-title reveal d1">{{ $page?->content_json['projects_heading'] ?? 'Selected work' }}</h2>
+            <p class="sec-sub mt-3 reveal d2">{{ $page?->content_json['projects_sub'] ?? "A few things I've designed, built and shipped." }}</p>
           </div>
           <div class="col-lg-6 reveal d2">
             <div class="filter-bar justify-content-lg-end" id="homeProjectFilters">

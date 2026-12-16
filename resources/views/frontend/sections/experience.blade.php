@@ -6,8 +6,8 @@
         <div class="row g-5">
           <div class="col-lg-4">
             <div class="sec-label reveal">04 &mdash; Trajectory</div>
-            <h2 class="sec-title reveal d1">Work experience</h2>
-            <p class="sec-sub mt-3 reveal d2">From junior developer to team lead &mdash; a journey of building, learning and leading.</p>
+            <h2 class="sec-title reveal d1">{{ $page?->content_json['experience_heading'] ?? 'Work experience' }}</h2>
+            <p class="sec-sub mt-3 reveal d2">{{ $page?->content_json['experience_sub'] ?? 'From junior developer to team lead — a journey of building, learning and leading.' }}</p>
             @if (!empty($settings['cv_path']))
               <a href="{{ route('resume.download') }}" class="btn btn-ghost mt-3 reveal d3"><i class="fa-solid fa-download me-2"></i>Download CV</a>
             @else
@@ -28,7 +28,12 @@
                       <span class="tl-date">{{ $exp->period }}</span>
                     @endif
                     <h5>{{ $exp->role }}</h5>
-                    <div class="tl-company"><i class="fa-regular fa-building me-1"></i> {{ $exp->company }}</div>
+                    <div class="tl-company">
+                      <i class="fa-regular fa-building me-1"></i> {{ $exp->company }}
+                      @if ($exp->location)
+                        <span class="text-muted-c"> &middot; {{ $exp->location }}</span>
+                      @endif
+                    </div>
                     @if ($exp->description)
                       <p>{{ $exp->description }}</p>
                     @endif

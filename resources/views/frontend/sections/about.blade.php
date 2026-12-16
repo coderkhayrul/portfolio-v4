@@ -3,6 +3,7 @@
   $projectsDelivered = (int) preg_replace('/\D+/', '', (string) ($settings['projects_delivered'] ?? '50'));
   $companies = (int) preg_replace('/\D+/', '', (string) ($settings['companies_count'] ?? '4'));
   $clients = (int) preg_replace('/\D+/', '', (string) ($settings['happy_clients'] ?? '30'));
+  $ownerName = $settings['owner_name'] ?? 'Khayrul Islam Shanto';
 @endphp
     <!-- =====================================================
          01 ABOUT
@@ -12,10 +13,14 @@
         <div class="row g-5 align-items-center">
           <div class="col-lg-6">
             <div class="sec-label reveal">01 &mdash; About</div>
-            <h2 class="sec-title reveal d1">Engineering software that <span class="text-accent">businesses</span> rely on.</h2>
+            <h2 class="sec-title reveal d1">{{ $page?->content_json['about_heading'] ?? 'Engineering software that businesses rely on.' }}</h2>
             <div class="about-text mt-4 reveal d2">
-              <p>I'm <strong>{{ $settings['owner_name'] ?? 'Khayrul Islam Shanto' }}</strong>, a Web Engineer with a deep focus on <strong>software architecture</strong> and more than <strong>{{ $years }} years</strong> of hands-on experience with <strong>PHP &amp; Laravel</strong>.</p>
-              <p>I've built many custom applications and websites, and I specialise in <strong>e-commerce</strong>. Today I work as a <strong>Team Lead</strong>, guiding developers, shaping architecture and shipping reliable products to production.</p>
+              @if (!empty($page?->content_json['about_lead']))
+                <p>{{ $page->content_json['about_lead'] }}</p>
+              @else
+                <p>I'm <strong>{{ $ownerName }}</strong>, a Web Engineer with a deep focus on <strong>software architecture</strong> and more than <strong>{{ $years }} years</strong> of hands-on experience with <strong>PHP &amp; Laravel</strong>.</p>
+                <p>I've built many custom applications and websites, and I specialise in <strong>e-commerce</strong>. Today I work as a <strong>Team Lead</strong>, guiding developers, shaping architecture and shipping reliable products to production.</p>
+              @endif
             </div>
             <a href="{{ route('about') }}" class="link-arrow mt-2 reveal d3">More about me <i class="fa-solid fa-arrow-right"></i></a>
           </div>

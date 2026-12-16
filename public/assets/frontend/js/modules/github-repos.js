@@ -10,6 +10,8 @@ $(function () {
 
   const endpoint = $grid.data("endpoint") || "/api/v1/repositories";
   const username = ($grid.data("username") || "").trim();
+  const maxRepos = Number($grid.data("max") || 6);
+  const showStars = String($grid.data("show-stars") ?? "1") !== "0";
 
   function escapeHtml(value) {
     return $("<div>").text(value == null ? "" : String(value)).html();
@@ -21,12 +23,21 @@ $(function () {
     }
 
     const html = repos
+      .slice(0, maxRepos)
       .map(function (repo) {
         const href = repo.repo_url || (username ? "https://github.com/" + username : "#");
         const color = repo.language_color || "#777bb4";
         const lang = repo.language || "—";
         const stars = Number(repo.stars || 0);
         const forks = Number(repo.forks || 0);
+        const metricsHtml = showStars
+          ? '<span><i class="fa-regular fa-star me-1"></i>' +
+            stars +
+            "</span>" +
+            '<span><i class="fa-solid fa-code-fork me-1"></i>' +
+            forks +
+            "</span>"
+          : "";
 
         return (
           '<div class="col-md-6 col-lg-4 reveal in">' +
@@ -45,12 +56,7 @@ $(function () {
           '"></span>' +
           escapeHtml(lang) +
           "</span>" +
-          '<span><i class="fa-regular fa-star me-1"></i>' +
-          stars +
-          "</span>" +
-          '<span><i class="fa-solid fa-code-fork me-1"></i>' +
-          forks +
-          "</span>" +
+          metricsHtml +
           "</div>" +
           "</a>" +
           "</div>"

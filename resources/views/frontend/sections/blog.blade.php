@@ -6,8 +6,8 @@
         <div class="row align-items-end mb-5 g-3">
           <div class="col-lg-7">
             <div class="sec-label reveal">08 &mdash; Notes</div>
-            <h2 class="sec-title reveal d1">Latest from the blog</h2>
-            <p class="sec-sub mt-3 reveal d2">Thoughts on Laravel, architecture, e-commerce and shipping software.</p>
+            <h2 class="sec-title reveal d1">{{ $page?->content_json['blog_heading'] ?? 'Latest from the blog' }}</h2>
+            <p class="sec-sub mt-3 reveal d2">{{ $page?->content_json['blog_sub'] ?? 'Thoughts on Laravel, architecture, e-commerce and shipping software.' }}</p>
           </div>
           <div class="col-lg-5 text-lg-end reveal d2">
             <a href="{{ route('blog.index') }}" class="link-arrow">Read all articles <i class="fa-solid fa-arrow-right"></i></a>

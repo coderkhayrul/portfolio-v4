@@ -2,7 +2,7 @@
   $siteName = $siteSettings['site_name'] ?? 'khayrul.dev';
   $ownerName = $siteSettings['owner_name'] ?? 'Khayrul Islam Shanto';
   $defaultTitle = $siteSettings['seo_default_title'] ?? 'Khayrul Islam Shanto — Web Engineer & Laravel Team Lead';
-  $defaultDesc = $siteSettings['seo_default_description'] ?? 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist.';
+  $defaultDesc = $siteSettings['seo_default_description'] ?? 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.';
   $defaultTheme = $siteSettings['default_theme'] ?? 'dark';
   $githubUrl = $siteSettings['github_url'] ?? 'https://github.com/coderkhayrul';
   $linkedinUrl = $siteSettings['linkedin_url'] ?? 'https://linkedin.com/in/coderkhayrul';
@@ -10,10 +10,17 @@
   $xUrl = $siteSettings['x_url'] ?? 'https://x.com/coderkhayrul';
   $contactEmail = $siteSettings['contact_email'] ?? 'hello@khayrul.dev';
 
-  $resolvedTitle = trim($__env->yieldContent('title')) ?: ($page->meta_title ?? $defaultTitle);
-  $resolvedDesc = trim($__env->yieldContent('meta_description')) ?: ($page->meta_description ?? $defaultDesc);
-  $resolvedImage = trim($__env->yieldContent('og_image')) ?: asset('assets/frontend/img/profile.svg');
+  $resolvedTitle = trim($__env->yieldContent('title')) ?: ($page?->meta_title ?: $defaultTitle);
+  $resolvedDesc = trim($__env->yieldContent('meta_description')) ?: ($page?->meta_description ?: $defaultDesc);
+  $ogDefaultPath = !empty($siteSettings['seo_og_image']) ? $siteSettings['seo_og_image'] : 'assets/frontend/img/projects/multi-vendor-marketplace.svg';
+  $resolvedImage = trim($__env->yieldContent('og_image')) ?: asset($ogDefaultPath);
   $resolvedOgType = trim($__env->yieldContent('og_type')) ?: 'website';
+  $faviconPath = !empty($siteSettings['site_favicon']) ? asset($siteSettings['site_favicon']) : null;
+  $logoPath = !empty($siteSettings['site_logo']) ? asset($siteSettings['site_logo']) : null;
+  $contactUrl = Route::has('contact') ? route('contact') : route('home').'#contact';
+  $hireUrl = Route::has('hire') ? route('hire') : route('home').'#contact';
+  $allowIndexing = !isset($page) || ($page->allow_indexing ?? true);
+  $twitterUser = trim((string) ($siteSettings['seo_twitter_user'] ?? ''), '@');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="{{ $defaultTheme }}">
@@ -23,6 +30,21 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{{ $resolvedTitle }}</title>
   <meta name="description" content="{{ $resolvedDesc }}">
+  @if (! $allowIndexing)
+    <meta name="robots" content="noindex, nofollow">
+  @endif
+  @if (!empty($page?->canonical_url))
+    <link rel="canonical" href="{{ $page->canonical_url }}">
+  @endif
+  @if ($faviconPath)
+    <link rel="icon" href="{{ $faviconPath }}">
+  @endif
+  @if (!empty($siteSettings['seo_google_verify']))
+    <meta name="google-site-verification" content="{{ $siteSettings['seo_google_verify'] }}">
+  @endif
+  @if (!empty($siteSettings['seo_bing_verify']))
+    <meta name="msvalidate.01" content="{{ $siteSettings['seo_bing_verify'] }}">
+  @endif
   <meta name="theme-color" content="{{ $siteSettings['bg_dark'] ?? '#060b16' }}">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -34,7 +56,10 @@
   <meta property="og:description" content="{{ $resolvedDesc }}">
   <meta property="og:url" content="{{ url()->current() }}">
   <meta property="og:image" content="{{ $resolvedImage }}">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="{{ $siteSettings['seo_twitter_card'] ?? 'summary_large_image' }}">
+  @if ($twitterUser !== '')
+    <meta name="twitter:site" content="{{ '@'.$twitterUser }}">
+  @endif
   <meta name="twitter:title" content="{{ $resolvedTitle }}">
   <meta name="twitter:description" content="{{ $resolvedDesc }}">
   <meta name="twitter:image" content="{{ $resolvedImage }}">
@@ -65,7 +90,11 @@
     <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
       <div class="container">
         <a class="brand" href="{{ route('home') }}">
-          <span class="brand-mark">KS</span>
+          @if ($logoPath)
+            <span class="brand-mark"><img src="{{ $logoPath }}" alt="{{ $siteName }}" style="width:22px;height:22px;object-fit:contain;border-radius:6px;"></span>
+          @else
+            <span class="brand-mark">KS</span>
+          @endif
           <span>{{ $siteName }}<small>web engineer</small></span>
         </a>
 
@@ -75,16 +104,18 @@
           <li class="nav-item"><a class="nav-link {{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">Services</a></li>
           <li class="nav-item"><a class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">Projects</a></li>
           <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('blog.index') }}">Blog</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ $contactUrl }}">Contact</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
           <span class="kbd-hint d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#cmdModal">
-            <i class="fa-solid fa-magnifying-glass"></i> Jump to… <kbd>Ctrl K</kbd>
+            <i class="fa-solid fa-magnifying-glass"></i> Jump to&hellip; <kbd>Ctrl K</kbd>
           </span>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
-          <a class="icon-btn d-none d-sm-inline-grid" href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="{{ route('home') }}#contact" class="btn btn-accent d-none d-lg-inline-block py-2">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          @if ($githubUrl)
+            <a class="icon-btn d-none d-sm-inline-grid" href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          @endif
+          <a href="{{ $hireUrl }}" class="btn btn-accent d-none d-lg-inline-block py-2">Hire Me <i class="fa-solid fa-arrow-right ms-1"></i></a>
           <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="fa-solid fa-bars-staggered"></i></button>
         </div>
       </div>
@@ -93,26 +124,27 @@
 
   <!-- Mobile Menu (Offcanvas) -->
   <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="max-width: 320px;">
-    <div class="offcanvas-header border-bottom" style="border-color: var(--border) !important;">
+    <div class="offcanvas-header oc-head">
       <a class="brand" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>{{ $siteName }}<small>web engineer</small></span></a>
-      <button class="icon-btn" type="button" data-bs-dismiss="offcanvas" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <button class="icon-btn oc-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
-      <a class="menu-link" href="{{ route('about') }}"><i class="fa-solid fa-user"></i> About Me</a>
-      <a class="menu-link" href="{{ route('services') }}"><i class="fa-solid fa-layer-group"></i> Services</a>
-      <a class="menu-link" href="{{ route('home') }}#skills"><i class="fa-solid fa-code"></i> Skills</a>
-      <a class="menu-link" href="{{ route('about') }}#journey"><i class="fa-solid fa-briefcase"></i> Experience</a>
-      <a class="menu-link" href="{{ route('projects.index') }}"><i class="fa-solid fa-folder-open"></i> Projects</a>
-      <a class="menu-link" href="{{ route('home') }}#github"><i class="fa-brands fa-github"></i> Open Source</a>
-      <a class="menu-link" href="{{ route('shop') }}"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
-      <a class="menu-link" href="{{ route('blog.index') }}"><i class="fa-solid fa-pen-nib"></i> Blog</a>
-      <a class="menu-link" href="{{ route('home') }}#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="menu-link" href="{{ route('about') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-user"></i> About Me</a>
+      <a class="menu-link" href="{{ route('services') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group"></i> Services</a>
+      <a class="menu-link" href="{{ route('home') }}#skills" data-bs-dismiss="offcanvas"><i class="fa-solid fa-code"></i> Skills</a>
+      <a class="menu-link" href="{{ route('about') }}#journey" data-bs-dismiss="offcanvas"><i class="fa-solid fa-briefcase"></i> Experience</a>
+      <a class="menu-link" href="{{ route('projects.index') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-folder-open"></i> Projects</a>
+      <a class="menu-link" href="{{ route('home') }}#github" data-bs-dismiss="offcanvas"><i class="fa-brands fa-github"></i> Open Source</a>
+      <a class="menu-link" href="{{ route('shop') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
+      <a class="menu-link" href="{{ route('blog.index') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-pen-nib"></i> Blog</a>
+      <a class="menu-link" href="{{ $contactUrl }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a class="menu-link" href="{{ $hireUrl }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-handshake"></i> Hire Me</a>
       <div class="mt-auto pt-4">
-        <a href="{{ route('home') }}#contact" class="btn btn-accent w-100">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        <a href="{{ $hireUrl }}" class="btn btn-accent w-100" data-bs-dismiss="offcanvas">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
         <div class="social justify-content-center mt-3">
-          <a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          @if ($githubUrl)<a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>@endif
+          @if ($linkedinUrl)<a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>@endif
+          @if ($facebookUrl)<a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>@endif
           <a href="mailto:{{ $contactEmail }}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
       </div>
@@ -130,13 +162,20 @@
     <div class="container">
       <div class="row g-5">
         <div class="col-lg-4">
-          <a class="brand mb-3" href="{{ route('home') }}"><span class="brand-mark">KS</span><span>{{ $siteName }}<small>web engineer</small></span></a>
+          <a class="brand mb-3" href="{{ route('home') }}">
+            @if ($logoPath)
+              <span class="brand-mark"><img src="{{ $logoPath }}" alt="{{ $siteName }}" style="width:22px;height:22px;object-fit:contain;border-radius:6px;"></span>
+            @else
+              <span class="brand-mark">KS</span>
+            @endif
+            <span>{{ $siteName }}<small>web engineer</small></span>
+          </a>
           <p class="text-muted-c mt-3">{{ $siteSettings['bio_short'] ?? 'Web Engineer & Laravel Team Lead building custom software, websites and e-commerce solutions that scale.' }}</p>
           <div class="social mt-4">
-            <a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="{{ $xUrl }}" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            @if ($githubUrl)<a href="{{ $githubUrl }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>@endif
+            @if ($linkedinUrl)<a href="{{ $linkedinUrl }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>@endif
+            @if ($facebookUrl)<a href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>@endif
+            @if ($xUrl)<a href="{{ $xUrl }}" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>@endif
           </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
@@ -146,7 +185,8 @@
             <li><a href="{{ route('about') }}">About</a></li>
             <li><a href="{{ route('projects.index') }}">Projects</a></li>
             <li><a href="{{ route('blog.index') }}">Blog</a></li>
-            <li><a href="{{ route('home') }}#contact">Contact</a></li>
+            <li><a href="{{ $contactUrl }}">Contact</a></li>
+            <li><a href="{{ $hireUrl }}">Hire Me</a></li>
           </ul>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
@@ -162,7 +202,7 @@
         <div class="col-md-4 col-lg-4">
           <h6>// newsletter</h6>
           <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
-          <form class="newsletter" id="newsletterForm" data-action="{{ route('api.v1.newsletter.store') }}">
+          <form class="newsletter" id="newsletterForm" data-action="{{ route('api.v1.newsletter.store') }}" novalidate>
             <input type="email" name="email" placeholder="your@email.com" required aria-label="Email">
             <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off">
             <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
@@ -180,7 +220,7 @@
   <nav class="bottom-nav d-lg-none" aria-label="Mobile navigation">
     <a href="{{ route('home') }}" class="bn-item {{ request()->routeIs('home') ? 'active' : '' }}" data-target="home"><i class="fa-solid fa-house"></i>Home</a>
     <a href="{{ route('about') }}" class="bn-item {{ request()->routeIs('about') ? 'active' : '' }}" data-target="about"><i class="fa-solid fa-user"></i>About</a>
-    <div class="bn-center"><a href="{{ route('home') }}#contact" aria-label="Hire me"><i class="fa-solid fa-paper-plane"></i></a></div>
+    <div class="bn-center"><a href="{{ $hireUrl }}" aria-label="Hire me"><i class="fa-solid fa-paper-plane"></i></a></div>
     <a href="{{ route('projects.index') }}" class="bn-item {{ request()->routeIs('projects.*') ? 'active' : '' }}" data-target="projects"><i class="fa-solid fa-folder-open"></i>Projects</a>
     <a href="{{ route('blog.index') }}" class="bn-item {{ request()->routeIs('blog.*') ? 'active' : '' }}" data-target="blog"><i class="fa-solid fa-pen-nib"></i>Blog</a>
   </nav>
@@ -203,7 +243,8 @@
           <a class="cmd-item" href="{{ route('home') }}#github"><i class="fa-brands fa-github"></i>Open Source<small>06</small></a>
           <a class="cmd-item" href="{{ route('shop') }}"><i class="fa-solid fa-bag-shopping"></i>Digital Products<small>page</small></a>
           <a class="cmd-item" href="{{ route('blog.index') }}"><i class="fa-solid fa-pen-nib"></i>Blog<small>page</small></a>
-          <a class="cmd-item" href="{{ route('home') }}#contact"><i class="fa-solid fa-envelope"></i>Contact<small>09</small></a>
+          <a class="cmd-item" href="{{ $contactUrl }}"><i class="fa-solid fa-envelope"></i>Contact<small>09</small></a>
+          <a class="cmd-item" href="{{ $hireUrl }}"><i class="fa-solid fa-handshake"></i>Hire Me<small>page</small></a>
         </div>
       </div>
     </div>

@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Comment;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Setting;
+use App\Models\Skill;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -180,5 +182,64 @@ class FrontendPagesAndRoutesTest extends TestCase
         $this->withToken($token)
             ->getJson('/api/v1/admin/projects')
             ->assertOk();
+    }
+
+    public function test_step7_dynamic_home_sections_layout_and_public_forms(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $homeHtml = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('oc-head', $homeHtml);
+        $this->assertStringContainsString('id="newsletterForm"', $homeHtml);
+        $this->assertStringContainsString('/api/v1/newsletter', $homeHtml);
+        $this->assertStringContainsString('id="contactForm"', $homeHtml);
+        $this->assertStringContainsString('/api/v1/contact', $homeHtml);
+        $this->assertStringContainsString('id="repoGrid"', $homeHtml);
+        $this->assertStringContainsString('marquee-track', $homeHtml);
+
+        // Verify dynamic Skill update reflects in Home toolkit & marquee
+        Skill::create([
+            'name' => 'RustLang',
+            'group' => 'backend',
+            'icon_class' => 'fa-solid fa-code',
+            'icon_color' => '#dea584',
+            'proficiency' => 99,
+            'is_primary' => true,
+            'sort_order' => 0,
+        ]);
+        Cache::forget('portfolio_home_cache');
+
+        $updatedHome = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('RustLang', $updatedHome);
+
+        // Verify section visibility toggle on Home Page hides GitHub section cleanly
+        $homePage = Page::where('slug', 'home')->firstOrFail();
+        $homePage->update([
+            'content_json' => array_merge($homePage->content_json ?? [], [
+                'sections_visible' => ['github' => false],
+            ]),
+        ]);
+        Cache::forget('portfolio_home_cache');
+
+        $hiddenGithubHtml = $this->get('/')->assertOk()->getContent();
+        $this->assertStringNotContainsString('id="repoGrid"', $hiddenGithubHtml);
+
+        // Verify Home Contact Form & Footer Newsletter endpoints
+        $this->postJson('/api/v1/contact', [
+            'name' => 'Karim Uddin',
+            'email' => 'karim@example.com',
+            'phone' => '+8801711000000',
+            'service' => 'Web Development',
+            'budget' => '$2k – $5k',
+            'message' => 'Need a modular Laravel SaaS dashboard built cleanly.',
+            'website' => '',
+        ])->assertCreated();
+        $this->assertDatabaseHas('messages', ['email' => 'karim@example.com']);
+
+        $this->postJson('/api/v1/newsletter', [
+            'email' => 'reader.step7@example.com',
+            'website' => '',
+        ])->assertCreated();
+        $this->assertDatabaseHas('subscribers', ['email' => 'reader.step7@example.com']);
     }
 }

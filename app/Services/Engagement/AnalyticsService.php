@@ -66,14 +66,14 @@ class AnalyticsService
             return [
                 'schema_v' => 2,
                 'pages' => Page::query()->where('is_published', true)->get()->map(fn (Page $p): array => $p->getAttributes())->all(),
-                'services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get()->map(fn (Service $s): array => $s->getAttributes())->all(),
-                'skills' => Skill::query()->orderBy('sort_order')->get()->map(fn (Skill $s): array => $s->getAttributes())->all(),
-                'experiences' => Experience::query()->orderByDesc('is_current')->orderBy('sort_order')->get()->map(fn (Experience $e): array => $e->getAttributes())->all(),
+                'services' => Service::query()->where('is_active', true)->where(fn ($q) => $q->where('show_home', true)->orWhereNull('show_home'))->orderBy('sort_order')->get()->map(fn (Service $s): array => $s->getAttributes())->all(),
+                'skills' => Skill::query()->orderBy('sort_order')->orderBy('id')->get()->map(fn (Skill $s): array => $s->getAttributes())->all(),
+                'experiences' => Experience::query()->orderByDesc('is_current')->orderBy('sort_order')->orderBy('id')->get()->map(fn (Experience $e): array => $e->getAttributes())->all(),
                 'flagship_project' => $flagship ? $serializeProject($flagship) : null,
-                'projects' => Project::query()->with(['category', 'tags'])->where('status', 'published')->where('is_flagship', false)->orderBy('sort_order')->limit(6)->get()->map($serializeProject)->all(),
+                'projects' => Project::query()->with(['category', 'tags'])->where('status', 'published')->where('is_flagship', false)->where(fn ($q) => $q->where('show_home', true)->orWhereNull('show_home'))->orderBy('sort_order')->limit(6)->get()->map($serializeProject)->all(),
                 'project_categories' => Category::query()->where('type', 'project')->orderBy('sort_order')->orderBy('id')->get()->map(fn (Category $c): array => $c->getAttributes())->all(),
-                'repositories' => GithubRepo::query()->where('is_visible', true)->where('is_featured', true)->orderBy('sort_order')->get()->map(fn (GithubRepo $r): array => $r->getAttributes())->all(),
-                'products' => DigitalProduct::query()->orderBy('sort_order')->get()->map(fn (DigitalProduct $d): array => $d->getAttributes())->all(),
+                'repositories' => GithubRepo::query()->where('is_visible', true)->orderByDesc('is_featured')->orderBy('sort_order')->orderBy('id')->get()->map(fn (GithubRepo $r): array => $r->getAttributes())->all(),
+                'products' => DigitalProduct::query()->orderBy('sort_order')->orderBy('id')->get()->map(fn (DigitalProduct $d): array => $d->getAttributes())->all(),
                 'posts' => Post::query()->with(['category', 'tags'])->where('status', 'published')->latest('published_at')->limit(3)->get()->map($serializePost)->all(),
             ];
         });
