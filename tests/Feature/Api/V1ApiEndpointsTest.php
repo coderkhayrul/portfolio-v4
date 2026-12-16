@@ -245,7 +245,7 @@ class V1ApiEndpointsTest extends TestCase
             'features_json' => ['Laravel Admin Panel', 'Payment Gateway'],
         ]);
         $planRes->assertCreated()->assertJsonPath('data.is_popular', true);
-        $this->getJson('/api/v1/plans')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/v1/plans')->assertOk()->assertJsonCount(4, 'data');
 
         // Admin FAQs CRUD
         $this->withToken($token)->postJson('/api/v1/admin/faqs', [
@@ -253,11 +253,11 @@ class V1ApiEndpointsTest extends TestCase
             'answer' => '40% advance, 40% milestone, 20% launch.',
             'group' => 'services',
         ])->assertCreated();
-        $this->getJson('/api/v1/faqs?group=services')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/v1/faqs?group=services')->assertOk()->assertJsonCount(4, 'data');
 
         // Admin Redirects CRUD
         $this->withToken($token)->postJson('/api/v1/admin/redirects', [
-            'from_path' => '/portfolio',
+            'from_path' => '/legacy-portfolio',
             'to_path' => '/projects',
             'status_code' => 301,
         ])->assertCreated()->assertJsonPath('data.status_code', 301);

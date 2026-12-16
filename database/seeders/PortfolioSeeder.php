@@ -9,19 +9,24 @@ use App\Models\Category;
 use App\Models\Comment;
 use App\Models\DigitalProduct;
 use App\Models\Experience;
+use App\Models\Faq;
 use App\Models\GithubRepo;
 use App\Models\Media;
 use App\Models\Message;
+use App\Models\NewsletterCampaign;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\Redirect;
 use App\Models\Service;
+use App\Models\ServicePlan;
 use App\Models\Setting;
 use App\Models\Skill;
 use App\Models\Subscriber;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -29,26 +34,34 @@ class PortfolioSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->seedAdminUser();
+        $admin = $this->seedAdminUser();
         $this->seedSettings();
         $this->seedPages();
         $this->seedServices();
+        $this->seedServicePlansAndFaqs();
         [$projectCategories, $postCategories, $tags] = $this->seedCategoriesAndTags();
         $this->seedProjects($projectCategories, $tags);
-        $this->seedPostsAndComments($postCategories, $tags);
+        $firstPost = $this->seedPostsAndComments($postCategories, $tags);
         $this->seedExperiences();
         $this->seedSkills();
         $this->seedGithubRepos();
         $this->seedDigitalProducts();
-        $this->seedEngagementAndSystem();
+        $this->seedEngagementAndSystem($admin, $firstPost);
+        $this->seedRedirectsAndCampaigns($firstPost);
+
+        Cache::forget('portfolio_home_cache');
+        Cache::forget('site_settings_cache');
+        Cache::forget('portfolio_sitemap_cache');
     }
 
-    private function seedAdminUser(): void
+    private function seedAdminUser(): User
     {
-        User::updateOrCreate(
+        return User::updateOrCreate(
             ['email' => 'hello@khayrul.dev'],
             [
                 'name' => 'Khayrul Islam Shanto',
+                'job_title' => 'Web Engineer & Laravel Team Lead',
+                'avatar' => 'assets/frontend/img/profile.svg',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
@@ -59,11 +72,16 @@ class PortfolioSeeder extends Seeder
     {
         $settings = [
             ['key' => 'site_name', 'value' => 'khayrul.dev', 'group' => 'identity', 'type' => 'string'],
+            ['key' => 'site_url', 'value' => 'https://khayrul.dev', 'group' => 'identity', 'type' => 'url'],
             ['key' => 'owner_name', 'value' => 'Khayrul Islam Shanto', 'group' => 'identity', 'type' => 'string'],
             ['key' => 'role_title', 'value' => 'Web Engineer & Laravel Team Lead', 'group' => 'identity', 'type' => 'string'],
             ['key' => 'availability_text', 'value' => 'Available for projects · Remote · Dhaka, GMT+6', 'group' => 'identity', 'type' => 'string'],
+            ['key' => 'show_availability', 'value' => '1', 'group' => 'identity', 'type' => 'boolean'],
             ['key' => 'bio_short', 'value' => 'Web Engineer & Laravel Team Lead building custom software, websites and e-commerce solutions that scale.', 'group' => 'identity', 'type' => 'text'],
+            ['key' => 'site_logo', 'value' => 'assets/frontend/img/profile.svg', 'group' => 'identity', 'type' => 'string'],
+            ['key' => 'site_favicon', 'value' => 'assets/frontend/img/profile.svg', 'group' => 'identity', 'type' => 'string'],
             ['key' => 'cv_path', 'value' => '', 'group' => 'identity', 'type' => 'string'],
+            ['key' => 'footer_copyright', 'value' => '© 2026 Khayrul Islam Shanto · Built with Laravel 13 & Bootstrap 5.3', 'group' => 'identity', 'type' => 'string'],
 
             ['key' => 'default_theme', 'value' => 'dark', 'group' => 'theme', 'type' => 'string'],
             ['key' => 'accent_color', 'value' => '#c6f432', 'group' => 'theme', 'type' => 'color'],
@@ -73,9 +91,14 @@ class PortfolioSeeder extends Seeder
             ['key' => 'card_dark', 'value' => '#0d1629', 'group' => 'theme', 'type' => 'color'],
 
             ['key' => 'contact_email', 'value' => 'hello@khayrul.dev', 'group' => 'contact', 'type' => 'email'],
+            ['key' => 'contact_to', 'value' => 'hello@khayrul.dev', 'group' => 'contact', 'type' => 'email'],
             ['key' => 'contact_phone', 'value' => '01835-061968', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'whatsapp_number', 'value' => '+8801835061968', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'location', 'value' => 'Araihazar, Dhaka, Bangladesh', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'notify_message', 'value' => '1', 'group' => 'notifications', 'type' => 'boolean'],
+            ['key' => 'notify_comment', 'value' => '1', 'group' => 'notifications', 'type' => 'boolean'],
+            ['key' => 'notify_subscriber', 'value' => '1', 'group' => 'notifications', 'type' => 'boolean'],
+            ['key' => 'maintenance_mode', 'value' => '0', 'group' => 'system', 'type' => 'boolean'],
 
             ['key' => 'github_username', 'value' => 'coderkhayrul', 'group' => 'social', 'type' => 'string'],
             ['key' => 'github_url', 'value' => 'https://github.com/coderkhayrul', 'group' => 'social', 'type' => 'url'],
@@ -88,8 +111,32 @@ class PortfolioSeeder extends Seeder
             ['key' => 'companies_count', 'value' => '4', 'group' => 'stats', 'type' => 'string'],
             ['key' => 'happy_clients', 'value' => '30+', 'group' => 'stats', 'type' => 'string'],
 
+            ['key' => 'github_max_repos', 'value' => '6', 'group' => 'github', 'type' => 'integer'],
+            ['key' => 'github_sort_by', 'value' => 'stars', 'group' => 'github', 'type' => 'string'],
+            ['key' => 'github_show_stars', 'value' => '1', 'group' => 'github', 'type' => 'boolean'],
+            ['key' => 'github_auto_sync', 'value' => '0', 'group' => 'github', 'type' => 'boolean'],
+
+            ['key' => 'shop_enabled', 'value' => '1', 'group' => 'shop', 'type' => 'boolean'],
+            ['key' => 'shop_currency', 'value' => 'USD', 'group' => 'shop', 'type' => 'string'],
+            ['key' => 'comments_enabled', 'value' => '1', 'group' => 'blog', 'type' => 'boolean'],
+            ['key' => 'comments_moderate', 'value' => '1', 'group' => 'blog', 'type' => 'boolean'],
+
+            ['key' => 'seo_site_name', 'value' => 'Khayrul Islam Shanto', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_title_template', 'value' => '{title} — khayrul.dev', 'group' => 'seo', 'type' => 'string'],
             ['key' => 'seo_default_title', 'value' => 'Khayrul Islam Shanto — Web Engineer & Laravel Team Lead', 'group' => 'seo', 'type' => 'string'],
             ['key' => 'seo_default_description', 'value' => 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.', 'group' => 'seo', 'type' => 'text'],
+            ['key' => 'seo_og_image', 'value' => 'assets/frontend/img/profile.svg', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_twitter_card', 'value' => 'summary_large_image', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_twitter_user', 'value' => '@coderkhayrul', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_schema_name', 'value' => 'Khayrul Islam Shanto', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_schema_job', 'value' => 'Web Engineer & Laravel Team Lead', 'group' => 'seo', 'type' => 'string'],
+            ['key' => 'seo_schema_same', 'value' => "https://github.com/coderkhayrul\nhttps://linkedin.com/in/coderkhayrul\nhttps://x.com/coderkhayrul\nhttps://facebook.com/coderkhayrul", 'group' => 'seo', 'type' => 'text'],
+            ['key' => 'seo_robots_txt', 'value' => "User-agent: *\nDisallow: /admin/\nDisallow: /login\nSitemap: https://khayrul.dev/sitemap.xml", 'group' => 'seo', 'type' => 'text'],
+            ['key' => 'seo_sitemap_pages', 'value' => '1', 'group' => 'seo', 'type' => 'boolean'],
+            ['key' => 'seo_sitemap_projects', 'value' => '1', 'group' => 'seo', 'type' => 'boolean'],
+            ['key' => 'seo_sitemap_posts', 'value' => '1', 'group' => 'seo', 'type' => 'boolean'],
+            ['key' => 'seo_sitemap_categories', 'value' => '1', 'group' => 'seo', 'type' => 'boolean'],
+            ['key' => 'seo_sitemap_products', 'value' => '1', 'group' => 'seo', 'type' => 'boolean'],
         ];
 
         foreach ($settings as $setting) {
@@ -103,18 +150,46 @@ class PortfolioSeeder extends Seeder
             [
                 'slug' => 'home',
                 'title' => 'Home',
+                'template' => 'landing',
+                'icon' => 'fa-solid fa-house',
+                'focus_keyword' => 'laravel web engineer',
+                'canonical_url' => 'https://khayrul.dev/',
+                'allow_indexing' => true,
+                'is_front_page' => true,
+                'sort_order' => 1,
                 'meta_title' => 'Khayrul Islam Shanto — Web Engineer & Laravel Team Lead',
                 'meta_description' => 'Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist. Custom software, websites and e-commerce solutions.',
                 'content_json' => [
                     'hero_heading' => 'Khayrul Islam Shanto',
+                    'hero_summary' => 'Web Engineer & Laravel Team Lead building scalable e-commerce marketplaces, ERP/POS business software and high-speed web apps.',
                     'hero_roles' => ['Team Lead', 'Laravel Engineer', 'Software Architect', 'E-Commerce Expert', 'Full-Stack Developer'],
+                    'about_heading' => 'Engineering clean systems that run real businesses.',
                     'cta_heading' => 'Need a Laravel team lead for your next product?',
+                    'sections_visible' => [
+                        'hero' => true,
+                        'about' => true,
+                        'services' => true,
+                        'skills' => true,
+                        'experience' => true,
+                        'projects' => true,
+                        'github' => true,
+                        'products' => true,
+                        'blog' => true,
+                        'contact' => true,
+                    ],
                 ],
                 'is_published' => true,
             ],
             [
                 'slug' => 'about',
                 'title' => 'About',
+                'template' => 'about',
+                'icon' => 'fa-regular fa-user',
+                'focus_keyword' => 'khayrul islam shanto developer',
+                'canonical_url' => 'https://khayrul.dev/about',
+                'allow_indexing' => true,
+                'is_front_page' => false,
+                'sort_order' => 2,
                 'meta_title' => 'About — Khayrul Islam Shanto | Web Engineer & Laravel Team Lead',
                 'meta_description' => 'About Khayrul Islam Shanto — Web Engineer, Laravel expert, software architecture and e-commerce specialist based in Araihazar, Dhaka.',
                 'content_json' => [
@@ -127,6 +202,13 @@ class PortfolioSeeder extends Seeder
             [
                 'slug' => 'services',
                 'title' => 'Services',
+                'template' => 'services',
+                'icon' => 'fa-solid fa-layer-group',
+                'focus_keyword' => 'laravel development services',
+                'canonical_url' => 'https://khayrul.dev/services',
+                'allow_indexing' => true,
+                'is_front_page' => false,
+                'sort_order' => 3,
                 'meta_title' => 'Services — Khayrul Islam Shanto | Web Design, Laravel Development & E-Commerce',
                 'meta_description' => 'End-to-end Laravel web development, custom ERP/POS applications, e-commerce platforms, and Ubuntu server deployment.',
                 'content_json' => [
@@ -138,6 +220,13 @@ class PortfolioSeeder extends Seeder
             [
                 'slug' => 'projects',
                 'title' => 'Projects',
+                'template' => 'archive',
+                'icon' => 'fa-solid fa-folder-open',
+                'focus_keyword' => 'laravel ecommerce portfolio',
+                'canonical_url' => 'https://khayrul.dev/projects',
+                'allow_indexing' => true,
+                'is_front_page' => false,
+                'sort_order' => 4,
                 'meta_title' => 'Projects — Khayrul Islam Shanto | Laravel & E-Commerce Portfolio',
                 'meta_description' => 'E-commerce platforms, custom business applications, websites and open-source tools built by Khayrul Islam Shanto.',
                 'content_json' => [
@@ -148,6 +237,13 @@ class PortfolioSeeder extends Seeder
             [
                 'slug' => 'blog',
                 'title' => 'Blog',
+                'template' => 'blog',
+                'icon' => 'fa-solid fa-pen-nib',
+                'focus_keyword' => 'laravel engineering blog',
+                'canonical_url' => 'https://khayrul.dev/blog',
+                'allow_indexing' => true,
+                'is_front_page' => false,
+                'sort_order' => 5,
                 'meta_title' => 'Blog — Khayrul Islam Shanto | Laravel, Architecture & E-Commerce',
                 'meta_description' => 'Practical articles on Laravel, software architecture, e-commerce and running apps in production.',
                 'content_json' => [
@@ -158,6 +254,13 @@ class PortfolioSeeder extends Seeder
             [
                 'slug' => 'shop',
                 'title' => 'Digital Products',
+                'template' => 'shop',
+                'icon' => 'fa-solid fa-bag-shopping',
+                'focus_keyword' => 'laravel admin starter kit',
+                'canonical_url' => 'https://khayrul.dev/shop',
+                'allow_indexing' => true,
+                'is_front_page' => false,
+                'sort_order' => 6,
                 'meta_title' => 'Digital Products & Shop — Khayrul Islam Shanto',
                 'meta_description' => 'Ready-made Laravel starter kits, e-commerce scripts, POS & inventory tools, and Bootstrap UI templates.',
                 'content_json' => [
@@ -184,7 +287,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['Responsive design for mobile, tablet & desktop', 'Landing pages & business websites', 'UI kits built with Bootstrap or Tailwind', 'Speed-friendly, SEO-ready markup', 'Redesign of existing websites'],
                 'deliverables_json' => ['Figma / HTML design', 'Responsive pages', 'Source files'],
                 'tech_json' => ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind'],
+                'price' => 150.00,
+                'price_unit' => 'project',
+                'hide_price' => false,
                 'price_label' => '$150',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/projects/corporate-website.svg',
+                'meta_title' => 'Web Designing Services — Khayrul Islam Shanto',
+                'meta_description' => 'Modern responsive UI design built with Bootstrap 5 and Tailwind CSS.',
                 'sort_order' => 1,
                 'is_active' => true,
             ],
@@ -197,7 +307,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['Laravel websites with admin dashboard', 'Content management (CMS) & blog', 'REST API development & integration', 'Multi-language & SEO setup', 'Third-party API integrations'],
                 'deliverables_json' => ['Full source code', 'Admin panel', 'Documentation'],
                 'tech_json' => ['Laravel', 'PHP', 'MySQL', 'Vue.js'],
+                'price' => 400.00,
+                'price_unit' => 'project',
+                'hide_price' => false,
                 'price_label' => '$400',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/projects/real-estate-portal.svg',
+                'meta_title' => 'Laravel Web Development — Khayrul Islam Shanto',
+                'meta_description' => 'Custom Laravel websites, admin panels, CMS and REST APIs.',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
@@ -210,7 +327,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['Software architecture & database design', 'Inventory, POS & accounting systems', 'HR, payroll & CRM modules', 'Role & permission management', 'Reports, exports & automation'],
                 'deliverables_json' => ['Requirement analysis', 'Working software', 'Training & handover'],
                 'tech_json' => ['Laravel', 'MySQL', 'jQuery', 'Ajax'],
+                'price' => 800.00,
+                'price_unit' => 'project',
+                'hide_price' => false,
                 'price_label' => '$800',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/projects/erp-dashboard.svg',
+                'meta_title' => 'Custom ERP, POS & Business Applications — Khayrul Islam Shanto',
+                'meta_description' => 'Tailor-made Laravel ERP, POS, CRM, inventory and accounting software.',
                 'sort_order' => 3,
                 'is_active' => true,
             ],
@@ -223,7 +347,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['Single-vendor & multi-vendor stores', 'Payment gateway integration', 'Courier API & order tracking', 'Inventory, coupons & campaigns', 'Sales & vendor reports'],
                 'deliverables_json' => ['Online store', 'Admin & vendor panels', 'Payment setup'],
                 'tech_json' => ['Laravel', 'Vue.js', 'Redis', 'Payments'],
+                'price' => 700.00,
+                'price_unit' => 'project',
+                'hide_price' => false,
                 'price_label' => '$700',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/projects/multi-vendor-marketplace.svg',
+                'meta_title' => 'Laravel E-Commerce & Multi-Vendor Solutions — Khayrul Islam Shanto',
+                'meta_description' => 'Single-vendor and multi-vendor e-commerce platforms with payment & courier APIs.',
                 'sort_order' => 4,
                 'is_active' => true,
             ],
@@ -236,7 +367,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['VPS setup & security hardening', 'Nginx, PHP-FPM & MySQL tuning', 'SSL, DNS & Cloudflare CDN', 'Queue workers & scheduled jobs', 'Automated backups & monitoring'],
                 'deliverables_json' => ['Live server', 'SSL & domain setup', 'Deploy guide'],
                 'tech_json' => ['Ubuntu', 'DigitalOcean', 'AWS', 'Cloudflare'],
+                'price' => 80.00,
+                'price_unit' => 'server',
+                'hide_price' => false,
                 'price_label' => '$80',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/blog/deploy-laravel-ubuntu.svg',
+                'meta_title' => 'Ubuntu Server Provisioning & Laravel Deployment — Khayrul Islam Shanto',
+                'meta_description' => 'Production deployment with Nginx, PHP-FPM, SSL, Cloudflare and Supervisor.',
                 'sort_order' => 5,
                 'is_active' => true,
             ],
@@ -249,7 +387,14 @@ class PortfolioSeeder extends Seeder
                 'features' => ['Bug fixing & code review', 'Speed & query optimisation', 'Laravel / PHP version upgrades', 'Security patches & backups', 'Monthly support plans'],
                 'deliverables_json' => ['Fixes & updates', 'Monthly report', 'Priority support'],
                 'tech_json' => ['Laravel', 'PHP', 'Git', 'Performance'],
+                'price' => 50.00,
+                'price_unit' => 'month',
+                'hide_price' => false,
                 'price_label' => '$50/mo',
+                'show_home' => true,
+                'cover_image' => 'assets/frontend/img/blog/laravel-queues-production.svg',
+                'meta_title' => 'Laravel Maintenance & Support Plans — Khayrul Islam Shanto',
+                'meta_description' => 'Ongoing bug fixes, performance optimization and security updates.',
                 'sort_order' => 6,
                 'is_active' => true,
             ],
@@ -260,16 +405,106 @@ class PortfolioSeeder extends Seeder
         }
     }
 
+    private function seedServicePlansAndFaqs(): void
+    {
+        $plans = [
+            [
+                'name' => 'Starter Website',
+                'subtitle' => 'Ideal for personal brands, landing pages & small businesses',
+                'price' => '$299',
+                'price_note' => 'one-time · 1–2 weeks',
+                'is_popular' => false,
+                'features_json' => [
+                    'Responsive Bootstrap 5 / custom UI',
+                    'Laravel CMS & dynamic contact form',
+                    'On-page SEO & OpenGraph setup',
+                    'Ubuntu VPS / Cloudflare deployment',
+                ],
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Business & E-Commerce',
+                'subtitle' => 'Most requested for online stores & custom Laravel web apps',
+                'price' => '$799',
+                'price_note' => 'starting · 3–5 weeks',
+                'is_popular' => true,
+                'features_json' => [
+                    'Full Laravel architecture & admin panel',
+                    'Payment gateway & courier API integration',
+                    'Inventory, coupons, invoices & reports',
+                    'Redis caching, queue workers & 30-day support',
+                ],
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Enterprise / Team Lead',
+                'subtitle' => 'Multi-vendor marketplaces, ERP/POS or monthly engineering retainer',
+                'price' => 'Custom',
+                'price_note' => 'project or monthly retainer',
+                'is_popular' => false,
+                'features_json' => [
+                    'System architecture & database modeling',
+                    'Multi-vendor / multi-branch ERP & POS',
+                    'REST API for mobile apps & Vue frontends',
+                    'Dedicated server hardening & priority SLA',
+                ],
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($plans as $plan) {
+            ServicePlan::updateOrCreate(['name' => $plan['name']], $plan);
+        }
+
+        $faqs = [
+            [
+                'question' => 'How do we get started and what do payments look like?',
+                'answer' => 'We begin with a short discovery call or written brief to lock scope and timeline. Standard milestone billing is 40% kickoff, 40% staging demo, and 20% upon production launch.',
+                'group' => 'services',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'question' => 'Do you support Bangladeshi payment gateways and courier APIs?',
+                'answer' => 'Yes — I regularly integrate SSLCommerz, bKash, Nagad, Stripe, and courier APIs including Steadfast, Pathao, and RedX with webhook verification and tracking.',
+                'group' => 'services',
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'question' => 'Will I own the full source code and server infrastructure?',
+                'answer' => '100%. Every project is delivered cleanly to your Git repository and deployed on your DigitalOcean, Linode, or AWS server with documentation and handover training.',
+                'group' => 'services',
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'question' => 'Are you available for remote team-lead roles or agency retainers?',
+                'answer' => 'Yes. Alongside fixed-scope builds, I work with product teams as a Laravel Team Lead / Architect for code reviews, system design, and production delivery.',
+                'group' => 'about',
+                'sort_order' => 4,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($faqs as $faq) {
+            Faq::updateOrCreate(['question' => $faq['question']], $faq);
+        }
+    }
+
     /**
      * @return array{0: array<string, Category>, 1: array<string, Category>, 2: array<string, Tag>}
      */
     private function seedCategoriesAndTags(): array
     {
         $projectCatDefs = [
-            'ecommerce' => ['name' => 'E-Commerce', 'slug' => 'e-commerce', 'type' => 'project'],
-            'app' => ['name' => 'Custom App', 'slug' => 'custom-app', 'type' => 'project'],
-            'web' => ['name' => 'Website', 'slug' => 'website', 'type' => 'project'],
-            'oss' => ['name' => 'Open Source', 'slug' => 'open-source', 'type' => 'project'],
+            'ecommerce' => ['name' => 'E-Commerce', 'slug' => 'e-commerce', 'type' => 'project', 'color' => '#c6f432', 'sort_order' => 1],
+            'app' => ['name' => 'Custom App', 'slug' => 'custom-app', 'type' => 'project', 'color' => '#38bdf8', 'sort_order' => 2],
+            'web' => ['name' => 'Website', 'slug' => 'website', 'type' => 'project', 'color' => '#f59e0b', 'sort_order' => 3],
+            'oss' => ['name' => 'Open Source', 'slug' => 'open-source', 'type' => 'project', 'color' => '#a78bfa', 'sort_order' => 4],
         ];
 
         $projectCategories = [];
@@ -278,12 +513,12 @@ class PortfolioSeeder extends Seeder
         }
 
         $postCatDefs = [
-            'laravel' => ['name' => 'Laravel', 'slug' => 'laravel', 'type' => 'post'],
-            'ecommerce' => ['name' => 'E-Commerce', 'slug' => 'post-e-commerce', 'type' => 'post'],
-            'devops' => ['name' => 'DevOps', 'slug' => 'devops', 'type' => 'post'],
-            'database' => ['name' => 'Database', 'slug' => 'database', 'type' => 'post'],
-            'frontend' => ['name' => 'Frontend', 'slug' => 'frontend', 'type' => 'post'],
-            'career' => ['name' => 'Career', 'slug' => 'career', 'type' => 'post'],
+            'laravel' => ['name' => 'Laravel', 'slug' => 'laravel', 'type' => 'post', 'color' => '#ff2d20', 'sort_order' => 1],
+            'ecommerce' => ['name' => 'E-Commerce', 'slug' => 'post-e-commerce', 'type' => 'post', 'color' => '#c6f432', 'sort_order' => 2],
+            'devops' => ['name' => 'DevOps', 'slug' => 'devops', 'type' => 'post', 'color' => '#38bdf8', 'sort_order' => 3],
+            'database' => ['name' => 'Database', 'slug' => 'database', 'type' => 'post', 'color' => '#f59e0b', 'sort_order' => 4],
+            'frontend' => ['name' => 'Frontend', 'slug' => 'frontend', 'type' => 'post', 'color' => '#fb7185', 'sort_order' => 5],
+            'career' => ['name' => 'Career', 'slug' => 'career', 'type' => 'post', 'color' => '#34d399', 'sort_order' => 6],
         ];
 
         $postCategories = [];
@@ -318,9 +553,22 @@ class PortfolioSeeder extends Seeder
                 'slug' => 'multi-vendor-marketplace',
                 'cat_key' => 'ecommerce',
                 'summary' => 'A complete marketplace where multiple sellers manage their own stores, products and orders from a single platform.',
+                'overview' => 'Built from the ground up in Laravel to support 120+ active merchants, real-time stock locking, split sub-orders, automated commission ledgers, and live courier tracking.',
                 'challenge' => 'The existing single-vendor store could not support multiple sellers. Orders, stock and payouts were managed manually in spreadsheets, causing overselling, slow payout calculations, and no real-time vendor visibility.',
+                'constraints_json' => [
+                    'Launch ahead of the peak Eid shopping campaign within 4 months',
+                    'Zero oversold inventory during simultaneous flash-sale checkouts',
+                    'Separate vendor sub-order status & commission settlement per seller',
+                ],
                 'approach' => 'Split the system into Catalog, Orders, Vendors, Payments and Shipping modules using a service layer, database transactions with row locking at checkout, automated commission & payout jobs, Redis caching, and Cloudflare CDN.',
+                'approach_json' => [
+                    'Modular service & repository layer isolating catalog, checkout, vendor payouts & shipping',
+                    'Pessimistic row locking (`lockForUpdate`) inside `DB::transaction()` for atomic stock deduction',
+                    'Supervisor queue workers processing IPN callbacks, invoices & courier webhook events',
+                    'Redis catalog caching + Cloudflare CDN edge rules cutting page load time by 3x',
+                ],
                 'outcome' => 'Launched on time before the festive season with automated vendor payouts, real-time analytics, 3x faster page loads, and zero oversold orders.',
+                'learnings' => 'Splitting parent customer orders into vendor sub-orders at checkout kept refunds, shipping labels, and payout ledgers clean without complex reconciliation scripts.',
                 'architecture_json' => [
                     ['layer' => 'client', 'items' => ['Storefront', 'Vendor Panel', 'Admin Panel']],
                     ['layer' => 'edge', 'items' => ['Cloudflare CDN', 'SSL', 'Nginx']],
@@ -342,6 +590,7 @@ class PortfolioSeeder extends Seeder
                 ],
                 'client' => 'Retail Company',
                 'role' => 'Architect & Lead Dev',
+                'team_size' => '4 Engineers',
                 'timeline' => '4 Months',
                 'year' => '2025',
                 'live_url' => 'https://khayrul.dev/projects/multi-vendor-marketplace',
@@ -357,7 +606,11 @@ class PortfolioSeeder extends Seeder
                 ],
                 'is_flagship' => true,
                 'is_featured' => true,
+                'show_home' => true,
                 'status' => 'published',
+                'meta_title' => 'Multi-Vendor E-Commerce Platform Case Study — Khayrul Islam Shanto',
+                'meta_description' => 'Laravel & Vue.js multi-vendor marketplace serving 120+ sellers and 10k+ SKUs with row-locked inventory and automated payouts.',
+                'allow_indexing' => true,
                 'sort_order' => 1,
                 'tags' => ['Laravel', 'MySQL', 'Vue.js', 'Bootstrap', 'Redis', 'E-Commerce'],
             ],
@@ -563,13 +816,19 @@ class PortfolioSeeder extends Seeder
             ],
         ];
 
-        foreach ($projects as $data) {
+        foreach ($projects as $index => $data) {
             $catKey = $data['cat_key'];
             $tagNames = $data['tags'];
             unset($data['cat_key'], $data['tags']);
 
             $category = $projectCategories[$catKey];
             $data['category_id'] = $category->id;
+            $data['show_home'] ??= $index <= 6;
+            $data['team_size'] ??= '1–2 Engineers';
+            $data['overview'] ??= $data['summary'];
+            $data['allow_indexing'] ??= true;
+            $data['meta_title'] ??= $data['title'].' — Khayrul Islam Shanto';
+            $data['meta_description'] ??= $data['summary'];
 
             $project = Project::updateOrCreate(['slug' => $data['slug']], $data);
             $project->categories()->sync([$category->id]);
@@ -587,7 +846,7 @@ class PortfolioSeeder extends Seeder
      * @param  array<string, Category>  $postCategories
      * @param  array<string, Tag>  $tags
      */
-    private function seedPostsAndComments(array $postCategories, array $tags): void
+    private function seedPostsAndComments(array $postCategories, array $tags): ?Post
     {
         $posts = [
             [
@@ -751,6 +1010,10 @@ class PortfolioSeeder extends Seeder
 
             $category = $postCategories[$catKey];
             $data['category_id'] = $category->id;
+            $data['comments_enabled'] ??= true;
+            $data['allow_indexing'] ??= true;
+            $data['meta_title'] ??= $data['title'].' — Khayrul Islam Shanto';
+            $data['meta_description'] ??= $data['excerpt'];
 
             $post = Post::updateOrCreate(['slug' => $data['slug']], $data);
             $post->categories()->sync([$category->id]);
@@ -766,12 +1029,29 @@ class PortfolioSeeder extends Seeder
         }
 
         if ($firstPost !== null) {
-            Comment::updateOrCreate(
+            $approvedComment = Comment::updateOrCreate(
                 ['post_id' => $firstPost->id, 'email' => 'tanvir@example.com'],
                 [
                     'name' => 'Tanvir Ahmed',
+                    'website' => 'https://clothingbrand.com',
                     'body' => 'Great breakdown of keeping controllers thin and moving transactions into services!',
                     'is_approved' => true,
+                    'status' => 'approved',
+                    'is_admin_reply' => false,
+                    'ip_address' => '103.112.0.14',
+                ]
+            );
+
+            Comment::updateOrCreate(
+                ['post_id' => $firstPost->id, 'parent_id' => $approvedComment->id, 'email' => 'hello@khayrul.dev'],
+                [
+                    'name' => 'Khayrul Islam Shanto',
+                    'website' => 'https://khayrul.dev',
+                    'body' => 'Thanks Tanvir! Wrapping multi-table mutations inside DB::transaction() inside the service layer keeps controllers super readable.',
+                    'is_approved' => true,
+                    'status' => 'approved',
+                    'is_admin_reply' => true,
+                    'ip_address' => '127.0.0.1',
                 ]
             );
 
@@ -779,11 +1059,17 @@ class PortfolioSeeder extends Seeder
                 ['post_id' => $firstPost->id, 'email' => 'sadia@example.com'],
                 [
                     'name' => 'Sadia Rahman',
+                    'website' => 'https://retailshops.com',
                     'body' => 'Could you share how you handle cache invalidation across services and queued jobs?',
                     'is_approved' => false,
+                    'status' => 'pending',
+                    'is_admin_reply' => false,
+                    'ip_address' => '103.112.0.22',
                 ]
             );
         }
+
+        return $firstPost;
     }
 
     private function seedExperiences(): void
@@ -792,7 +1078,10 @@ class PortfolioSeeder extends Seeder
             [
                 'role' => 'Software Developer · Team Lead',
                 'company' => 'Arialkha Limited',
+                'employment_type' => 'Full-time',
                 'period' => '2024 — Present',
+                'start_date' => '2024-03',
+                'end_date' => null,
                 'location' => 'Dhaka, Bangladesh',
                 'description' => 'Leading the development team, designing system architecture and delivering e-commerce and custom business solutions to production.',
                 'highlights_json' => [
@@ -807,7 +1096,10 @@ class PortfolioSeeder extends Seeder
             [
                 'role' => 'Web Engineer',
                 'company' => 'Binary Fusion',
+                'employment_type' => 'Full-time',
                 'period' => '2023 — 2024',
+                'start_date' => '2023-02',
+                'end_date' => '2024-02',
                 'location' => 'Dhaka, Bangladesh',
                 'description' => 'Engineered scalable web applications, REST APIs and admin systems with a focus on performance and clean code.',
                 'highlights_json' => [
@@ -821,7 +1113,10 @@ class PortfolioSeeder extends Seeder
             [
                 'role' => 'Web Application Developer',
                 'company' => 'DigitalHub Solution LTD.',
+                'employment_type' => 'Full-time',
                 'period' => '2021 — 2023',
+                'start_date' => '2021-04',
+                'end_date' => '2023-01',
                 'location' => 'Dhaka, Bangladesh',
                 'description' => 'Built custom web applications and dashboards for clients, from requirement analysis to deployment.',
                 'highlights_json' => [
@@ -835,7 +1130,10 @@ class PortfolioSeeder extends Seeder
             [
                 'role' => 'Junior Web Developer',
                 'company' => 'Zakir Soft',
+                'employment_type' => 'Full-time',
                 'period' => '2020 — 2021',
+                'start_date' => '2020-02',
+                'end_date' => '2021-03',
                 'location' => 'Dhaka, Bangladesh',
                 'description' => 'Started my professional journey building responsive websites and learning Laravel in real-world projects.',
                 'highlights_json' => [
@@ -964,7 +1262,9 @@ class PortfolioSeeder extends Seeder
             ],
         ];
 
-        foreach ($repos as $repo) {
+        foreach ($repos as $idx => $repo) {
+            $repo['is_visible'] = true;
+            $repo['repo_updated_at'] = now()->subDays(($idx + 1) * 4);
             GithubRepo::updateOrCreate(['name' => $repo['name']], $repo);
         }
     }
@@ -976,6 +1276,9 @@ class PortfolioSeeder extends Seeder
                 'title' => 'Laravel Admin Starter Kit',
                 'slug' => 'laravel-admin-starter-kit',
                 'short_desc' => 'Auth, roles, permissions, media manager & dark/light dashboard ready for SaaS and business apps.',
+                'type' => 'script',
+                'version' => '1.2.0',
+                'sales_count' => 0,
                 'price' => null,
                 'old_price' => null,
                 'thumbnail' => 'assets/frontend/img/products/laravel-admin-starter.svg',
@@ -990,6 +1293,9 @@ class PortfolioSeeder extends Seeder
                 'title' => 'E-Commerce Script',
                 'slug' => 'ecommerce-script',
                 'short_desc' => 'Complete online store with product variants, cart, coupons, payment gateways and admin panel.',
+                'type' => 'script',
+                'version' => '2.0.0',
+                'sales_count' => 0,
                 'price' => null,
                 'old_price' => null,
                 'thumbnail' => 'assets/frontend/img/products/ecommerce-script.svg',
@@ -1004,6 +1310,9 @@ class PortfolioSeeder extends Seeder
                 'title' => 'POS & Inventory',
                 'slug' => 'pos-inventory',
                 'short_desc' => 'Retail point-of-sale with barcode scanning, stock alerts, supplier ledger and daily sales reports.',
+                'type' => 'script',
+                'version' => '1.1.0',
+                'sales_count' => 0,
                 'price' => null,
                 'old_price' => null,
                 'thumbnail' => 'assets/frontend/img/products/pos-inventory.svg',
@@ -1018,6 +1327,9 @@ class PortfolioSeeder extends Seeder
                 'title' => 'Bootstrap UI Templates',
                 'slug' => 'bootstrap-ui-templates',
                 'short_desc' => 'Modern dark/light responsive HTML templates crafted with Bootstrap 5.3 and clean design tokens.',
+                'type' => 'template',
+                'version' => '1.0.0',
+                'sales_count' => 0,
                 'price' => null,
                 'old_price' => null,
                 'thumbnail' => 'assets/frontend/img/products/bootstrap-templates.svg',
@@ -1035,37 +1347,67 @@ class PortfolioSeeder extends Seeder
         }
     }
 
-    private function seedEngagementAndSystem(): void
+    private function seedEngagementAndSystem(User $admin, ?Post $firstPost): void
     {
         $messages = [
             [
+                'source' => 'hire',
                 'name' => 'Tanvir Ahmed',
                 'email' => 'tanvir@clothingbrand.com',
                 'phone' => '+8801711000001',
                 'service' => 'E-Commerce',
+                'subject' => 'Multi-vendor clothing storefront with bKash & Steadfast',
+                'label' => 'E-Commerce',
                 'budget' => '$500 – $2k',
                 'message' => 'E-commerce website for my clothing brand with bKash, SSLCommerz and Steadfast courier integration.',
                 'is_read' => false,
+                'folder' => 'inbox',
+                'is_starred' => true,
+                'lead_status' => 'New',
+                'replies_json' => [],
+                'meta_json' => ['engagement' => 'project', 'services' => ['E-Commerce', 'Server & Deployment'], 'timeline' => '4–6 weeks'],
                 'ip_address' => '127.0.0.1',
             ],
             [
+                'source' => 'contact',
                 'name' => 'Sadia Rahman',
                 'email' => 'sadia@retailshops.com',
                 'phone' => '+8801711000002',
                 'service' => 'Custom Application',
+                'subject' => 'POS & Inventory system across 3 retail branches',
+                'label' => 'Custom App',
                 'budget' => '$2k – $5k',
                 'message' => 'Need a POS & inventory system for 3 shops with centralized stock transfer and daily profit reports.',
                 'is_read' => false,
+                'folder' => 'inbox',
+                'is_starred' => false,
+                'lead_status' => 'Qualified',
+                'replies_json' => [],
+                'meta_json' => ['engagement' => 'project', 'services' => ['Custom Application']],
                 'ip_address' => '127.0.0.1',
             ],
             [
+                'source' => 'hire',
                 'name' => 'John Miller',
                 'email' => 'john.miller@techcorp.io',
                 'phone' => null,
                 'service' => 'Web Development',
+                'subject' => 'Senior Laravel Team Lead 3-month SaaS contract',
+                'label' => 'Architecture',
                 'budget' => '$5k+',
                 'message' => 'Looking for a senior Laravel developer / team lead for a 3-month SaaS architecture contract.',
                 'is_read' => true,
+                'folder' => 'inbox',
+                'is_starred' => true,
+                'lead_status' => 'Replied',
+                'replies_json' => [
+                    [
+                        'subject' => 'Re: Senior Laravel Team Lead 3-month SaaS contract',
+                        'body' => 'Hi John, thanks for reaching out! I am available for remote architecture leadership — happy to schedule a quick technical call.',
+                        'sent_at' => now()->subDay()->toIso8601String(),
+                    ],
+                ],
+                'meta_json' => ['engagement' => 'retainer', 'services' => ['Web Development']],
                 'ip_address' => '127.0.0.1',
             ],
         ];
@@ -1077,14 +1419,20 @@ class PortfolioSeeder extends Seeder
             );
         }
 
-        foreach (['tanvir@clothingbrand.com', 'sadia@retailshops.com', 'dev.community@khayrul.dev'] as $email) {
-            Subscriber::updateOrCreate(['email' => $email], ['is_active' => true]);
+        $subscribers = [
+            ['email' => 'tanvir@clothingbrand.com', 'name' => 'Tanvir Ahmed', 'source' => 'blog', 'status' => 'active', 'open_rate' => 86, 'is_active' => true, 'subscribed_at' => now()->subDays(18)],
+            ['email' => 'sadia@retailshops.com', 'name' => 'Sadia Rahman', 'source' => 'footer', 'status' => 'active', 'open_rate' => 72, 'is_active' => true, 'subscribed_at' => now()->subDays(9)],
+            ['email' => 'dev.community@khayrul.dev', 'name' => 'Dev Community', 'source' => 'shop', 'status' => 'active', 'open_rate' => 94, 'is_active' => true, 'subscribed_at' => now()->subDays(3)],
+        ];
+
+        foreach ($subscribers as $sub) {
+            Subscriber::updateOrCreate(['email' => $sub['email']], $sub);
         }
 
         $mediaFiles = [
-            ['file_name' => 'profile.svg', 'file_path' => 'assets/frontend/img/profile.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 3059, 'alt_text' => 'Khayrul Islam Shanto profile avatar'],
-            ['file_name' => 'multi-vendor-marketplace.svg', 'file_path' => 'assets/frontend/img/projects/multi-vendor-marketplace.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 7326, 'alt_text' => 'Multi-Vendor E-Commerce Platform'],
-            ['file_name' => 'service-repository-layer.svg', 'file_path' => 'assets/frontend/img/blog/service-repository-layer.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 2052, 'alt_text' => 'Service & Repository Layer Cover'],
+            ['file_name' => 'profile.svg', 'file_path' => 'assets/frontend/img/profile.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 3059, 'alt_text' => 'Khayrul Islam Shanto profile avatar', 'folder' => 'Profile', 'disk' => 'public'],
+            ['file_name' => 'multi-vendor-marketplace.svg', 'file_path' => 'assets/frontend/img/projects/multi-vendor-marketplace.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 7326, 'alt_text' => 'Multi-Vendor E-Commerce Platform', 'folder' => 'Projects', 'disk' => 'public'],
+            ['file_name' => 'service-repository-layer.svg', 'file_path' => 'assets/frontend/img/blog/service-repository-layer.svg', 'mime_type' => 'image/svg+xml', 'file_size' => 2052, 'alt_text' => 'Service & Repository Layer Cover', 'folder' => 'Blog', 'disk' => 'public'],
         ];
 
         foreach ($mediaFiles as $item) {
@@ -1093,15 +1441,38 @@ class PortfolioSeeder extends Seeder
 
         if (ActivityLog::count() === 0) {
             $logs = [
-                ['action' => 'Published', 'subject' => 'Structuring large Laravel projects with a service & repository layer', 'icon' => 'fa-solid fa-pen-nib', 'tone' => 'lime', 'created_at' => now()->subDays(2)],
-                ['action' => 'Added project', 'subject' => 'Customer Ledger & Accounting', 'icon' => 'fa-solid fa-folder-plus', 'tone' => 'sky', 'created_at' => now()->subDays(5)],
-                ['action' => 'Updated experience', 'subject' => 'Arialkha Limited', 'icon' => 'fa-solid fa-briefcase', 'tone' => 'amber', 'created_at' => now()->subDays(8)],
-                ['action' => 'Updated settings', 'subject' => 'SEO meta defaults & #c6f432 theme tokens', 'icon' => 'fa-solid fa-gear', 'tone' => 'rose', 'created_at' => now()->subDays(12)],
+                ['user_id' => $admin->id, 'action' => 'Published', 'subject' => 'Structuring large Laravel projects with a service & repository layer', 'icon' => 'fa-solid fa-pen-nib', 'tone' => 'lime', 'created_at' => now()->subDays(2)],
+                ['user_id' => $admin->id, 'action' => 'Added project', 'subject' => 'Customer Ledger & Accounting', 'icon' => 'fa-solid fa-folder-plus', 'tone' => 'sky', 'created_at' => now()->subDays(5)],
+                ['user_id' => $admin->id, 'action' => 'Updated experience', 'subject' => 'Arialkha Limited', 'icon' => 'fa-solid fa-briefcase', 'tone' => 'amber', 'created_at' => now()->subDays(8)],
+                ['user_id' => $admin->id, 'action' => 'Updated settings', 'subject' => 'SEO meta defaults & #c6f432 theme tokens', 'icon' => 'fa-solid fa-gear', 'tone' => 'rose', 'created_at' => now()->subDays(12)],
             ];
 
             foreach ($logs as $log) {
                 ActivityLog::create($log);
             }
         }
+    }
+
+    private function seedRedirectsAndCampaigns(?Post $firstPost): void
+    {
+        $redirects = [
+            ['from_path' => '/portfolio', 'to_path' => '/projects', 'status_code' => 301, 'hits' => 124, 'is_active' => true],
+            ['from_path' => '/cv', 'to_path' => '/resume/download', 'status_code' => 302, 'hits' => 48, 'is_active' => true],
+        ];
+
+        foreach ($redirects as $redirect) {
+            Redirect::updateOrCreate(['from_path' => $redirect['from_path']], $redirect);
+        }
+
+        NewsletterCampaign::updateOrCreate(
+            ['subject' => 'New guide: Structuring large Laravel projects cleanly'],
+            [
+                'post_id' => $firstPost?->id,
+                'body' => 'Check out my latest engineering breakdown on structuring Laravel services, database transactions, and cache invalidation.',
+                'status' => 'sent',
+                'recipients_count' => 3,
+                'sent_at' => now()->subDays(2),
+            ]
+        );
     }
 }

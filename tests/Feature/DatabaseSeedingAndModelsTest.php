@@ -46,11 +46,13 @@ class DatabaseSeedingAndModelsTest extends TestCase
 
         $this->assertSame(6, Page::count());
         $this->assertSame(6, Service::count());
+        $this->assertSame(3, ServicePlan::count());
+        $this->assertSame(4, Faq::count());
         $this->assertSame(10, Category::count());
         $this->assertSame(18, Tag::count());
         $this->assertSame(12, Project::count());
         $this->assertSame(10, Post::count());
-        $this->assertSame(2, Comment::count());
+        $this->assertSame(3, Comment::count());
         $this->assertSame(4, Experience::count());
         $this->assertSame(19, Skill::count());
         $this->assertSame(6, GithubRepo::count());
@@ -59,10 +61,18 @@ class DatabaseSeedingAndModelsTest extends TestCase
         $this->assertSame(3, Subscriber::count());
         $this->assertSame(3, Media::count());
         $this->assertSame(4, ActivityLog::count());
+        $this->assertSame(2, Redirect::count());
+        $this->assertSame(1, NewsletterCampaign::count());
+
+        $this->assertSame('Web Engineer & Laravel Team Lead', $admin->job_title);
+        $this->assertSame('assets/frontend/img/profile.svg', $admin->avatar);
 
         $flagship = Project::where('slug', 'multi-vendor-marketplace')->first();
         $this->assertNotNull($flagship);
         $this->assertTrue($flagship->is_flagship);
+        $this->assertNotNull($flagship->overview);
+        $this->assertNotEmpty($flagship->constraints_json);
+        $this->assertNotEmpty($flagship->approach_json);
         $this->assertNotNull($flagship->category);
         $this->assertGreaterThan(0, $flagship->categories->count());
         $this->assertGreaterThan(0, $flagship->tags->count());
@@ -70,7 +80,7 @@ class DatabaseSeedingAndModelsTest extends TestCase
         $featuredPost = Post::where('slug', 'structuring-large-laravel-projects')->first();
         $this->assertNotNull($featuredPost);
         $this->assertNotNull($featuredPost->category);
-        $this->assertSame(2, $featuredPost->comments->count());
+        $this->assertSame(3, $featuredPost->comments->count());
         $this->assertGreaterThan(0, $featuredPost->tags->count());
     }
 
@@ -189,7 +199,7 @@ class DatabaseSeedingAndModelsTest extends TestCase
         $this->assertTrue($faq->is_active);
 
         $redirect = Redirect::create([
-            'from_path' => '/portfolio',
+            'from_path' => '/legacy-work',
             'to_path' => '/projects',
             'status_code' => 301,
             'hits' => 124,
@@ -206,5 +216,19 @@ class DatabaseSeedingAndModelsTest extends TestCase
             'sent_at' => now(),
         ]);
         $this->assertTrue($campaign->post->is($post));
+
+        $paths = collect()
+            ->merge(Project::pluck('thumbnail'))
+            ->merge(Post::pluck('cover_image'))
+            ->merge(Service::pluck('cover_image'))
+            ->merge(DigitalProduct::pluck('thumbnail'))
+            ->merge(Media::pluck('file_path'))
+            ->merge(User::pluck('avatar'))
+            ->filter()
+            ->unique();
+
+        foreach ($paths as $relativePath) {
+            $this->assertFileExists(public_path($relativePath), "Missing seeded asset: {$relativePath}");
+        }
     }
 }
