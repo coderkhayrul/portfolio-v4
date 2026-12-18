@@ -38,8 +38,9 @@ class SchemaMarkupService
 
         $isHome = request()->routeIs('home') || ($page?->slug === 'home');
         $isContact = request()->routeIs('contact') || ($page?->slug === 'contact');
+        $isHire = request()->routeIs('hire-me') || ($page?->slug === 'hire-me');
 
-        if ($isHome || $isContact) {
+        if ($isHome || $isContact || $isHire) {
             $schemas[] = $this->websiteSchema($siteUrl, $siteName, $ownerName);
             $schemas[] = $this->professionalServiceSchema($settings, $siteUrl, $businessName, $imageUrl, $telephone, $email, $sameAs);
             $schemas[] = $this->personSchema($siteUrl, $ownerName, $jobTitle, $imageUrl, $email, $telephone, $sameAs);

@@ -47,6 +47,7 @@ class SitemapService
                     ['slug' => 'projects', 'url' => route('projects.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
                     ['slug' => 'blog', 'url' => route('blog.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
                     ['slug' => 'shop', 'url' => route('shop'), 'priority' => '0.7', 'changefreq' => 'weekly'],
+                    ['slug' => 'hire-me', 'url' => route('hire-me'), 'priority' => '0.9', 'changefreq' => 'weekly'],
                 ];
 
                 foreach ($staticRoutes as $entry) {

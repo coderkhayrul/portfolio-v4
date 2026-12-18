@@ -4,7 +4,8 @@
   $userTitle = $authUser?->job_title ?: 'Administrator';
   $unreadCount = (int) ($unread_messages ?? 0);
   $pendingCount = (int) ($pending_comments ?? 0);
-  $hasAlerts = $unreadCount > 0 || $pendingCount > 0;
+  $newHireCount = (int) ($new_hire_inquiries ?? 0);
+  $hasAlerts = $unreadCount > 0 || $pendingCount > 0 || $newHireCount > 0;
   $notificationItems = $notifications ?? [];
 @endphp
 <!DOCTYPE html>
@@ -58,6 +59,7 @@
       <a href="{{ route('admin.products.index') }}" class="side-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" title="Digital Products"><i class="fa-solid fa-bag-shopping"></i><span class="label">Digital Products</span><span class="nav-badge soon">Soon</span></a>
 
       <div class="nav-group">Engagement</div>
+      <a href="{{ route('admin.hire.index') }}" class="side-link {{ request()->routeIs('admin.hire.*') ? 'active' : '' }}" title="Hire Me"><i class="fa-solid fa-handshake"></i><span class="label">Hire Me</span>@if ($newHireCount > 0)<span class="nav-badge count">{{ $newHireCount }}</span>@endif</a>
       <a href="{{ route('admin.messages.index') }}" class="side-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" title="Messages"><i class="fa-solid fa-envelope"></i><span class="label">Messages</span>@if ($unreadCount > 0)<span class="nav-badge count">{{ $unreadCount }}</span>@endif</a>
       <a href="{{ route('admin.comments.index') }}" class="side-link {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}" title="Comments"><i class="fa-solid fa-comments"></i><span class="label">Comments</span>@if ($pendingCount > 0)<span class="nav-badge count">{{ $pendingCount }}</span>@endif</a>
       <a href="{{ route('admin.subscribers.index') }}" class="side-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}" title="Subscribers"><i class="fa-solid fa-user-group"></i><span class="label">Subscribers</span></a>
@@ -65,6 +67,7 @@
       <div class="nav-group">System</div>
       <a href="{{ route('admin.media.index') }}" class="side-link {{ request()->routeIs('admin.media.*') ? 'active' : '' }}" title="Media Library"><i class="fa-solid fa-photo-film"></i><span class="label">Media Library</span></a>
       <a href="{{ route('admin.seo.index') }}" class="side-link {{ request()->routeIs('admin.seo.*') ? 'active' : '' }}" title="SEO"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="label">SEO</span></a>
+      <a href="{{ route('admin.error-pages.index') }}" class="side-link {{ request()->routeIs('admin.error-pages.*') ? 'active' : '' }}" title="Error Pages"><i class="fa-solid fa-triangle-exclamation"></i><span class="label">Error Pages</span></a>
       <a href="{{ route('admin.profile.edit') }}" class="side-link {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}" title="Profile"><i class="fa-regular fa-user"></i><span class="label">Profile</span></a>
       <a href="{{ route('admin.settings.index') }}" class="side-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}" title="Settings"><i class="fa-solid fa-gear"></i><span class="label">Settings</span></a>
     </nav>
@@ -116,14 +119,14 @@
 
         <div class="dropdown">
           <button class="profile-btn" type="button" data-bs-toggle="dropdown" aria-label="Account">
-            <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}">
-            <span class="d-none d-xl-block text-start"><b>{{ $authUser?->name ?? 'Khayrul Islam' }}</b><small>{{ $userTitle }}</small></span>
+            <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}" class="js-admin-avatar">
+            <span class="d-none d-xl-block text-start"><b class="js-admin-name">{{ $authUser?->name ?? 'Khayrul Islam' }}</b><small class="js-admin-title">{{ $userTitle }}</small></span>
             <i class="fa-solid fa-chevron-down d-none d-xl-inline"></i>
           </button>
           <div class="dropdown-menu dropdown-menu-end drop-panel drop-sm">
             <div class="drop-user">
-              <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}">
-              <div><b>{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}</b><small>{{ $authUser?->email ?? 'hello@khayrul.dev' }}</small></div>
+              <img src="{{ $avatarUrl }}" alt="{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}" class="js-admin-avatar">
+              <div><b class="js-admin-name">{{ $authUser?->name ?? 'Khayrul Islam Shanto' }}</b><small class="js-admin-email">{{ $authUser?->email ?? 'hello@khayrul.dev' }}</small></div>
             </div>
             <a href="{{ route('admin.profile.edit') }}" class="drop-link"><i class="fa-regular fa-user"></i>My Profile</a>
             <a href="{{ route('admin.settings.index') }}" class="drop-link"><i class="fa-solid fa-gear"></i>Settings</a>

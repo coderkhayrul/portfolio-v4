@@ -18,7 +18,7 @@
   $faviconPath = !empty($siteSettings['site_favicon']) ? asset($siteSettings['site_favicon']) : null;
   $logoPath = !empty($siteSettings['site_logo']) ? asset($siteSettings['site_logo']) : null;
   $contactUrl = Route::has('contact') ? route('contact') : route('home').'#contact';
-  $hireUrl = Route::has('hire') ? route('hire') : route('home').'#contact';
+  $hireUrl = Route::has('hire-me') ? route('hire-me') : route('home').'#contact';
   $allowIndexing = !isset($page) || ($page->allow_indexing ?? true);
   $twitterUser = trim((string) ($siteSettings['seo_twitter_user'] ?? ''), '@');
 @endphp

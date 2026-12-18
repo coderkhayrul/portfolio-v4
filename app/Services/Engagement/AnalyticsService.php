@@ -11,6 +11,7 @@ use App\Models\DigitalProduct;
 use App\Models\Experience;
 use App\Models\Faq;
 use App\Models\GithubRepo;
+use App\Models\HireInquiry;
 use App\Models\Media;
 use App\Models\Message;
 use App\Models\Page;
@@ -335,6 +336,7 @@ class AnalyticsService
     {
         $unreadMessages = Message::query()->where('is_read', false)->where('folder', '!=', 'trash')->count();
         $pendingComments = Comment::query()->where('is_approved', false)->where('status', '!=', 'trash')->count();
+        $newHireInquiries = HireInquiry::query()->where('status', 'new')->count();
 
         $notifications = collect();
 
@@ -396,6 +398,7 @@ class AnalyticsService
         return [
             'unread_messages' => $unreadMessages,
             'pending_comments' => $pendingComments,
+            'new_hire_inquiries' => $newHireInquiries,
             'notifications' => $notifications->sortByDesc('timestamp')->take(4)->values()->all(),
         ];
     }

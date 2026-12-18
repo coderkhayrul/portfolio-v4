@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\System\MediaService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,15 +26,40 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request, MediaService $media): RedirectResponse|JsonResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $data = $request->safe()->except(['avatar']);
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        if ($request->hasFile('avatar')) {
+            $uploaded = $media->upload($request->file('avatar'), $user->name.' avatar', 'avatars', 'Profile');
+            $data['avatar'] = $uploaded->file_path;
         }
 
-        $request->user()->save();
+        $user->fill($data);
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'message' => 'Profile updated successfully.',
+                'user' => [
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'job_title' => $user->job_title ?: 'Administrator',
+                    'avatar_url' => $user->avatar ? asset($user->avatar) : asset('assets/admin/img/profile.svg'),
+                ],
+            ]);
+        }
+
+        $referer = (string) $request->headers->get('referer', '');
+        if (str_contains($referer, '/admin/profile')) {
+            return back()->with('success', 'Profile updated successfully.')->with('status', 'profile-updated');
+        }
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

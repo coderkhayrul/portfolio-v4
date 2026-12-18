@@ -121,6 +121,15 @@ $(function () {
     $.ajax(ajaxOptions)
       .done((res) => {
         api.toast((res && res.message) || "Saved successfully.");
+        if (res && res.user) {
+          if (res.user.name) $(".js-admin-name").text(res.user.name);
+          if (res.user.email) $(".js-admin-email").text(res.user.email);
+          if (res.user.job_title) $(".js-admin-title").text(res.user.job_title);
+          if (res.user.avatar_url) $(".js-admin-avatar").attr("src", res.user.avatar_url);
+        }
+        if ($form.attr("data-reset") === "true") {
+          $form[0].reset();
+        }
         const modalEl = $form.closest(".modal")[0];
         if (modalEl) {
           bootstrap.Modal.getOrCreateInstance(modalEl).hide();

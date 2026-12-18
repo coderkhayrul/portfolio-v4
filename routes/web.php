@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ErrorPageController as AdminErrorPageController;
+use App\Http\Controllers\Admin\HireController as AdminHireController;
 use App\Http\Controllers\Admin\ModuleController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
@@ -10,6 +12,7 @@ use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\HireController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\ProjectController;
 use App\Http\Controllers\Frontend\ResumeController;
@@ -32,6 +35,7 @@ Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projec
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::get('/hire-me', [HireController::class, 'index'])->name('hire-me');
 Route::get('/resume/download', [ResumeController::class, 'download'])->name('resume.download');
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
@@ -106,6 +110,16 @@ Route::middleware(['auth', 'throttle:admin'])
             Route::get('/profile', 'profile')->name('profile.edit');
             Route::get('/settings', 'settings')->name('settings.index');
         });
+
+        Route::controller(AdminErrorPageController::class)
+            ->prefix('error-pages')
+            ->name('error-pages.')
+            ->group(function (): void {
+                Route::get('/', 'index')->name('index');
+                Route::get('/{code}/preview', 'preview')->whereNumber('code')->name('preview');
+            });
+
+        Route::get('/hire', [AdminHireController::class, 'index'])->name('hire.index');
     });
 
 require __DIR__.'/auth.php';

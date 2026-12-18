@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             PortfolioSeeder::class,
+            ErrorPageSeeder::class,
+            HireMeSeeder::class,
         ]);
     }
 }

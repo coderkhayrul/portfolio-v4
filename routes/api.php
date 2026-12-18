@@ -5,7 +5,9 @@ declare(strict_types=1);
 use App\Http\Controllers\Api\V1\Admin\CategoryController;
 use App\Http\Controllers\Api\V1\Admin\CommentController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController;
+use App\Http\Controllers\Api\V1\Admin\ErrorPageController;
 use App\Http\Controllers\Api\V1\Admin\ExperienceController;
+use App\Http\Controllers\Api\V1\Admin\HireController as AdminHireApiController;
 use App\Http\Controllers\Api\V1\Admin\FaqController;
 use App\Http\Controllers\Api\V1\Admin\MediaController;
 use App\Http\Controllers\Api\V1\Admin\MessageController;
@@ -24,6 +26,7 @@ use App\Http\Controllers\Api\V1\Admin\SubscriberController;
 use App\Http\Controllers\Api\V1\Admin\TagController;
 use App\Http\Controllers\Api\V1\AuthTokenController;
 use App\Http\Controllers\Api\V1\ContactController;
+use App\Http\Controllers\Api\V1\HireMeController;
 use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PostCommentController;
 use App\Http\Controllers\Api\V1\PublicPortfolioController;
@@ -54,6 +57,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::post('/contact', [ContactController::class, 'store'])
         ->middleware('throttle:3,1,contact')
         ->name('contact.store');
+    Route::get('/hire-me', [HireMeController::class, 'show'])->name('hire-me.show');
+    Route::post('/hire-me', [HireMeController::class, 'store'])
+        ->middleware('throttle:3,1,hire-me')
+        ->name('hire-me.store');
     Route::post('/newsletter', [NewsletterController::class, 'store'])
         ->middleware('throttle:3,1,newsletter')
         ->name('newsletter.store');
@@ -120,6 +127,20 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::get('/seo', [SeoController::class, 'index'])->name('seo.index');
             Route::put('/seo', [SeoController::class, 'update'])->name('seo.update');
+            Route::get('/error-pages', [ErrorPageController::class, 'index'])->name('error-pages.index');
+            Route::put('/error-pages/{code}', [ErrorPageController::class, 'update'])->whereNumber('code')->name('error-pages.update');
+
+            Route::prefix('hire')->name('hire.')->controller(AdminHireApiController::class)->group(function (): void {
+                Route::get('/packages', 'packages')->name('packages.index');
+                Route::post('/packages', 'storePackage')->name('packages.store');
+                Route::put('/packages/{package}', 'updatePackage')->name('packages.update');
+                Route::delete('/packages/{package}', 'destroyPackage')->name('packages.destroy');
+                Route::get('/inquiries', 'inquiries')->name('inquiries.index');
+                Route::put('/inquiries/{inquiry}', 'updateInquiry')->name('inquiries.update');
+                Route::delete('/inquiries/{inquiry}', 'destroyInquiry')->name('inquiries.destroy');
+                Route::get('/inquiries/{inquiry}/attachment', 'downloadAttachment')->name('inquiries.attachment');
+                Route::put('/settings', 'updateSettings')->name('settings.update');
+            });
             Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
             Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
             Route::post('/settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clear-cache');
