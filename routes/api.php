@@ -125,6 +125,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
             Route::apiResource('media', MediaController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+            Route::post('/pages/reorder-header', [PageController::class, 'reorderHeader'])->name('pages.reorder-header');
+            Route::patch('/pages/{page}/toggle', [PageController::class, 'toggle'])->name('pages.toggle');
             Route::apiResource('pages', PageController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
             Route::apiResource('redirects', RedirectController::class);
 

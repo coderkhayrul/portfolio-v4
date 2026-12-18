@@ -126,12 +126,12 @@ class AdminCrudViewsTest extends TestCase
         $this->assertStringContainsString('id="faqModal"', $svcIdxHtml);
 
         $pageIdxHtml = $this->actingAs($admin)->get('/admin/pages')->assertOk()->getContent();
-        $this->assertStringContainsString('id="navForm"', $pageIdxHtml);
-        $this->assertStringContainsString('id="footerForm"', $pageIdxHtml);
-        $this->assertStringContainsString('id="newPageModal"', $pageIdxHtml);
+        $this->assertStringContainsString('id="headerMenuSortable"', $pageIdxHtml);
+        $this->assertStringContainsString('id="pagesListTable"', $pageIdxHtml);
+        $this->assertStringContainsString('id="createCustomPageModal"', $pageIdxHtml);
 
         $pageEditHtml = $this->actingAs($admin)->get("/admin/pages/{$page->id}/edit")->assertOk()->getContent();
-        $this->assertStringContainsString('id="outline"', $pageEditHtml);
+        $this->assertStringContainsString('id="pageEditorForm"', $pageEditHtml);
 
         $taxHtml = $this->actingAs($admin)->get('/admin/taxonomies')->assertOk()->getContent();
         $this->assertStringContainsString('id="tab-blog"', $taxHtml);

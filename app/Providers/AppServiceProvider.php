@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Services\Engagement\AnalyticsService;
 use App\Services\System\DynamicMailConfigService;
 use App\Services\System\NotificationService;
+use App\Services\System\PageService;
 use App\Services\System\SettingService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -50,7 +51,20 @@ class AppServiceProvider extends ServiceProvider
                 $siteSettings = [];
             }
 
-            $view->with('siteSettings', $siteSettings);
+            try {
+                $pageService = app(PageService::class);
+                $headerMenuPages = \Illuminate\Support\Facades\Schema::hasTable('pages') ? $pageService->getHeaderMenu() : collect();
+                $footerMenuPages = \Illuminate\Support\Facades\Schema::hasTable('pages') ? $pageService->getFooterMenu() : collect();
+            } catch (\Throwable) {
+                $headerMenuPages = collect();
+                $footerMenuPages = collect();
+            }
+
+            $view->with([
+                'siteSettings' => $siteSettings,
+                'headerMenuPages' => $headerMenuPages,
+                'footerMenuPages' => $footerMenuPages,
+            ]);
         });
     }
 }

@@ -105,12 +105,25 @@
         </a>
 
         <ul class="navbar-nav mx-auto d-none d-lg-flex">
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a></li>
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">Services</a></li>
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">Projects</a></li>
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('blog.index') }}">Blog</a></li>
-          <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ $contactUrl }}">Contact</a></li>
+          @if (isset($headerMenuPages) && $headerMenuPages->isNotEmpty())
+            @foreach ($headerMenuPages as $navPage)
+              @php
+                $navUrl = url($navPage->resolvedUrl());
+                $navActive = ($navPage->slug === 'home' && request()->routeIs('home'))
+                  || ($navPage->slug !== 'home' && request()->is(ltrim($navPage->resolvedUrl(), '/').'*'));
+              @endphp
+              <li class="nav-item">
+                <a class="nav-link {{ $navActive ? 'active' : '' }}" href="{{ $navUrl }}">{{ $navPage->menu_label ?: $navPage->title }}</a>
+              </li>
+            @endforeach
+          @else
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('services') ? 'active' : '' }}" href="{{ route('services') }}">Services</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">Projects</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('blog.index') }}">Blog</a></li>
+            <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ $contactUrl }}">Contact</a></li>
+          @endif
         </ul>
 
         <div class="d-flex align-items-center gap-2">
@@ -135,15 +148,14 @@
       <button class="icon-btn oc-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
-      <a class="menu-link" href="{{ route('about') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-user"></i> About Me</a>
-      <a class="menu-link" href="{{ route('services') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group"></i> Services</a>
-      <a class="menu-link" href="{{ route('home') }}#skills" data-bs-dismiss="offcanvas"><i class="fa-solid fa-code"></i> Skills</a>
-      <a class="menu-link" href="{{ route('about') }}#journey" data-bs-dismiss="offcanvas"><i class="fa-solid fa-briefcase"></i> Experience</a>
-      <a class="menu-link" href="{{ route('projects.index') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-folder-open"></i> Projects</a>
-      <a class="menu-link" href="{{ route('home') }}#github" data-bs-dismiss="offcanvas"><i class="fa-brands fa-github"></i> Open Source</a>
+      @if (isset($headerMenuPages) && $headerMenuPages->isNotEmpty())
+        @foreach ($headerMenuPages as $navPage)
+          <a class="menu-link" href="{{ url($navPage->resolvedUrl()) }}" data-bs-dismiss="offcanvas">
+            <i class="{{ $navPage->icon ?: 'fa-solid fa-file-lines' }}"></i> {{ $navPage->menu_label ?: $navPage->title }}
+          </a>
+        @endforeach
+      @endif
       <a class="menu-link" href="{{ route('shop') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-bag-shopping"></i> Digital Products</a>
-      <a class="menu-link" href="{{ route('blog.index') }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-pen-nib"></i> Blog</a>
-      <a class="menu-link" href="{{ $contactUrl }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-envelope"></i> Contact</a>
       <a class="menu-link" href="{{ $hireUrl }}" data-bs-dismiss="offcanvas"><i class="fa-solid fa-handshake"></i> Hire Me</a>
       <div class="mt-auto pt-4">
         <a href="{{ $hireUrl }}" class="btn btn-accent w-100" data-bs-dismiss="offcanvas">Start a Project <i class="fa-solid fa-arrow-right ms-1"></i></a>
@@ -187,12 +199,18 @@
         <div class="col-6 col-md-4 col-lg-2">
           <h6>// navigate</h6>
           <ul>
-            <li><a href="{{ route('home') }}">Home</a></li>
-            <li><a href="{{ route('about') }}">About</a></li>
-            <li><a href="{{ route('projects.index') }}">Projects</a></li>
-            <li><a href="{{ route('blog.index') }}">Blog</a></li>
-            <li><a href="{{ $contactUrl }}">Contact</a></li>
-            <li><a href="{{ $hireUrl }}">Hire Me</a></li>
+            @if (isset($footerMenuPages) && $footerMenuPages->isNotEmpty())
+              @foreach ($footerMenuPages as $ftPage)
+                <li><a href="{{ url($ftPage->resolvedUrl()) }}">{{ $ftPage->menu_label ?: $ftPage->title }}</a></li>
+              @endforeach
+            @else
+              <li><a href="{{ route('home') }}">Home</a></li>
+              <li><a href="{{ route('about') }}">About</a></li>
+              <li><a href="{{ route('projects.index') }}">Projects</a></li>
+              <li><a href="{{ route('blog.index') }}">Blog</a></li>
+              <li><a href="{{ $contactUrl }}">Contact</a></li>
+              <li><a href="{{ $hireUrl }}">Hire Me</a></li>
+            @endif
           </ul>
         </div>
         <div class="col-6 col-md-4 col-lg-2">

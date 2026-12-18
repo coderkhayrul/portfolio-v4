@@ -44,7 +44,7 @@ class DatabaseSeedingAndModelsTest extends TestCase
         $this->assertSame('coderkhayrul', Setting::where('key', 'github_username')->value('value'));
         $this->assertSame('Araihazar, Dhaka, Bangladesh', Setting::where('key', 'location')->value('value'));
 
-        $this->assertSame(6, Page::count());
+        $this->assertSame(8, Page::count());
         $this->assertSame(6, Service::count());
         $this->assertSame(3, ServicePlan::count());
         $this->assertSame(4, Faq::count());

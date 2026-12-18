@@ -5,8 +5,7 @@
 
 @section('content')
   @php
-    $sectionsVisible = $page?->content_json['sections_visible'] ?? [];
-    $isShown = static fn (string $key): bool => ($sectionsVisible[$key] ?? true) !== false;
+    $isShown = static fn (string $key): bool => $page ? $page->isSectionEnabled('show_'.$key, true) : true;
   @endphp
 
   @if ($isShown('hero'))

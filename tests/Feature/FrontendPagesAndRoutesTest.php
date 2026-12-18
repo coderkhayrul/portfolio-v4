@@ -215,6 +215,9 @@ class FrontendPagesAndRoutesTest extends TestCase
         // Verify section visibility toggle on Home Page hides GitHub section cleanly
         $homePage = Page::where('slug', 'home')->firstOrFail();
         $homePage->update([
+            'sections_config' => array_merge($homePage->sections_config ?? [], [
+                'show_github' => false,
+            ]),
             'content_json' => array_merge($homePage->content_json ?? [], [
                 'sections_visible' => ['github' => false],
             ]),
