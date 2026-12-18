@@ -151,7 +151,10 @@
           enctype="multipart/form-data"
           novalidate
         >
-          <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off">
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp_website_hire">Leave this field blank</label>
+            <input type="text" id="hp_website_hire" name="website" tabindex="-1" autocomplete="off">
+          </div>
 
           <div class="row g-3">
             <div class="col-md-6">

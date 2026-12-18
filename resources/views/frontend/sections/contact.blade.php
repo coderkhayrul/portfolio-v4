@@ -65,7 +65,10 @@
                     <textarea class="form-control" id="cMsg" name="message" rows="5" placeholder="Tell me about your project, goals and timeline…" required></textarea>
                   </div>
                   <!-- Honeypot (spam protection) -->
-                  <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off">
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="hp_website_contact">Leave this field blank</label>
+                    <input type="text" id="hp_website_contact" name="website" tabindex="-1" autocomplete="off">
+                  </div>
                   <div class="col-12 d-flex flex-wrap align-items-center gap-3">
                     <button type="submit" class="btn btn-accent" id="sendBtn"><i class="fa-regular fa-paper-plane me-2"></i>Send Message</button>
                     <small class="text-muted-c mono">reply &lt; 24h</small>

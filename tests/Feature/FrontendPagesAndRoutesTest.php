@@ -38,13 +38,7 @@ class FrontendPagesAndRoutesTest extends TestCase
         ];
 
         $expectedScripts = [
-            'assets/frontend/js/modules/api-client.js',
-            'assets/frontend/js/script.js',
-            'assets/frontend/js/modules/contact.js',
-            'assets/frontend/js/modules/newsletter.js',
-            'assets/frontend/js/modules/comments.js',
-            'assets/frontend/js/modules/projects-filter.js',
-            'assets/frontend/js/modules/github-repos.js',
+            'assets/frontend/js/app.bundle.min.js',
         ];
 
         foreach ($paths as $path) {
@@ -57,7 +51,8 @@ class FrontendPagesAndRoutesTest extends TestCase
             $this->assertStringContainsString('property="og:title"', $html);
             $this->assertStringContainsString('property="og:description"', $html);
             $this->assertStringContainsString('property="og:url"', $html);
-            $this->assertStringContainsString('assets/frontend/css/style.css', $html);
+            $this->assertStringContainsString('assets/frontend/css/style.min.css', $html);
+            $this->assertStringContainsString('rel="preload" as="image"', $html);
 
             foreach ($expectedScripts as $scriptPath) {
                 $this->assertStringContainsString($scriptPath, $html);

@@ -68,7 +68,7 @@
                 </div>
                 <div class="project-body">
                   <span class="project-cat">// {{ strtolower($project->category?->name ?? 'project') }}</span>
-                  <h5>{{ $project->title }}</h5>
+                  <h4 class="h5">{{ $project->title }}</h4>
                   <p>{{ $project->summary }}</p>
                   @if (!empty($project->tech_stack_json))
                     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -77,7 +77,7 @@
                       @endforeach
                     </div>
                   @endif
-                  <a href="{{ route('projects.show', $project->slug) }}" class="link-arrow">View details <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="{{ route('projects.show', $project->slug) }}" class="link-arrow" aria-label="View details about {{ $project->title }}">View details <span class="visually-hidden">about {{ $project->title }}</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </div>
             </div>

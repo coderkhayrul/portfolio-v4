@@ -47,11 +47,11 @@
             <div class="profile-wrap reveal d2">
               <div class="profile-card">
                 <div class="avatar-frame">
-                  <img src="{{ asset($profileImg) }}" alt="{{ $ownerName }}">
+                  <img src="{{ asset($profileImg) }}" alt="{{ $ownerName }}" width="400" height="440" fetchpriority="high" decoding="async">
                 </div>
                 <div class="profile-meta">
                   <div>
-                    <h6>{{ $ownerName }}</h6>
+                    <p class="h6 mb-0">{{ $ownerName }}</p>
                     <small class="text-muted-c mono">{{ $settings['role_title'] ?? 'Team Lead · Web Engineer' }}</small>
                   </div>
                   <a href="#contact" class="icon-btn" aria-label="Contact"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>

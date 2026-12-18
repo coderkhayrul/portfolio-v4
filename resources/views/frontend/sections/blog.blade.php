@@ -26,9 +26,9 @@
                     <span><i class="fa-regular fa-calendar me-1"></i>{{ $post->published_at?->format('M Y') }}</span>
                     <span><i class="fa-regular fa-clock me-1"></i>{{ $post->read_time }} min</span>
                   </div>
-                  <h5><a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a></h5>
+                  <h3 class="h5"><a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a></h3>
                   <p>{{ $post->excerpt }}</p>
-                  <a href="{{ route('blog.show', $post->slug) }}" class="link-arrow">Read more <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="{{ route('blog.show', $post->slug) }}" class="link-arrow" aria-label="Read more about {{ $post->title }}">Read more <span class="visually-hidden">about {{ $post->title }}</span><i class="fa-solid fa-arrow-right"></i></a>
                 </div>
               </article>
             </div>

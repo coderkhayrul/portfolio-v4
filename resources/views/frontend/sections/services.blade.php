@@ -21,7 +21,7 @@
               <div class="card-c card-lift service">
                 <span class="num-tag">/{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
                 <div class="service-icon"><i class="{{ $service->icon }}"></i></div>
-                <h4>{{ $service->title }}</h4>
+                <h3 class="h4">{{ $service->title }}</h3>
                 <p>{{ $service->short_desc }}</p>
                 @if (!empty($service->features))
                   <ul>
@@ -30,7 +30,7 @@
                     @endforeach
                   </ul>
                 @endif
-                <a href="{{ route('services') }}#{{ $service->slug }}" class="link-arrow">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{{ route('services') }}#{{ $service->slug }}" class="link-arrow" aria-label="Learn more about {{ $service->title }}">Learn more <span class="visually-hidden">about {{ $service->title }}</span><i class="fa-solid fa-arrow-right"></i></a>
               </div>
             </div>
           @endforeach

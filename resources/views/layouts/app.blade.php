@@ -63,17 +63,24 @@
   <meta name="twitter:description" content="{{ $resolvedDesc }}">
   <meta name="twitter:image" content="{{ $resolvedImage }}">
 
-  <!-- Bootstrap 5.3.3 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <!-- Font Awesome 6.5.2 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Fonts -->
+  <!-- Preconnect & LCP Preload -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="{{ asset('assets/frontend/img/profile.svg') }}" fetchpriority="high">
 
-  <!-- Custom styles -->
-  <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
+  <!-- Bootstrap 5.3.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6.5.2 (non-blocking) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+  <!-- Fonts (non-blocking) -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Custom styles (minified + cache-busted) -->
+  <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.min.css') }}?v={{ file_exists(public_path('assets/frontend/css/style.min.css')) ? filemtime(public_path('assets/frontend/css/style.min.css')) : '1' }}">
   <x-seo.schema :page="$page ?? null" :post="$post ?? null" :project="$project ?? null" />
   @guest
     @if (($siteSettings['seo_ga4_enabled'] ?? '0') === '1' && !empty($siteSettings['seo_ga4']))
@@ -197,7 +204,7 @@
           </div>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
-          <h6>// navigate</h6>
+          <h3 class="h6">// navigate</h3>
           <ul>
             @if (isset($footerMenuPages) && $footerMenuPages->isNotEmpty())
               @foreach ($footerMenuPages as $ftPage)
@@ -214,7 +221,7 @@
           </ul>
         </div>
         <div class="col-6 col-md-4 col-lg-2">
-          <h6>// services</h6>
+          <h3 class="h6">// services</h3>
           <ul>
             <li><a href="{{ route('services') }}#web-design">Web Design</a></li>
             <li><a href="{{ route('services') }}#web-development">Web Development</a></li>
@@ -224,11 +231,14 @@
           </ul>
         </div>
         <div class="col-md-4 col-lg-4">
-          <h6>// newsletter</h6>
+          <h3 class="h6">// newsletter</h3>
           <p class="text-muted-c small">Get new articles and product launches in your inbox.</p>
           <form class="newsletter" id="newsletterForm" data-action="{{ route('api.v1.newsletter.store') }}" novalidate>
             <input type="email" name="email" placeholder="your@email.com" required aria-label="Email">
-            <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off">
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp_website_newsletter">Leave this field blank</label>
+              <input type="text" id="hp_website_newsletter" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
           </form>
         </div>
@@ -274,18 +284,10 @@
     </div>
   </div>
 
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Modular frontend scripts -->
-  <script src="{{ asset('assets/frontend/js/modules/api-client.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/script.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/contact.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/newsletter.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/comments.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/projects-filter.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/github-repos.js') }}"></script>
-  <script src="{{ asset('assets/frontend/js/modules/analytics.js') }}"></script>
+  <!-- Scripts (deferred + bundled) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="{{ asset('assets/frontend/js/app.bundle.min.js') }}?v={{ file_exists(public_path('assets/frontend/js/app.bundle.min.js')) ? filemtime(public_path('assets/frontend/js/app.bundle.min.js')) : '1' }}"></script>
   @stack('scripts')
 </body>
 </html>

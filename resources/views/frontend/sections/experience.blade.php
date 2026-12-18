@@ -27,7 +27,7 @@
                     @else
                       <span class="tl-date">{{ $exp->period }}</span>
                     @endif
-                    <h5>{{ $exp->role }}</h5>
+                    <h3 class="h5">{{ $exp->role }}</h3>
                     <div class="tl-company">
                       <i class="fa-regular fa-building me-1"></i> {{ $exp->company }}
                       @if ($exp->location)

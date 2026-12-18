@@ -4,14 +4,28 @@
 (function ($) {
   const csrfToken = $('meta[name="csrf-token"]').attr("content") || "";
 
+  function isSameOriginUrl(url) {
+    if (!url || /^\/(?!\/)/.test(url)) {
+      return true;
+    }
+    try {
+      return new URL(url, window.location.origin).origin === window.location.origin;
+    } catch (e) {
+      return false;
+    }
+  }
+
   $.ajaxSetup({
-    headers: {
-      "X-CSRF-TOKEN": csrfToken,
-      "X-Requested-With": "XMLHttpRequest",
-      Accept: "application/json",
-    },
-    xhrFields: {
-      withCredentials: true,
+    beforeSend: function (xhr, settings) {
+      if (!isSameOriginUrl(settings.url)) {
+        return;
+      }
+      if (csrfToken) {
+        xhr.setRequestHeader("X-CSRF-TOKEN", csrfToken);
+      }
+      xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+      xhr.setRequestHeader("Accept", "application/json");
+      settings.xhrFields = $.extend({}, settings.xhrFields, { withCredentials: true });
     },
   });
 

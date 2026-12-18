@@ -1,6 +1,7 @@
 /* =========================================================
-   GitHub Repositories Renderer -> GET /api/v1/repositories
-   Syncs from database API and enriches stars/forks from GitHub if online
+   GitHub Repositories Lazy Refresher -> GET /api/v1/repositories
+   SSR renders featured repos immediately; IntersectionObserver refreshes lazily
+   from our own cached API (zero external api.github.com browser CORS calls).
 ========================================================= */
 $(function () {
   const $grid = $("#repoGrid");
@@ -12,6 +13,8 @@ $(function () {
   const username = ($grid.data("username") || "").trim();
   const maxRepos = Number($grid.data("max") || 6);
   const showStars = String($grid.data("show-stars") ?? "1") !== "0";
+  const hasSsrCards = $grid.children().length > 0;
+  let loaded = false;
 
   function escapeHtml(value) {
     return $("<div>").text(value == null ? "" : String(value)).html();
@@ -67,44 +70,36 @@ $(function () {
     $grid.html(html);
   }
 
-  $.getJSON(endpoint).done(function (res) {
-    const dbRepos = res && Array.isArray(res.data) ? res.data : [];
-    if (!dbRepos.length) {
+  function fetchFromCachedApi() {
+    if (loaded) {
       return;
     }
+    loaded = true;
 
-    renderRepos(dbRepos);
+    $.getJSON(endpoint).done(function (res) {
+      const dbRepos = res && Array.isArray(res.data) ? res.data : [];
+      if (dbRepos.length) {
+        renderRepos(dbRepos);
+      }
+    });
+  }
 
-    if (!username) {
-      return;
+  // If SSR already populated repositories, defer refresh until #github enters viewport
+  if (hasSsrCards) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            observer.disconnect();
+            fetchFromCachedApi();
+          }
+        },
+        { rootMargin: "200px" }
+      );
+      observer.observe($grid[0]);
     }
+    return;
+  }
 
-    // Best-effort live GitHub metric enrichment (non-blocking)
-    $.getJSON("https://api.github.com/users/" + encodeURIComponent(username) + "/repos?per_page=100")
-      .done(function (ghRepos) {
-        if (!Array.isArray(ghRepos) || !ghRepos.length) {
-          return;
-        }
-        const byName = {};
-        ghRepos.forEach(function (r) {
-          if (r && r.name) {
-            byName[r.name.toLowerCase()] = r;
-          }
-        });
-
-        const merged = dbRepos.map(function (repo) {
-          const match = byName[(repo.name || "").toLowerCase()];
-          if (!match) {
-            return repo;
-          }
-          return $.extend({}, repo, {
-            stars: match.stargazers_count != null ? match.stargazers_count : repo.stars,
-            forks: match.forks_count != null ? match.forks_count : repo.forks,
-            repo_url: match.html_url || repo.repo_url,
-          });
-        });
-
-        renderRepos(merged);
-      });
-  });
+  fetchFromCachedApi();
 });

@@ -38,7 +38,7 @@
                 @foreach (['frontend', 'backend', 'server'] as $group)
                   @if ($groupedSkills->has($group))
                     <div class="skill-group">
-                      <h6>{{ $group }}</h6>
+                      <h3 class="h6">{{ $group }}</h3>
                       @foreach ($groupedSkills->get($group) as $skill)
                         <span class="skill-tag {{ $skill->is_primary ? 'primary' : '' }}">
                           <i class="{{ $skill->icon_class ?: 'fa-solid fa-code' }}" style="color:{{ $skill->icon_color ?: 'var(--accent-ink)' }}"></i>{{ $skill->name }}

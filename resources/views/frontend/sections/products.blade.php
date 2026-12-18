@@ -34,7 +34,7 @@
                   @endif
                 </div>
                 <div class="product-body">
-                  <h6>{{ $product->title }}</h6>
+                  <h3 class="h6">{{ $product->title }}</h3>
                   <p>{{ $product->short_desc }}</p>
                   <div class="d-flex justify-content-between align-items-center">
                     <span class="price">
@@ -43,7 +43,7 @@
                         <del class="text-muted-c small ms-1">${{ rtrim(rtrim(number_format((float) $product->old_price, 2), '0'), '.') }}</del>
                       @endif
                     </span>
-                    <a href="{{ route('shop') }}" class="icon-btn" aria-label="View"><i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('shop') }}" class="icon-btn" aria-label="View {{ $product->title }}"><i class="fa-solid fa-arrow-right"></i></a>
                   </div>
                 </div>
               </div>
