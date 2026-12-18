@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\Admin\ExperienceController;
 use App\Http\Controllers\Api\V1\Admin\HireController as AdminHireApiController;
 use App\Http\Controllers\Api\V1\Admin\FaqController;
 use App\Http\Controllers\Api\V1\Admin\MailController;
+use App\Http\Controllers\Api\V1\Admin\NotificationController;
 use App\Http\Controllers\Api\V1\Admin\MediaController;
 use App\Http\Controllers\Api\V1\Admin\MessageController;
 use App\Http\Controllers\Api\V1\Admin\PageController;
@@ -120,6 +121,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
             Route::post('/subscribers/import', [SubscriberController::class, 'import'])->name('subscribers.import');
             Route::post('/subscribers/campaign', [SubscriberController::class, 'sendCampaign'])->name('subscribers.campaign');
+            Route::post('/subscribers/send-newsletter', [SubscriberController::class, 'sendNewsletter'])->name('subscribers.send-newsletter');
             Route::apiResource('subscribers', SubscriberController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
 
             Route::apiResource('media', MediaController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
@@ -148,6 +150,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('/settings/mail/test', [MailController::class, 'sendTest'])->name('settings.mail.test');
             Route::post('/emails/send', [MailController::class, 'sendDirect'])->name('emails.send');
             Route::get('/emails/outbound', [MailController::class, 'outboundIndex'])->name('emails.outbound');
+            Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
+            Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
             Route::post('/settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clear-cache');
         });
     });

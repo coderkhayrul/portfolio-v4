@@ -5,17 +5,25 @@ declare(strict_types=1);
 namespace App\Services\Blog;
 
 use App\Events\NewsletterSubscribed;
+use App\Mail\NewsletterCampaignMail;
 use App\Models\NewsletterCampaign;
+use App\Models\OutboundEmail;
 use App\Models\Subscriber;
 use App\Services\System\ActivityLogService;
+use App\Services\System\DynamicMailConfigService;
+use App\Services\System\NotificationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class NewsletterService
 {
     public function __construct(
         private readonly ActivityLogService $activityLogs,
+        private readonly ?DynamicMailConfigService $mailConfig = null,
+        private readonly ?NotificationService $notifications = null,
     ) {}
 
     /**
@@ -49,8 +57,17 @@ class NewsletterService
                     'subscribed_at' => now(),
                 ]
             );
+            $record->ensureUnsubscribeToken();
 
             $this->activityLogs->record('Subscribed', $record->email, 'fa-solid fa-user-plus', 'violet');
+            $this->notifications?->record(
+                type: 'subscriber',
+                title: 'New subscriber: '.$record->email,
+                subtitle: 'Source: '.($record->source ?? 'Footer'),
+                url: route('admin.subscribers.index'),
+                iconClass: 'fa-solid fa-user-plus',
+                tone: 'violet',
+            );
 
             return $record;
         });
@@ -143,6 +160,103 @@ class NewsletterService
 
             return $campaign;
         });
+    }
+
+    /**
+     * Send a branded newsletter email to a single subscriber and update tracking fields.
+     *
+     * @param  array{subject: string, body: string, cta_text?: ?string, cta_url?: ?string}  $data
+     * @return array{sent: int, failed: int, last_sent_at: string, subscriber_id: int}
+     */
+    public function sendToIndividual(Subscriber $subscriber, array $data, ?int $userId = null): array
+    {
+        $this->mailConfig?->apply();
+        $token = $subscriber->ensureUnsubscribeToken();
+        $unsubscribeUrl = route('newsletter.unsubscribe', $token);
+        $now = now();
+
+        $record = OutboundEmail::create([
+            'user_id' => $userId,
+            'recipient_name' => $subscriber->name,
+            'recipient_email' => $subscriber->email,
+            'subject' => (string) $data['subject'],
+            'body' => (string) $data['body'],
+            'delivery_status' => 'sent',
+            'sent_at' => $now,
+        ]);
+
+        try {
+            Mail::to($subscriber->email, $subscriber->name ?: null)->send(
+                new NewsletterCampaignMail(
+                    emailSubject: (string) $data['subject'],
+                    bodyText: (string) $data['body'],
+                    subscriberName: $subscriber->name,
+                    ctaText: $data['cta_text'] ?? null,
+                    ctaUrl: $data['cta_url'] ?? null,
+                    unsubscribeUrl: $unsubscribeUrl,
+                )
+            );
+
+            $subscriber->update([
+                'last_sent_at' => $now,
+                'emails_sent_count' => (int) ($subscriber->emails_sent_count ?? 0) + 1,
+            ]);
+
+            $this->activityLogs->record(
+                'Sent newsletter',
+                $subscriber->email.' — '.$data['subject'],
+                'fa-regular fa-paper-plane',
+                'lime'
+            );
+
+            return [
+                'sent' => 1,
+                'failed' => 0,
+                'last_sent_at' => $now->format('Y-m-d H:i'),
+                'subscriber_id' => $subscriber->id,
+            ];
+        } catch (\Throwable $e) {
+            $record->update([
+                'delivery_status' => 'failed',
+                'error_message' => $e->getMessage(),
+            ]);
+
+            return [
+                'sent' => 0,
+                'failed' => 1,
+                'last_sent_at' => $subscriber->last_sent_at?->format('Y-m-d H:i') ?? '—',
+                'subscriber_id' => $subscriber->id,
+                'error' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
+     * Broadcast a branded newsletter email to all active subscribers.
+     *
+     * @param  array{subject: string, body: string, cta_text?: ?string, cta_url?: ?string}  $data
+     * @return array{sent: int, failed: int, total: int}
+     */
+    public function sendToAllActive(array $data, ?int $userId = null): array
+    {
+        $subscribers = Subscriber::query()
+            ->where('is_active', true)
+            ->get();
+
+        $sent = 0;
+        $failed = 0;
+
+        foreach ($subscribers as $subscriber) {
+            $result = $this->sendToIndividual($subscriber, $data, $userId);
+            $sent += $result['sent'];
+            $failed += $result['failed'];
+        }
+
+        return [
+            'sent' => $sent,
+            'failed' => $failed,
+            'total' => $subscribers->count(),
+        ];
     }
 
     /**

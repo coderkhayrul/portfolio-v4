@@ -11,6 +11,7 @@ use App\Models\MessageReply;
 use App\Services\System\ActivityLogService;
 use App\Services\System\DynamicMailConfigService;
 use App\Services\System\MediaService;
+use App\Services\System\NotificationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
@@ -23,6 +24,7 @@ class MessageService
         private readonly ActivityLogService $activityLogs,
         private readonly MediaService $media,
         private readonly DynamicMailConfigService $mailConfig,
+        private readonly ?NotificationService $notifications = null,
     ) {}
 
     /**
@@ -116,6 +118,14 @@ class MessageService
             ]);
 
             $this->activityLogs->record('New message', $created->name.' ('.($created->subject ?? $created->service ?? 'General').')', 'fa-solid fa-envelope', 'sky');
+            $this->notifications?->record(
+                type: 'message',
+                title: 'New message from '.$created->name,
+                subtitle: (string) ($created->subject ?? $created->service ?? 'Contact inquiry'),
+                url: route('admin.messages.index'),
+                iconClass: 'fa-solid fa-envelope',
+                tone: 'lime',
+            );
 
             return $created;
         });

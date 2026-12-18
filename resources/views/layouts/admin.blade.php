@@ -5,7 +5,9 @@
   $unreadCount = (int) ($unread_messages ?? 0);
   $pendingCount = (int) ($pending_comments ?? 0);
   $newHireCount = (int) ($new_hire_inquiries ?? 0);
-  $hasAlerts = $unreadCount > 0 || $pendingCount > 0 || $newHireCount > 0;
+  $topbarNotifs = $topbarNotifications ?? collect();
+  $unreadNotifCount = (int) ($unreadNotificationsCount ?? 0);
+  $hasAlerts = $unreadNotifCount > 0;
   $notificationItems = $notifications ?? [];
 @endphp
 <!DOCTYPE html>
@@ -102,17 +104,23 @@
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button>
 
         <div class="dropdown">
-          <button class="icon-btn {{ $hasAlerts ? 'has-dot' : '' }}" type="button" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <button class="icon-btn {{ $hasAlerts ? 'has-dot' : '' }}" id="notifBellBtn" type="button" data-bs-toggle="dropdown" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
           <div class="dropdown-menu dropdown-menu-end drop-panel">
-            <div class="drop-head"><b>Notifications</b><a href="#" class="js-mark-read">Mark all read</a></div>
-            @forelse ($notificationItems as $item)
-              <a href="{{ $item['url'] }}" class="drop-item {{ $item['unread'] ? 'unread' : '' }}">
-                <span class="di-icon {{ $item['tone'] }}"><i class="{{ $item['icon'] }}"></i></span>
-                <span><b>{{ $item['title'] }}</b><small>{{ $item['time'] }}</small></span>
-              </a>
-            @empty
-              <div class="px-3 py-3 text-muted-c small">All caught up &mdash; no new notifications.</div>
-            @endforelse
+            <div class="drop-head"><b>Notifications <span class="badge-s muted ms-1" id="notifUnreadBadge">{{ $unreadNotifCount }}</span></b><a href="#" class="js-mark-read" data-url="{{ route('api.v1.admin.notifications.mark-all-read') }}">Mark all read</a></div>
+            <div id="topbarNotifList">
+              @forelse ($topbarNotifs as $item)
+                <a
+                  href="{{ $item->url ?: route('admin.dashboard') }}"
+                  class="drop-item js-notif-item {{ $item->read_at === null ? 'unread' : '' }}"
+                  data-read-url="{{ route('api.v1.admin.notifications.read', $item) }}"
+                >
+                  <span class="di-icon {{ $item->tone ?: 'lime' }}"><i class="{{ $item->icon_class ?: 'fa-solid fa-bell' }}"></i></span>
+                  <span><b>{{ $item->title }}</b><small>{{ $item->created_at?->diffForHumans(short: true) }}</small></span>
+                </a>
+              @empty
+                <div class="px-3 py-3 text-muted-c small">All caught up &mdash; no new notifications.</div>
+              @endforelse
+            </div>
             <a href="{{ route('admin.messages.index') }}" class="drop-foot">View all notifications</a>
           </div>
         </div>
@@ -216,6 +224,8 @@
   <script src="{{ asset('assets/admin/js/modules/media.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/seo-settings.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/mail-admin.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/notifications.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/subscribers.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

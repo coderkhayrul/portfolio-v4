@@ -17,7 +17,9 @@
     <div class="head-actions">
       <button type="button" class="btn btn-ghost" data-bs-toggle="modal" data-bs-target="#importModal"><i class="fa-solid fa-file-import me-2"></i>Import</button>
       <button type="button" class="btn btn-ghost js-export"><i class="fa-solid fa-file-export me-2"></i>Export CSV</button>
-      <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#newsModal"><i class="fa-regular fa-paper-plane me-2"></i>Send newsletter</button>
+      <button type="button" class="btn btn-accent js-open-newsletter-modal" data-mode="all">
+        <i class="fa-regular fa-paper-plane me-2"></i>Broadcast to All Active
+      </button>
     </div>
   </div>
 
@@ -61,6 +63,7 @@
             <th>Source</th>
             <th>Status</th>
             <th>Open rate</th>
+            <th>Last Sent</th>
             <th>Subscribed</th>
             <th class="text-end">Actions</th>
           </tr>
@@ -90,8 +93,19 @@
               <td data-label="Source">{{ $sub->source ?? 'Footer' }}</td>
               <td data-label="Status"><span class="badge-s js-sub-badge {{ $badgeCls }}">{{ $statusTxt }}</span></td>
               <td data-label="Open rate"><div class="open-rate"><span><i style="width:{{ $rate }}%"></i></span><b class="mono">{{ $rate }}%</b></div></td>
+              <td data-label="Last Sent" class="mono text-nowrap js-last-sent">{{ $sub->last_sent_at?->format('Y-m-d H:i') ?? '—' }}</td>
               <td data-label="Subscribed" class="mono text-nowrap s-date">{{ ($sub->subscribed_at ?? $sub->created_at)?->format('Y-m-d') }}</td>
               <td class="text-end col-actions text-nowrap">
+                <button
+                  type="button"
+                  class="act-btn js-open-newsletter-modal"
+                  data-mode="individual"
+                  data-subscriber-id="{{ $sub->id }}"
+                  data-subscriber-name="{{ $displayName }}"
+                  data-subscriber-email="{{ $sub->email }}"
+                  title="Send Newsletter"
+                  {{ $status !== 'active' ? 'disabled' : '' }}
+                ><i class="fa-regular fa-paper-plane"></i></button>
                 <a href="mailto:{{ $sub->email }}" class="act-btn" title="Email"><i class="fa-regular fa-envelope"></i></a>
                 <button
                   type="button"
@@ -109,7 +123,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="7" class="text-center text-muted-c py-4">No newsletter subscribers yet.</td></tr>
+            <tr><td colspan="8" class="text-center text-muted-c py-4">No newsletter subscribers yet.</td></tr>
           @endforelse
         </tbody>
       </table>
@@ -207,6 +221,52 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-accent btn-sm"><i class="fa-regular fa-paper-plane me-2"></i>Send newsletter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Branded Individual / Broadcast Newsletter Modal -->
+  <div class="modal fade" id="sendNewsletterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <form class="modal-content" id="sendNewsletterForm" data-action="{{ route('api.v1.admin.subscribers.send-newsletter') }}" novalidate>
+        @csrf
+        <input type="hidden" name="recipient_mode" id="snRecipientMode" value="all">
+        <input type="hidden" name="subscriber_id" id="snSubscriberId" value="">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="snModalTitle">Send Newsletter</h5>
+            <small class="text-muted-c" id="snRecipientHint">Broadcasting to <b class="text-accent">{{ $stats['active'] ?? 0 }}</b> active subscribers</small>
+          </div>
+          <button type="button" class="icon-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3 d-none" id="snIndividualBadgeWrap">
+            <span class="badge-s ok"><i class="fa-regular fa-user me-1"></i>To: <span id="snIndividualBadge"></span></span>
+          </div>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label" for="snSubject">Subject *</label>
+              <input type="text" class="form-control" id="snSubject" name="subject" placeholder="e.g. New guide: Laravel queues in production" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="snBody">Newsletter Content *</label>
+              <textarea class="form-control" id="snBody" name="body" rows="6" placeholder="Write your update for subscribers…" required></textarea>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="snCtaText">CTA Button Label <small class="text-muted-c fw-normal">optional</small></label>
+              <input type="text" class="form-control" id="snCtaText" name="cta_text" placeholder="Read Full Article">
+            </div>
+            <div class="col-md-7">
+              <label class="form-label" for="snCtaUrl">CTA Button URL <small class="text-muted-c fw-normal">optional</small></label>
+              <input type="url" class="form-control" id="snCtaUrl" name="cta_url" placeholder="https://khayrul.dev/blog/...">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-accent btn-sm"><i class="fa-regular fa-paper-plane me-2"></i>Send Newsletter</button>
         </div>
       </form>
     </div>

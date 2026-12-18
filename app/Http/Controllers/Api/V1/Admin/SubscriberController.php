@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Admin\ImportSubscribersRequest;
 use App\Http\Requests\V1\Admin\SendNewsletterCampaignRequest;
+use App\Http\Requests\V1\Admin\SendSubscriberNewsletterRequest;
 use App\Http\Requests\V1\Admin\StoreSubscriberRequest;
 use App\Http\Requests\V1\Admin\UpdateSubscriberRequest;
 use App\Http\Resources\V1\NewsletterCampaignResource;
@@ -69,6 +70,31 @@ class SubscriberController extends Controller
         $campaign = $this->newsletter->createCampaign($request->validated());
 
         return (new NewsletterCampaignResource($campaign))->response()->setStatusCode(201);
+    }
+
+    public function sendNewsletter(SendSubscriberNewsletterRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $userId = $request->user()?->id;
+
+        if ($validated['recipient_mode'] === 'individual') {
+            $subscriber = Subscriber::findOrFail((int) $validated['subscriber_id']);
+            $result = $this->newsletter->sendToIndividual($subscriber, $validated, $userId);
+
+            return response()->json([
+                'message' => $result['sent'] > 0
+                    ? "Newsletter sent to {$subscriber->email}."
+                    : 'Newsletter failed to send: '.($result['error'] ?? 'SMTP error'),
+                'data' => $result,
+            ], $result['sent'] > 0 ? 200 : 422);
+        }
+
+        $result = $this->newsletter->sendToAllActive($validated, $userId);
+
+        return response()->json([
+            'message' => "Newsletter broadcast complete: {$result['sent']} sent, {$result['failed']} failed.",
+            'data' => $result,
+        ]);
     }
 
     public function destroy(Subscriber $subscriber): JsonResponse

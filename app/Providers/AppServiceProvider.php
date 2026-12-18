@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\Engagement\AnalyticsService;
 use App\Services\System\DynamicMailConfigService;
+use App\Services\System\NotificationService;
 use App\Services\System\SettingService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -38,7 +39,8 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layouts.admin', function (BladeView $view): void {
             $badges = app(AnalyticsService::class)->sidebarBadges();
-            $view->with($badges);
+            $notifPayload = app(NotificationService::class)->topbarPayload(10);
+            $view->with(array_merge($badges, $notifPayload));
         });
 
         View::composer(['layouts.app', 'frontend.*'], function (BladeView $view): void {

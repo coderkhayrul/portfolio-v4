@@ -7,6 +7,7 @@ namespace App\Services\Blog;
 use App\Models\Comment;
 use App\Models\Post;
 use App\Services\System\ActivityLogService;
+use App\Services\System\NotificationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
@@ -14,6 +15,7 @@ class CommentService
 {
     public function __construct(
         private readonly ActivityLogService $activityLogs,
+        private readonly ?NotificationService $notifications = null,
     ) {}
 
     /**
@@ -72,6 +74,14 @@ class CommentService
             ]);
 
             $this->activityLogs->record('New comment', $comment->name.' on '.$post->title, 'fa-solid fa-comments', 'sky');
+            $this->notifications?->record(
+                type: 'comment',
+                title: 'Pending comment from '.$comment->name,
+                subtitle: $post->title,
+                url: route('admin.comments.index'),
+                iconClass: 'fa-solid fa-comments',
+                tone: 'sky',
+            );
 
             return $comment;
         });

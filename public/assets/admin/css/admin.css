@@ -296,7 +296,24 @@ h1, h2, h3, h4, h5, h6 { color: var(--text); }
 
 /* modal */
 .modal-content { background: var(--bg-2); border: 1px solid var(--border-strong); border-radius: 22px; color: var(--text); }
-.modal-header, .modal-footer { border-color: var(--border); }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header .modal-title {
+  margin: 0;
+  line-height: 1.3;
+}
+.modal-header .icon-btn,
+.modal-header .btn-close {
+  margin-left: auto !important;
+  flex-shrink: 0;
+}
+.modal-footer { border-color: var(--border); }
 .modal-title { font-weight: 700; }
 .qc-item { display: flex; flex-direction: column; gap: .2rem; padding: 1.1rem; border-radius: 16px; background: var(--card); border: 1px solid var(--border); transition: all .2s; height: 100%; }
 .qc-item i { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: rgba(198, 244, 50, .12); color: var(--accent-ink); margin-bottom: .5rem; }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\ActivityLog;
+use App\Models\AdminNotification;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\DigitalProduct;
@@ -1463,6 +1464,36 @@ class PortfolioSeeder extends Seeder
             foreach ($logs as $log) {
                 ActivityLog::create($log);
             }
+        }
+
+        if (AdminNotification::count() === 0) {
+            AdminNotification::create([
+                'type' => 'message',
+                'title' => 'New message from Tanvir Ahmed',
+                'subtitle' => 'Multi-vendor clothing storefront with bKash & Steadfast',
+                'url' => route('admin.messages.index'),
+                'icon_class' => 'fa-solid fa-envelope',
+                'tone' => 'lime',
+                'read_at' => null,
+            ]);
+            AdminNotification::create([
+                'type' => 'comment',
+                'title' => 'Pending comment on "Structuring large Laravel projects"',
+                'subtitle' => 'Sadia Rahman',
+                'url' => route('admin.comments.index'),
+                'icon_class' => 'fa-solid fa-comments',
+                'tone' => 'sky',
+                'read_at' => null,
+            ]);
+            AdminNotification::create([
+                'type' => 'subscriber',
+                'title' => 'Subscriber: dev.community@khayrul.dev',
+                'subtitle' => 'Newsletter signup',
+                'url' => route('admin.subscribers.index'),
+                'icon_class' => 'fa-solid fa-user-plus',
+                'tone' => 'violet',
+                'read_at' => now()->subHour(),
+            ]);
         }
     }
 

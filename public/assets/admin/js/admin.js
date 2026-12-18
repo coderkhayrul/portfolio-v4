@@ -57,13 +57,7 @@ $(function () {
   $(".js-today").text(now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric" }));
   $(".js-year").text(now.getFullYear());
 
-  /* ---------- Notifications ---------- */
-  $(".js-mark-read").on("click", function (e) {
-    e.preventDefault();
-    $(".drop-item").removeClass("unread");
-    $(".icon-btn.has-dot").removeClass("has-dot");
-    toast("All notifications marked as read.");
-  });
+  /* ---------- Notifications handled persistently in modules/notifications.js ---------- */
 
   /* =========================================================
      VISITORS / ACTIVITY CHART (pure SVG — database-driven)

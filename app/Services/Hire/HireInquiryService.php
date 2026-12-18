@@ -8,6 +8,7 @@ use App\Events\HireInquiryReceived;
 use App\Models\HireInquiry;
 use App\Services\Engagement\AnalyticsService;
 use App\Services\System\ActivityLogService;
+use App\Services\System\NotificationService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -21,6 +22,7 @@ class HireInquiryService
     public function __construct(
         private readonly ActivityLogService $activityLogs,
         private readonly AnalyticsService $analytics,
+        private readonly ?NotificationService $notifications = null,
     ) {}
 
     public function paginate(?string $status = null, int $perPage = 20): LengthAwarePaginator
@@ -70,6 +72,14 @@ class HireInquiryService
                 $inquiry->name.' — '.$inquiry->engagement_type,
                 'fa-solid fa-handshake',
                 'lime'
+            );
+            $this->notifications?->record(
+                type: 'hire',
+                title: 'New Hire Inquiry from '.$inquiry->name,
+                subtitle: $inquiry->engagement_type.' · '.$inquiry->service_needed,
+                url: route('admin.hire.index'),
+                iconClass: 'fa-solid fa-handshake',
+                tone: 'amber',
             );
 
             return $inquiry;
