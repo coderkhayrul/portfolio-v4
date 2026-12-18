@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\Admin\ErrorPageController;
 use App\Http\Controllers\Api\V1\Admin\ExperienceController;
 use App\Http\Controllers\Api\V1\Admin\HireController as AdminHireApiController;
 use App\Http\Controllers\Api\V1\Admin\FaqController;
+use App\Http\Controllers\Api\V1\Admin\MailController;
 use App\Http\Controllers\Api\V1\Admin\MediaController;
 use App\Http\Controllers\Api\V1\Admin\MessageController;
 use App\Http\Controllers\Api\V1\Admin\PageController;
@@ -143,6 +144,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             });
             Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
             Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+            Route::post('/settings/mail', [MailController::class, 'saveSettings'])->name('settings.mail.save');
+            Route::post('/settings/mail/test', [MailController::class, 'sendTest'])->name('settings.mail.test');
+            Route::post('/emails/send', [MailController::class, 'sendDirect'])->name('emails.send');
+            Route::get('/emails/outbound', [MailController::class, 'outboundIndex'])->name('emails.outbound');
             Route::post('/settings/clear-cache', [SettingController::class, 'clearCache'])->name('settings.clear-cache');
         });
     });

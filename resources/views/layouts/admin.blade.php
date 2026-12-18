@@ -215,6 +215,7 @@
   <script src="{{ asset('assets/admin/js/modules/engagement.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/media.js') }}"></script>
   <script src="{{ asset('assets/admin/js/modules/seo-settings.js') }}"></script>
+  <script src="{{ asset('assets/admin/js/modules/mail-admin.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

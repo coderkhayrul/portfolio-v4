@@ -87,6 +87,7 @@ jQuery(($) => {
       $("#rbTo").text(msg.name || "Sender");
       $("#mrMeta").text(`IP ${msg.ip || "—"} · Sent from ${msg.source_page || "/#contact"}`);
       $("#leadStatus").val(msg.lead_status || "New");
+      $("#replySubject").val(`Re: ${msg.subject || `${msg.service || "Project"} inquiry`}`);
       $("#replyForm").attr("data-action", replyUrl || "").attr("data-name", msg.name || "");
       renderThread(msg.replies || []);
 
@@ -239,6 +240,10 @@ jQuery(($) => {
       }
 
       const fd = new FormData();
+      const subject = ($("#replySubject").val() || "").trim();
+      if (subject) {
+        fd.append("subject", subject);
+      }
       fd.append("body", body);
       const fileInput = $("#replyAttach")[0];
       if (fileInput && fileInput.files && fileInput.files[0]) {
@@ -251,10 +256,12 @@ jQuery(($) => {
           const updated = (res && res.data) || {};
           const $item = $("#mailApp").data("active-item");
           if ($item) {
-            const msg = { ...($item.data("msg") || {}), replies: updated.replies_json || [], is_read: true };
+            const msg = { ...($item.data("msg") || {}), replies: updated.replies || updated.replies_json || [], is_read: true, status: "replied" };
             $item.data("msg", msg).removeClass("unread");
+            $item.find(".mi-tags .badge-s").first().attr("class", "badge-s ok").text("Replied");
             renderThread(msg.replies);
           }
+          api.toast((res && res.message) || "Reply sent.");
           $("#replyText").val("");
           $("#replyAttach").val("");
           $("#attachName").text("Attach");

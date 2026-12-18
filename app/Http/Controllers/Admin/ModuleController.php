@@ -11,10 +11,12 @@ use App\Services\Blog\PostService;
 use App\Services\Career\ExperienceService;
 use App\Services\Career\ServiceOfferingService;
 use App\Services\Career\SkillService;
+use App\Services\Engagement\MailDispatchService;
 use App\Services\Engagement\MessageService;
 use App\Services\Portfolio\CategoryTagService;
 use App\Services\Portfolio\ProductService;
 use App\Services\Portfolio\RepositoryService;
+use App\Services\System\DynamicMailConfigService;
 use App\Services\System\MediaService;
 use App\Services\System\PageService;
 use App\Services\System\SeoService;
@@ -77,11 +79,13 @@ class ModuleController extends Controller
         ]);
     }
 
-    public function messages(MessageService $messages): View
+    public function messages(MessageService $messages, MailDispatchService $mailDispatch): View
     {
         return view('admin.messages.index', [
             'messages' => $messages->paginate(null, 50),
             'folderCounts' => $messages->folderCounts(),
+            'quickContacts' => $mailDispatch->quickContacts(),
+            'outboundEmails' => $mailDispatch->recentOutbound(30),
         ]);
     }
 
@@ -128,11 +132,12 @@ class ModuleController extends Controller
         ]);
     }
 
-    public function settings(SettingService $settings): View
+    public function settings(SettingService $settings, DynamicMailConfigService $mailConfig): View
     {
         return view('admin.settings.index', [
             'settings' => $settings->all()->groupBy('group'),
             'settingMap' => $settings->keyValueMap(),
+            'mailSettings' => $mailConfig->forForm(),
         ]);
     }
 }

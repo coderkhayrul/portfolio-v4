@@ -5,19 +5,24 @@ declare(strict_types=1);
 namespace App\Services\Engagement;
 
 use App\Events\ContactMessageReceived;
+use App\Mail\CustomerEmailMail;
 use App\Models\Message;
+use App\Models\MessageReply;
 use App\Services\System\ActivityLogService;
+use App\Services\System\DynamicMailConfigService;
 use App\Services\System\MediaService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class MessageService
 {
     public function __construct(
         private readonly ActivityLogService $activityLogs,
         private readonly MediaService $media,
+        private readonly DynamicMailConfigService $mailConfig,
     ) {}
 
     /**
@@ -28,6 +33,7 @@ class MessageService
         $folder = $filters['folder'] ?? null;
 
         return Message::query()
+            ->with('replies')
             ->when($unreadOnly === true, fn ($query) => $query->where('is_read', false))
             ->when($unreadOnly === false, fn ($query) => $query->where('is_read', true))
             ->when($folder === 'starred', fn ($query) => $query->where('is_starred', true)->where('folder', '!=', 'trash'))
@@ -131,31 +137,105 @@ class MessageService
         });
     }
 
-    public function reply(Message $message, string $body, ?UploadedFile $attachment = null): Message
+    public function reply(Message $message, string $body, ?UploadedFile $attachment = null, ?string $subject = null, ?int $userId = null): Message
     {
-        return DB::transaction(function () use ($message, $body, $attachment): Message {
-            $attachmentPath = null;
-            if ($attachment !== null) {
-                $uploaded = $this->media->upload($attachment, 'Reply attachment to '.$message->name, 'attachments', 'Documents');
-                $attachmentPath = $uploaded->file_path;
-            }
+        return $this->replyToCustomer($message, $subject, $body, $userId, $attachment);
+    }
+
+    /**
+     * Save a reply in message_replies, update message status, and dispatch branded HTML email.
+     */
+    public function replyToCustomer(
+        Message $message,
+        ?string $subject,
+        string $body,
+        ?int $userId = null,
+        ?UploadedFile $attachment = null,
+    ): Message {
+        $resolvedSubject = trim((string) $subject) !== ''
+            ? trim((string) $subject)
+            : 'Re: '.($message->subject ?: ($message->service ? $message->service.' inquiry' : 'Your inquiry'));
+
+        $attachmentPath = null;
+        if ($attachment !== null) {
+            $uploaded = $this->media->upload($attachment, 'Reply attachment to '.$message->name, 'attachments', 'Documents');
+            $attachmentPath = $uploaded->file_path;
+        }
+
+        $reply = DB::transaction(function () use ($message, $resolvedSubject, $body, $userId, $attachmentPath): MessageReply {
+            $created = $message->replies()->create([
+                'user_id' => $userId,
+                'subject' => $resolvedSubject,
+                'body' => $body,
+                'attachment_path' => $attachmentPath,
+                'delivery_status' => 'queued',
+            ]);
 
             $replies = is_array($message->replies_json) ? $message->replies_json : [];
             $replies[] = [
+                'subject' => $resolvedSubject,
                 'body' => $body,
                 'attachment_path' => $attachmentPath,
                 'sent_at' => now()->toIso8601String(),
+                'delivery_status' => 'queued',
             ];
 
             $message->update([
                 'replies_json' => $replies,
                 'is_read' => true,
+                'status' => 'replied',
+                'replied_at' => now(),
             ]);
 
-            $this->activityLogs->record('Replied to message', $message->name, 'fa-solid fa-reply', 'lime');
-
-            return $message->refresh();
+            return $created;
         });
+
+        try {
+            $this->mailConfig->apply();
+
+            Mail::to($message->email, $message->name)->send(
+                new CustomerEmailMail(
+                    emailSubject: $resolvedSubject,
+                    bodyText: $body,
+                    recipientName: $message->name,
+                    quotedOriginal: $message->message,
+                    attachmentPath: $attachmentPath,
+                    replyToEmail: $this->mailConfig->replyToAddress(),
+                )
+            );
+
+            $reply->update([
+                'delivery_status' => 'sent',
+                'error_message' => null,
+                'sent_at' => now(),
+            ]);
+
+            $this->syncLastReplyStatus($message, 'sent');
+            $this->activityLogs->record('Replied to message', $message->name.' (email sent)', 'fa-solid fa-reply', 'lime');
+        } catch (\Throwable $e) {
+            $reply->update([
+                'delivery_status' => 'failed',
+                'error_message' => $e->getMessage(),
+            ]);
+
+            $this->syncLastReplyStatus($message, 'failed', $e->getMessage());
+            $this->activityLogs->record('Reply email failed', $message->name.' (SMTP error)', 'fa-solid fa-circle-exclamation', 'rose');
+        }
+
+        return $message->fresh(['replies']);
+    }
+
+    private function syncLastReplyStatus(Message $message, string $status, ?string $error = null): void
+    {
+        $replies = is_array($message->replies_json) ? $message->replies_json : [];
+        if ($replies !== []) {
+            $lastIdx = count($replies) - 1;
+            $replies[$lastIdx]['delivery_status'] = $status;
+            if ($error !== null) {
+                $replies[$lastIdx]['error_message'] = $error;
+            }
+            $message->update(['replies_json' => $replies]);
+        }
     }
 
     public function markAllRead(): int

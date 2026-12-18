@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\Engagement\AnalyticsService;
+use App\Services\System\DynamicMailConfigService;
 use App\Services\System\SettingService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -28,6 +29,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        app(DynamicMailConfigService::class)->apply();
 
         RateLimiter::for('admin', function (Request $request): Limit {
             return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());

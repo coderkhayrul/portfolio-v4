@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Message extends Model
 {
@@ -23,6 +24,8 @@ class Message extends Model
         'replies_json',
         'meta_json',
         'is_read',
+        'status',
+        'replied_at',
         'folder',
         'is_starred',
         'lead_status',
@@ -41,6 +44,12 @@ class Message extends Model
             'meta_json' => 'array',
             'is_read' => 'boolean',
             'is_starred' => 'boolean',
+            'replied_at' => 'datetime',
         ];
+    }
+
+    public function replies(): MorphMany
+    {
+        return $this->morphMany(MessageReply::class, 'repliable')->latest();
     }
 }

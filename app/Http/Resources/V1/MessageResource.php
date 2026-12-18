@@ -26,9 +26,21 @@ class MessageResource extends JsonResource
             'budget' => $this->budget,
             'message' => $this->message,
             'attachment_path' => $this->attachment_path,
-            'replies' => $this->replies_json ?? [],
+            'replies' => $this->relationLoaded('replies') && $this->replies->isNotEmpty()
+                ? $this->replies->map(fn ($r): array => [
+                    'id' => $r->id,
+                    'subject' => $r->subject,
+                    'body' => $r->body,
+                    'attachment_path' => $r->attachment_path,
+                    'delivery_status' => $r->delivery_status,
+                    'error_message' => $r->error_message,
+                    'sent_at' => $r->sent_at?->toIso8601String() ?? $r->created_at?->toIso8601String(),
+                ])->values()->all()
+                : ($this->replies_json ?? []),
             'meta' => $this->meta_json ?? [],
             'is_read' => $this->is_read,
+            'status' => $this->status ?? ($this->replied_at ? 'replied' : ($this->is_read ? 'read' : 'unread')),
+            'replied_at' => $this->replied_at?->toIso8601String(),
             'folder' => $this->folder ?? 'inbox',
             'is_starred' => (bool) $this->is_starred,
             'lead_status' => $this->lead_status ?? 'New',

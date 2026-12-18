@@ -43,15 +43,26 @@ class MessageController extends Controller
         return new MessageResource($this->messages->update($message, $request->validated()));
     }
 
-    public function reply(ReplyMessageRequest $request, Message $message): MessageResource
+    public function reply(ReplyMessageRequest $request, Message $message): JsonResponse
     {
-        return new MessageResource(
-            $this->messages->reply(
-                $message,
-                (string) $request->validated('body'),
-                $request->file('attachment')
-            )
+        $updated = $this->messages->replyToCustomer(
+            message: $message,
+            subject: $request->validated('subject'),
+            body: (string) $request->validated('body'),
+            userId: $request->user()?->id,
+            attachment: $request->file('attachment'),
         );
+
+        $latestReply = $updated->replies->first();
+        $sent = $latestReply?->delivery_status === 'sent';
+
+        return response()->json([
+            'message' => $sent
+                ? 'Reply saved and emailed to '.$message->email.'.'
+                : 'Reply saved, but email delivery failed: '.($latestReply?->error_message ?? 'Unknown SMTP error'),
+            'delivery_status' => $latestReply?->delivery_status ?? 'sent',
+            'data' => new MessageResource($updated),
+        ]);
     }
 
     public function markAllRead(): JsonResponse

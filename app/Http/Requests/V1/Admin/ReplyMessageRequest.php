@@ -19,6 +19,7 @@ class ReplyMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'subject' => ['nullable', 'string', 'max:200'],
             'body' => ['required', 'string', 'min:2', 'max:5000'],
             'attachment' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf,doc,docx,zip', 'max:5120'],
         ];

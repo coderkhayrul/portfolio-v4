@@ -44,6 +44,9 @@
         <button class="st-tab" data-bs-toggle="pill" data-bs-target="#tab-email" type="button" role="tab" data-hash="email">
           <i class="fa-solid fa-envelope-open-text"></i><span><b>Notifications</b><small>Alerts &amp; contact routing</small></span>
         </button>
+        <button class="st-tab" data-bs-toggle="pill" data-bs-target="#tab-mail" type="button" role="tab" data-hash="mail">
+          <i class="fa-solid fa-server"></i><span><b>Mail / SMTP</b><small>Dynamic email &amp; test</small></span>
+        </button>
         <button class="st-tab" data-bs-toggle="pill" data-bs-target="#tab-seo" type="button" role="tab" data-hash="seo">
           <i class="fa-solid fa-magnifying-glass-chart"></i><span><b>SEO &amp; OG</b><small>Meta tags &amp; share image</small></span>
         </button>
@@ -296,6 +299,93 @@
           </div>
         </div>
       </form>
+
+      <!-- ============ DYNAMIC MAIL / SMTP (STANDALONE FORM) ============ -->
+      @php $ms = $mailSettings ?? []; @endphp
+      <div class="tab-content mt-0">
+        <div class="tab-pane fade" id="tab-mail" role="tabpanel">
+          <div class="st-head"><h4>Mail &amp; SMTP Configuration</h4><p>Configure encrypted database-driven SMTP credentials applied at runtime with instant fallback to <span class="mono">.env</span>.</p></div>
+
+          <form id="mailSettingsForm" class="a-card st-card mb-4" data-action="{{ route('api.v1.admin.settings.mail.save') }}" novalidate>
+            @csrf
+            <div class="st-card-head"><h5>SMTP Server Credentials</h5><small>Leave password blank to preserve the existing encrypted password.</small></div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="switch-row">
+                  <span><b>Enable Dynamic DB Mail Config</b><small>Overrides <span class="mono">.env</span> mail configuration immediately when active.</small></span>
+                  <span class="form-switch-c">
+                    <input type="checkbox" name="mail_is_active" id="mailIsActive" value="1" {{ !empty($ms['mail_is_active']) ? 'checked' : '' }}><span></span>
+                  </span>
+                </label>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailDriver">Mail Driver *</label>
+                <select class="form-select" id="mailDriver" name="mail_driver">
+                  @foreach (['smtp' => 'SMTP', 'sendmail' => 'Sendmail', 'log' => 'Log (Testing)'] as $drv => $lbl)
+                    <option value="{{ $drv }}" {{ ($ms['mail_driver'] ?? 'smtp') === $drv ? 'selected' : '' }}>{{ $lbl }}</option>
+                  @endforeach
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label" for="mailHost">SMTP Host</label>
+                <input type="text" class="form-control mono" id="mailHost" name="mail_host" value="{{ $ms['mail_host'] ?? 'smtp.gmail.com' }}" placeholder="smtp.gmail.com">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label" for="mailPort">Port</label>
+                <input type="number" class="form-control mono" id="mailPort" name="mail_port" value="{{ $ms['mail_port'] ?? '587' }}" placeholder="587">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailEncryption">Encryption</label>
+                <select class="form-select" id="mailEncryption" name="mail_encryption">
+                  @foreach (['tls' => 'TLS (587)', 'ssl' => 'SSL (465)', 'none' => 'None'] as $enc => $lbl)
+                    <option value="{{ $enc }}" {{ ($ms['mail_encryption'] ?? 'tls') === $enc ? 'selected' : '' }}>{{ $lbl }}</option>
+                  @endforeach
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailUsername">SMTP Username</label>
+                <input type="text" class="form-control mono" id="mailUsername" name="mail_username" value="{{ $ms['mail_username'] ?? '' }}" autocomplete="off">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailPassword">SMTP Password @if (!empty($ms['has_password']))<span class="badge-s ok ms-1">Saved</span>@endif</label>
+                <div class="input-group">
+                  <input type="password" class="form-control mono" id="mailPassword" name="mail_password" placeholder="{{ !empty($ms['has_password']) ? '•••••••• (unchanged)' : 'App password' }}" autocomplete="new-password">
+                  <button type="button" class="btn btn-ghost js-toggle-pw" data-target="#mailPassword" aria-label="Show/hide password"><i class="fa-regular fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailFromAddr">From Address *</label>
+                <input type="email" class="form-control" id="mailFromAddr" name="mail_from_address" value="{{ $ms['mail_from_address'] ?? 'hello@khayrul.dev' }}" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailFromName">From Name *</label>
+                <input type="text" class="form-control" id="mailFromName" name="mail_from_name" value="{{ $ms['mail_from_name'] ?? 'Khayrul Islam Shanto' }}" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="mailReplyTo">Reply-To Address</label>
+                <input type="email" class="form-control" id="mailReplyTo" name="mail_reply_to" value="{{ $ms['mail_reply_to'] ?? 'hello@khayrul.dev' }}">
+              </div>
+              <div class="col-12 d-flex justify-content-end pt-2">
+                <button type="submit" class="btn btn-accent"><i class="fa-solid fa-floppy-disk me-2"></i>Save Mail Settings</button>
+              </div>
+            </div>
+          </form>
+
+          <form id="testMailForm" class="a-card st-card" data-action="{{ route('api.v1.admin.settings.mail.test') }}" novalidate>
+            @csrf
+            <div class="st-card-head"><h5>Send Diagnostic Test Email</h5><small>Verify live SMTP delivery before replying to customers.</small></div>
+            <div class="row g-2 align-items-end">
+              <div class="col-md-8">
+                <label class="form-label" for="testMailTo">Recipient Email</label>
+                <input type="email" class="form-control" id="testMailTo" name="test_email" value="{{ auth()->user()->email ?? 'hello@khayrul.dev' }}" required>
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-ghost w-100" style="height:46px;"><i class="fa-regular fa-paper-plane me-2"></i>Send Test Email</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
