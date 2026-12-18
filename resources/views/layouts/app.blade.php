@@ -28,14 +28,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="track-event-url" content="{{ route('api.v1.track-event') }}">
   <title>{{ $resolvedTitle }}</title>
   <meta name="description" content="{{ $resolvedDesc }}">
   @if (! $allowIndexing)
     <meta name="robots" content="noindex, nofollow">
   @endif
-  @if (!empty($page?->canonical_url))
-    <link rel="canonical" href="{{ $page->canonical_url }}">
-  @endif
+  <link rel="canonical" href="{{ !empty($page?->canonical_url) ? $page->canonical_url : url()->current() }}">
   @if ($faviconPath)
     <link rel="icon" href="{{ $faviconPath }}">
   @endif
@@ -75,6 +74,13 @@
 
   <!-- Custom styles -->
   <link rel="stylesheet" href="{{ asset('assets/frontend/css/style.css') }}">
+  <x-seo.schema :page="$page ?? null" :post="$post ?? null" :project="$project ?? null" />
+  @guest
+    @if (($siteSettings['seo_ga4_enabled'] ?? '0') === '1' && !empty($siteSettings['seo_ga4']))
+      <meta name="ga4-id" content="{{ $siteSettings['seo_ga4'] }}">
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($siteSettings['seo_ga4']) }}"></script>
+    @endif
+  @endguest
   @stack('styles')
 </head>
 <body>
@@ -261,6 +267,7 @@
   <script src="{{ asset('assets/frontend/js/modules/comments.js') }}"></script>
   <script src="{{ asset('assets/frontend/js/modules/projects-filter.js') }}"></script>
   <script src="{{ asset('assets/frontend/js/modules/github-repos.js') }}"></script>
+  <script src="{{ asset('assets/frontend/js/modules/analytics.js') }}"></script>
   @stack('scripts')
 </body>
 </html>

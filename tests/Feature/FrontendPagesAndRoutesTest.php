@@ -65,7 +65,7 @@ class FrontendPagesAndRoutesTest extends TestCase
 
             $this->assertStringNotContainsString('admin.css', $html);
             $this->assertStringNotContainsString('admin.js', $html);
-            $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)[^>]*>/i', $html);
+            $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\bsrc=)(?![^>]*\btype=["\']application\/ld\+json["\'])[^>]*>/i', $html);
         }
 
         // Verify authentic seeded profile & portfolio values on home page

@@ -14,16 +14,19 @@ use App\Models\GithubRepo;
 use App\Models\Media;
 use App\Models\Message;
 use App\Models\Page;
+use App\Models\PageVisit;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\ServicePlan;
+use App\Models\SiteEvent;
 use App\Models\Skill;
 use App\Models\Subscriber;
 use App\Models\Tag;
 use App\Services\System\ActivityLogService;
 use App\Services\System\SettingService;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -126,6 +129,9 @@ class AnalyticsService
         $settings = $this->settings->keyValueMap();
 
         $totalPostViews = (int) Post::query()->sum('views_count');
+        $trackedVisitsTotal = PageVisit::query()->count();
+        $uniqueVisitorsTotal = PageVisit::query()->distinct('visitor_hash')->count('visitor_hash');
+        $eventsTotal = SiteEvent::query()->count();
         $unreadMessages = Message::query()->where('is_read', false)->where('folder', '!=', 'trash')->count();
         $totalMessages = Message::query()->where('folder', '!=', 'trash')->count();
         $publishedPosts = Post::query()->where('status', 'published')->count();
@@ -166,7 +172,11 @@ class AnalyticsService
 
         return [
             'kpis' => [
-                'total_visits' => $totalPostViews,
+                'total_visits' => $trackedVisitsTotal > 0 ? $trackedVisitsTotal : $totalPostViews,
+                'tracked_visits' => $trackedVisitsTotal,
+                'unique_visitors' => $uniqueVisitorsTotal,
+                'total_events' => $eventsTotal,
+                'total_post_views' => $totalPostViews,
                 'unread_messages' => $unreadMessages,
                 'total_messages' => $totalMessages,
                 'published_posts' => $publishedPosts,
@@ -197,13 +207,123 @@ class AnalyticsService
                 'has_cv' => $hasCv,
                 'has_github' => $hasGithub,
             ],
-            'visit_series' => $this->buildVisitAndActivitySeries(),
-            'category_breakdown' => $this->buildCategoryTrafficBreakdown(),
+            'visit_series' => $trackedVisitsTotal > 0
+                ? $this->buildTrackedVisitSeries()
+                : $this->buildVisitAndActivitySeries(),
+            'category_breakdown' => $trackedVisitsTotal > 0
+                ? $this->buildTrafficSourceBreakdown()
+                : $this->buildCategoryTrafficBreakdown(),
+            'traffic_sources' => $this->buildTrafficSourceBreakdown(),
+            'device_breakdown' => $this->buildDeviceBreakdown(),
+            'top_pages' => $this->buildTopPages(),
             'top_posts' => $this->buildTopPosts(),
+            'recent_events' => SiteEvent::query()->latest()->limit(8)->get(),
             'recent_messages' => Message::query()->where('folder', '!=', 'trash')->latest()->limit(5)->get(),
             'recent_posts' => Post::query()->with('category')->latest()->limit(5)->get(),
             'recent_activity' => $this->activityLogs->latest(6),
+            'has_live_tracking' => $trackedVisitsTotal > 0,
         ];
+    }
+
+    /**
+     * Record a privacy-friendly first-party page visit.
+     */
+    public function recordPageVisit(Request $request): PageVisit
+    {
+        $today = Carbon::today();
+        $userAgent = (string) $request->userAgent();
+        $referrer = (string) $request->headers->get('referer', '');
+        $referrerHost = $referrer !== '' ? (string) parse_url($referrer, PHP_URL_HOST) : null;
+        $currentHost = strtolower((string) $request->getHost());
+
+        if ($referrerHost !== null && strtolower($referrerHost) === $currentHost) {
+            $referrerHost = null;
+        }
+
+        $path = '/'.ltrim($request->path(), '/');
+        if ($path === '//') {
+            $path = '/';
+        }
+
+        return PageVisit::create([
+            'path' => Str::limit($path, 255, ''),
+            'route_name' => $request->route()?->getName(),
+            'visitor_hash' => $this->makeVisitorHash((string) $request->ip(), $userAgent, $today),
+            'referrer_host' => $referrerHost !== null ? Str::limit($referrerHost, 180, '') : null,
+            'traffic_source' => $this->classifyTrafficSource($referrerHost),
+            'device_type' => $this->classifyDeviceType($userAgent),
+            'visited_date' => $today,
+        ]);
+    }
+
+    /**
+     * Record a first-party user interaction event (CV download, hire click, WhatsApp click, etc.).
+     *
+     * @param  array<string, mixed>  $meta
+     */
+    public function recordEvent(
+        string $eventName,
+        ?Request $request = null,
+        ?string $path = null,
+        ?string $label = null,
+        array $meta = [],
+    ): SiteEvent {
+        $today = Carbon::today();
+        $userAgent = $request ? (string) $request->userAgent() : '';
+        $ip = $request ? (string) $request->ip() : '127.0.0.1';
+
+        return SiteEvent::create([
+            'event_name' => Str::limit($eventName, 60, ''),
+            'path' => $path !== null ? Str::limit($path, 255, '') : ($request ? '/'.ltrim($request->path(), '/') : null),
+            'label' => $label !== null ? Str::limit($label, 180, '') : null,
+            'visitor_hash' => $request ? $this->makeVisitorHash($ip, $userAgent, $today) : null,
+            'device_type' => $this->classifyDeviceType($userAgent),
+            'meta_json' => $meta !== [] ? $meta : null,
+            'event_date' => $today,
+        ]);
+    }
+
+    private function makeVisitorHash(string $ip, string $userAgent, Carbon $date): string
+    {
+        $salt = (string) config('app.key', 'khayrul-analytics');
+
+        return hash('sha256', $date->format('Y-m-d').'|'.$ip.'|'.$userAgent.'|'.$salt);
+    }
+
+    private function classifyTrafficSource(?string $referrerHost): string
+    {
+        if ($referrerHost === null || trim($referrerHost) === '') {
+            return 'Direct';
+        }
+
+        $host = strtolower($referrerHost);
+
+        return match (true) {
+            str_contains($host, 'google.') => 'Google Search',
+            str_contains($host, 'facebook.') || str_contains($host, 'fb.com') || str_contains($host, 'l.facebook.') => 'Facebook',
+            str_contains($host, 'linkedin.') || str_contains($host, 'lnkd.in') => 'LinkedIn',
+            str_contains($host, 'github.') => 'GitHub',
+            default => 'Other',
+        };
+    }
+
+    private function classifyDeviceType(string $userAgent): string
+    {
+        $ua = strtolower($userAgent);
+
+        if ($ua === '') {
+            return 'Desktop';
+        }
+
+        if (str_contains($ua, 'ipad') || str_contains($ua, 'tablet')) {
+            return 'Tablet';
+        }
+
+        if (str_contains($ua, 'mobile') || str_contains($ua, 'android') || str_contains($ua, 'iphone')) {
+            return 'Mobile';
+        }
+
+        return 'Desktop';
     }
 
     /**
@@ -410,5 +530,150 @@ class AnalyticsService
             'views' => (int) $post->views_count,
             'percent' => max(6, (int) round(($post->views_count / $maxViews) * 100)),
         ])->all();
+    }
+
+    /**
+     * Build 7d / 30d / 12m chart buckets from real page_visits rows.
+     *
+     * @return array<string, array<int, array{label: string, views: int, unique: int}>>
+     */
+    private function buildTrackedVisitSeries(): array
+    {
+        $since = Carbon::today()->subMonths(12)->startOfMonth();
+        $visits = PageVisit::query()
+            ->where('visited_date', '>=', $since->toDateString())
+            ->get(['visited_date', 'visitor_hash']);
+
+        $buildDaily = function (int $days, string $format) use ($visits): array {
+            $points = [];
+            for ($i = $days - 1; $i >= 0; $i--) {
+                $day = Carbon::today()->subDays($i);
+                $key = $day->format('Y-m-d');
+                $bucket = $visits->filter(fn (PageVisit $v): bool => $v->visited_date?->format('Y-m-d') === $key);
+
+                $points[] = [
+                    'label' => $day->format($format),
+                    'views' => $bucket->count(),
+                    'unique' => $bucket->pluck('visitor_hash')->unique()->count(),
+                ];
+            }
+
+            return $points;
+        };
+
+        $monthly = [];
+        for ($i = 11; $i >= 0; $i--) {
+            $month = Carbon::today()->startOfMonth()->subMonths($i);
+            $key = $month->format('Y-m');
+            $bucket = $visits->filter(fn (PageVisit $v): bool => $v->visited_date?->format('Y-m') === $key);
+
+            $monthly[] = [
+                'label' => $month->format('M'),
+                'views' => $bucket->count(),
+                'unique' => $bucket->pluck('visitor_hash')->unique()->count(),
+            ];
+        }
+
+        return [
+            '7d' => $buildDaily(7, 'D'),
+            '30d' => $buildDaily(30, 'd M'),
+            '12m' => $monthly,
+        ];
+    }
+
+    /**
+     * Compute real traffic source shares for the dashboard donut chart.
+     *
+     * @return array<int, array{name: string, color: string, views: int, percent: int, offset: float}>
+     */
+    private function buildTrafficSourceBreakdown(): array
+    {
+        $colors = [
+            'Google Search' => '#c6f432',
+            'Direct' => '#38bdf8',
+            'Facebook' => '#a78bfa',
+            'LinkedIn' => '#f59e0b',
+            'GitHub' => '#34d399',
+            'Other' => '#fb7185',
+        ];
+
+        $rows = PageVisit::query()
+            ->selectRaw('traffic_source, COUNT(*) as total')
+            ->groupBy('traffic_source')
+            ->orderByDesc('total')
+            ->get();
+
+        if ($rows->isEmpty()) {
+            return [];
+        }
+
+        $totalVisits = max(1, (int) $rows->sum('total'));
+        $runningOffset = 25.0;
+
+        return $rows->map(function ($row) use ($totalVisits, $colors, &$runningOffset): array {
+            $source = (string) ($row->traffic_source ?: 'Other');
+            $count = (int) $row->total;
+            $pct = (int) round(($count / $totalVisits) * 100);
+            $offset = $runningOffset;
+            $runningOffset -= $pct;
+
+            return [
+                'name' => $source,
+                'color' => $colors[$source] ?? '#8b9ab4',
+                'views' => $count,
+                'percent' => $pct,
+                'offset' => $offset,
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * Compute device breakdown percentages from real page_visits.
+     *
+     * @return array<int, array{device: string, count: int, percent: int}>
+     */
+    private function buildDeviceBreakdown(): array
+    {
+        $rows = PageVisit::query()
+            ->selectRaw('device_type, COUNT(*) as total')
+            ->groupBy('device_type')
+            ->orderByDesc('total')
+            ->get();
+
+        $total = max(1, (int) $rows->sum('total'));
+
+        return $rows->map(fn ($row): array => [
+            'device' => (string) ($row->device_type ?: 'Desktop'),
+            'count' => (int) $row->total,
+            'percent' => (int) round(((int) $row->total / $total) * 100),
+        ])->values()->all();
+    }
+
+    /**
+     * Fetch top visited URLs from page_visits with bar percentages.
+     *
+     * @return array<int, array{path: string, views: int, unique: int, percent: int}>
+     */
+    private function buildTopPages(): array
+    {
+        $rows = PageVisit::query()
+            ->selectRaw('path, COUNT(*) as views, COUNT(DISTINCT visitor_hash) as uniques')
+            ->groupBy('path')
+            ->orderByDesc('views')
+            ->limit(6)
+            ->get();
+
+        if ($rows->isEmpty()) {
+            return [];
+        }
+
+        $maxViews = max(1, (int) ($rows->first()?->views ?? 1));
+
+        return $rows->map(fn ($row): array => [
+            'path' => (string) $row->path,
+            'views' => (int) $row->views,
+            'unique' => (int) $row->uniques,
+            'percent' => max(8, (int) round(((int) $row->views / $maxViews) * 100)),
+        ])->values()->all();
     }
 }

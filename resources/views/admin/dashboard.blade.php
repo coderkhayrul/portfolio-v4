@@ -23,10 +23,10 @@
           <div class="a-card stat-card">
             <div class="d-flex justify-content-between align-items-start">
               <span class="stat-icon lime"><i class="fa-solid fa-eye"></i></span>
-              <span class="delta up"><i class="fa-solid fa-chart-simple"></i>{{ $kpis['published_posts'] ?? 0 }} live</span>
+              <span class="delta up"><i class="fa-solid fa-chart-simple"></i>{{ !empty($hasLiveTracking) ? number_format((int) ($kpis['unique_visitors'] ?? 0)).' unique' : ($kpis['published_posts'] ?? 0).' live' }}</span>
             </div>
             <div class="stat-val" data-count="{{ $kpis['total_visits'] ?? 0 }}">{{ number_format((int) ($kpis['total_visits'] ?? 0)) }}</div>
-            <div class="stat-label">Total Post Views <span>&middot; read analytics</span></div>
+            <div class="stat-label">{{ !empty($hasLiveTracking) ? 'Total Visits' : 'Total Post Views' }} <span>&middot; {{ !empty($hasLiveTracking) ? 'first-party analytics' : 'read analytics' }}</span></div>
             <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sp78939" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f432" stop-opacity=".35"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/></linearGradient></defs><path d="M0,40 L0.0,36.0 L10.9,30.9 L21.8,34.3 L32.7,25.9 L43.6,27.6 L54.5,20.8 L65.5,24.2 L76.4,15.8 L87.3,17.5 L98.2,10.7 L109.1,12.4 L120.0,4.0 L120,40 Z" fill="url(#sp78939)"/><polyline points="0.0,36.0 10.9,30.9 21.8,34.3 32.7,25.9 43.6,27.6 54.5,20.8 65.5,24.2 76.4,15.8 87.3,17.5 98.2,10.7 109.1,12.4 120.0,4.0" fill="none" stroke="#c6f432" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
           </div>
         </div>
@@ -86,7 +86,7 @@
         </div>
         <div class="col-xl-4">
           <div class="a-card h-100">
-            <div class="card-head"><div><h5>Views by category</h5><small>Published articles share</small></div></div>
+            <div class="card-head"><div><h5>{{ !empty($hasLiveTracking) ? 'Traffic sources' : 'Views by category' }}</h5><small>{{ !empty($hasLiveTracking) ? 'First-party referrer breakdown' : 'Published articles share' }}</small></div></div>
             @php
               $breakdown = $categoryBreakdown ?? [];
               $totalBreakViews = array_sum(array_column($breakdown, 'views'));
@@ -102,7 +102,7 @@
                   <circle cx="21" cy="21" r="15.915" fill="none" stroke="{{ $seg['color'] }}" stroke-width="5" stroke-dasharray="{{ $dash }} {{ $gap }}" stroke-dashoffset="{{ $seg['offset'] }}"/>
                 @endforeach
               </svg>
-              <div class="donut-center"><b>{{ $totalBreakViews >= 1000 ? number_format($totalBreakViews / 1000, 1).'k' : number_format($totalBreakViews) }}</b><small>views</small></div>
+              <div class="donut-center"><b>{{ $totalBreakViews >= 1000 ? number_format($totalBreakViews / 1000, 1).'k' : number_format($totalBreakViews) }}</b><small>{{ !empty($hasLiveTracking) ? 'visits' : 'views' }}</small></div>
             </div>
             <ul class="legend-list">
               @forelse ($breakdown as $seg)
@@ -215,24 +215,54 @@
         </div>
         <div class="col-lg-6 col-xl-4">
           <div class="a-card h-100">
-            <div class="card-head"><div><h5>Top articles</h5><small>Most read published posts</small></div></div>
-            @forelse ($topPosts ?? [] as $tp)
-              <div class="tp-row">
-                <div class="tp-head">
-                  <span><b>{{ \Illuminate\Support\Str::limit($tp['title'], 32) }}</b><small class="mono">/blog/{{ $tp['slug'] }}</small></span>
-                  <span class="mono">{{ number_format($tp['views']) }}</span>
+            <div class="card-head"><div><h5>{{ !empty($topPages) ? 'Top pages' : 'Top articles' }}</h5><small>{{ !empty($topPages) ? 'Most visited URLs across your site' : 'Most read published posts' }}</small></div></div>
+            @if (!empty($topPages))
+              @foreach ($topPages as $pg)
+                <div class="tp-row">
+                  <div class="tp-head">
+                    <span><b class="mono">{{ \Illuminate\Support\Str::limit($pg['path'], 34) }}</b><small>{{ number_format($pg['unique']) }} unique visitors</small></span>
+                    <span class="mono">{{ number_format($pg['views']) }}</span>
+                  </div>
+                  <div class="tp-bar"><div style="width:{{ $pg['percent'] }}%"></div></div>
                 </div>
-                <div class="tp-bar"><div style="width:{{ $tp['percent'] }}%"></div></div>
-              </div>
-            @empty
-              <p class="text-muted-c small mb-0">No published articles yet.</p>
-            @endforelse
+              @endforeach
+              @if (!empty($deviceBreakdown))
+                <div class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top border-secondary border-opacity-10">
+                  @foreach ($deviceBreakdown as $dev)
+                    <span class="badge-s muted">{{ $dev['device'] }} · {{ $dev['percent'] }}%</span>
+                  @endforeach
+                </div>
+              @endif
+            @else
+              @forelse ($topPosts ?? [] as $tp)
+                <div class="tp-row">
+                  <div class="tp-head">
+                    <span><b>{{ \Illuminate\Support\Str::limit($tp['title'], 32) }}</b><small class="mono">/blog/{{ $tp['slug'] }}</small></span>
+                    <span class="mono">{{ number_format($tp['views']) }}</span>
+                  </div>
+                  <div class="tp-bar"><div style="width:{{ $tp['percent'] }}%"></div></div>
+                </div>
+              @empty
+                <p class="text-muted-c small mb-0">No published articles yet.</p>
+              @endforelse
+            @endif
           </div>
         </div>
         <div class="col-xl-4">
           <div class="a-card h-100">
-            <div class="card-head"><div><h5>Recent activity</h5><small>Your latest changes</small></div></div>
+            <div class="card-head"><div><h5>{{ isset($recentEvents) && $recentEvents->isNotEmpty() ? 'Recent events & activity' : 'Recent activity' }}</h5><small>{{ isset($recentEvents) && $recentEvents->isNotEmpty() ? 'Live visitor actions & admin updates' : 'Your latest changes' }}</small></div></div>
             <ul class="timeline-s">
+              @if (isset($recentEvents) && $recentEvents->isNotEmpty())
+                @foreach ($recentEvents->take(4) as $ev)
+                  <li>
+                    <span class="tl-ico sky"><i class="fa-solid fa-bolt"></i></span>
+                    <div>
+                      <p><b>{{ str_replace('_', ' ', ucfirst($ev->event_name)) }}</b> {{ $ev->label ?: $ev->path }}</p>
+                      <small>{{ $ev->device_type }} &middot; {{ $ev->created_at?->diffForHumans() }}</small>
+                    </div>
+                  </li>
+                @endforeach
+              @endif
               @forelse ($recentActivity as $log)
                 <li>
                   <span class="tl-ico {{ $log->tone }}"><i class="{{ $log->icon }}"></i></span>
@@ -242,7 +272,9 @@
                   </div>
                 </li>
               @empty
-                <li><p class="text-muted-c small mb-0">No activity recorded yet.</p></li>
+                @if (!isset($recentEvents) || $recentEvents->isEmpty())
+                  <li><p class="text-muted-c small mb-0">No activity recorded yet.</p></li>
+                @endif
               @endforelse
             </ul>
           </div>

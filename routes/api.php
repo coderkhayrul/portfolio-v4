@@ -27,6 +27,7 @@ use App\Http\Controllers\Api\V1\ContactController;
 use App\Http\Controllers\Api\V1\NewsletterController;
 use App\Http\Controllers\Api\V1\PostCommentController;
 use App\Http\Controllers\Api\V1\PublicPortfolioController;
+use App\Http\Controllers\Api\V1\TrackingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -59,6 +60,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::post('/blog/{slug}/comments', [PostCommentController::class, 'store'])
         ->middleware('throttle:3,1,comments')
         ->name('blog.comments.store');
+    Route::post('/track-event', [TrackingController::class, 'store'])
+        ->middleware('throttle:30,1,track-event')
+        ->name('track-event');
 
     /*
     |--------------------------------------------------------------------------

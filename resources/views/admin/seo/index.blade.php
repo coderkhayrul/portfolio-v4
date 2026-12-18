@@ -213,12 +213,53 @@
             </div>
 
             <div class="a-card st-card">
-              <div class="st-card-head"><h5>Verification &amp; analytics</h5><small>Verification tokens and tracking IDs.</small></div>
+              <div class="st-card-head d-flex justify-content-between align-items-start gap-2 flex-wrap">
+                <div><h5>Verification &amp; analytics</h5><small>Google Search Console, GA4 &amp; sitemap connection.</small></div>
+                @if (!empty($settings['seo_google_verify']))
+                  <span class="badge-s ok"><i class="fa-solid fa-circle-check me-1"></i>GSC Configured</span>
+                @else
+                  <span class="badge-s warn"><i class="fa-solid fa-circle-exclamation me-1"></i>GSC Pending</span>
+                @endif
+              </div>
               <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label">XML Sitemap URL</label>
+                  <div class="copy-field">
+                    <span class="mono">{{ url('/sitemap.xml') }}</span>
+                    <button type="button" class="act-btn js-copy" data-copy-text="{{ url('/sitemap.xml') }}" title="Copy sitemap URL"><i class="fa-regular fa-copy"></i></button>
+                  </div>
+                </div>
                 <div class="col-md-6"><label class="form-label" for="gVerify">Google Search Console</label><input class="form-control mono" id="gVerify" name="seo_google_verify" value="{{ $settings['seo_google_verify'] ?? '' }}" placeholder="verification code"></div>
                 <div class="col-md-6"><label class="form-label" for="bVerify">Bing Webmaster</label><input class="form-control mono" id="bVerify" name="seo_bing_verify" value="{{ $settings['seo_bing_verify'] ?? '' }}" placeholder="verification code"></div>
-                <div class="col-md-6"><label class="form-label" for="ga4Id">Google Analytics 4</label><input class="form-control mono" id="ga4Id" name="seo_ga4" value="{{ $settings['seo_ga4'] ?? '' }}" placeholder="G-XXXXXXXXXX"></div>
+                <div class="col-md-6"><label class="form-label" for="ga4Id">Google Analytics 4 (Measurement ID)</label><input class="form-control mono" id="ga4Id" name="seo_ga4" value="{{ $settings['seo_ga4'] ?? '' }}" placeholder="G-XXXXXXXXXX"></div>
                 <div class="col-md-6"><label class="form-label" for="fbPix">Facebook Pixel</label><input class="form-control mono" id="fbPix" name="seo_fb_pixel" value="{{ $settings['seo_fb_pixel'] ?? '' }}" placeholder="Pixel ID"></div>
+                <div class="col-12">
+                  <label class="switch-row">
+                    <span><b>Enable Google Analytics 4 tracking</b><small>Loads gtag.js only for public visitors (never logged-in admins).</small></span>
+                    <span class="form-switch-c">
+                      <input type="hidden" name="seo_ga4_enabled" value="0">
+                      <input type="checkbox" class="js-bool-input" name="seo_ga4_enabled" value="1" {{ ($settings['seo_ga4_enabled'] ?? '0') === '1' ? 'checked' : '' }}><span></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="a-card st-card">
+              <div class="st-card-head"><h5>Local Business &amp; Google Business Profile</h5><small>NAP details used in ProfessionalService JSON-LD schema.</small></div>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="bizName">Business name</label><input class="form-control" id="bizName" name="business_name" value="{{ $settings['business_name'] ?? 'Khayrul Islam Shanto' }}"></div>
+                <div class="col-md-6"><label class="form-label" for="bizType">Schema type / category</label><input class="form-control mono" id="bizType" name="business_type" value="{{ $settings['business_type'] ?? 'ProfessionalService' }}"></div>
+                <div class="col-md-5"><label class="form-label" for="bizStreet">Street address</label><input class="form-control" id="bizStreet" name="business_street" value="{{ $settings['business_street'] ?? 'Shukrabad' }}"></div>
+                <div class="col-md-3"><label class="form-label" for="bizCity">City</label><input class="form-control" id="bizCity" name="business_city" value="{{ $settings['business_city'] ?? 'Dhaka' }}"></div>
+                <div class="col-md-2"><label class="form-label" for="bizZip">Postal</label><input class="form-control mono" id="bizZip" name="business_postal_code" value="{{ $settings['business_postal_code'] ?? '1208' }}"></div>
+                <div class="col-md-2"><label class="form-label" for="bizCountry">Country</label><input class="form-control mono" id="bizCountry" name="business_country" value="{{ $settings['business_country'] ?? 'BD' }}"></div>
+                <div class="col-md-3"><label class="form-label" for="bizLat">Latitude</label><input class="form-control mono" id="bizLat" name="business_latitude" value="{{ $settings['business_latitude'] ?? '23.7516' }}"></div>
+                <div class="col-md-3"><label class="form-label" for="bizLng">Longitude</label><input class="form-control mono" id="bizLng" name="business_longitude" value="{{ $settings['business_longitude'] ?? '90.3765' }}"></div>
+                <div class="col-md-6"><label class="form-label" for="bizHours">Opening hours</label><input class="form-control mono" id="bizHours" name="business_opening_hours" value="{{ $settings['business_opening_hours'] ?? 'Mo-Su 00:00-23:59' }}"></div>
+                <div class="col-md-7"><label class="form-label" for="bizMap">Google Maps / GBP URL</label><input type="url" class="form-control" id="bizMap" name="google_maps_url" value="{{ $settings['google_maps_url'] ?? '' }}" placeholder="https://maps.google.com/..."></div>
+                <div class="col-md-5"><label class="form-label" for="bizPlace">Google Place ID</label><input class="form-control mono" id="bizPlace" name="google_place_id" value="{{ $settings['google_place_id'] ?? '' }}" placeholder="ChIJ..."></div>
+                <div class="col-12"><label class="form-label" for="bizAreas">Service areas <small class="text-muted-c fw-normal">comma-separated</small></label><input class="form-control" id="bizAreas" name="business_service_areas" value="{{ $settings['business_service_areas'] ?? 'Bangladesh, Dhaka, Araihazar, Narayanganj, United States, United Kingdom, Germany' }}"></div>
               </div>
             </div>
           </div>

@@ -154,7 +154,7 @@
                 <h6 class="side-title">// popular</h6>
                 @foreach ($popularPosts as $popular)
                   <a href="{{ route('blog.show', $popular->slug) }}" class="mini-post">
-                    <span class="mp-thumb"><img src="{{ asset($popular->cover_image ?: 'assets/frontend/img/blog/inventory-never-oversells.svg') }}" alt="" loading="lazy"></span>
+                    <span class="mp-thumb"><img src="{{ asset($popular->cover_image ?: 'assets/frontend/img/blog/inventory-never-oversells.svg') }}" alt="{{ $popular->title }}" loading="lazy"></span>
                     <span><b>{{ $popular->title }}</b><small>{{ $popular->published_at?->format('M d, Y') }} &middot; {{ $popular->read_time }} min</small></span>
                   </a>
                 @endforeach

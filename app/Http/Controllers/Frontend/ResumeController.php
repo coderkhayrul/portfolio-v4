@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Services\Engagement\AnalyticsService;
 use App\Services\System\SettingService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,9 +17,10 @@ class ResumeController extends Controller
 {
     public function __construct(
         private readonly SettingService $settings,
+        private readonly AnalyticsService $analytics,
     ) {}
 
-    public function download(): Response
+    public function download(Request $request): Response
     {
         $settings = $this->settings->keyValueMap();
         $cvPath = trim((string) ($settings['cv_path'] ?? ''));
@@ -27,6 +31,15 @@ class ResumeController extends Controller
 
         $owner = Str::slug((string) ($settings['owner_name'] ?? 'Khayrul Islam Shanto'));
         $downloadName = "{$owner}-cv.pdf";
+
+        if (! Auth::check()) {
+            $this->analytics->recordEvent(
+                eventName: 'cv_download',
+                request: $request,
+                path: '/resume/download',
+                label: $downloadName,
+            );
+        }
 
         if (str_starts_with($cvPath, 'storage/')) {
             $relative = substr($cvPath, strlen('storage/'));

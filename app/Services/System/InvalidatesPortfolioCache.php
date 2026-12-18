@@ -11,6 +11,7 @@ trait InvalidatesPortfolioCache
     protected function invalidatePortfolioCache(bool $includeSettings = false): void
     {
         Cache::forget('portfolio_home_cache');
+        Cache::forget('sitemap_xml_cache');
 
         if ($includeSettings) {
             Cache::forget('site_settings_cache');
